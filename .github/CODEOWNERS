@@ -1,0 +1,61 @@
+# EcoLedger CODEOWNERS
+# Replace the placeholder comments below with each owner's GitHub @username.
+# Format: <path> @username
+# See PROJECT_CONTEXT.md and ROLE_*.md for full ownership details.
+
+# --- Role A: Platform and Security (Technical Lead) ---
+# /docker-compose.yml                              @<role-a>
+# /.github/                                        @<role-a>
+# /docs/                                           @<role-a>
+# /PROJECT_CONTEXT.md                              @<role-a>
+# /AGENTS.md                                       @<role-a>
+# /backend/prisma/schema.prisma                    @<role-a>
+# /backend/prisma/migrations/                      @<role-a>
+# /backend/prisma/seed/index.ts                    @<role-a>
+# /backend/src/middleware/                         @<role-a>
+# /backend/src/lib/                                @<role-a>
+# /backend/src/modules/auth/                       @<role-a>
+# /backend/src/modules/users/                      @<role-a>
+# /backend/src/modules/organizations/              @<role-a>
+# /backend/src/modules/audit/                      @<role-a>
+# /backend/src/modules/notifications/              @<role-a>
+# /frontend/src/app/(auth)/                        @<role-a>
+# /frontend/src/app/(dashboard)/admin/             @<role-a>
+# /frontend/src/lib/api.ts                         @<role-a>
+# /frontend/src/components/shared/                 @<role-a>
+
+# --- Role B: Emissions Core ---
+# /backend/src/modules/branches/                   @<role-b>
+# /backend/src/modules/departments/                @<role-b>
+# /backend/src/modules/consumption/                @<role-b>
+# /backend/src/modules/emission-factors/           @<role-b>
+# /backend/src/modules/emissions/                  @<role-b>
+# /backend/prisma/seed/emissions.ts                @<role-b>
+# /frontend/src/features/organization-structure/   @<role-b>
+# /frontend/src/features/consumption/              @<role-b>
+# /frontend/src/features/emissions-calculator/     @<role-b>
+
+# --- Role C: Verification and Suppliers (Git Steward) ---
+# /backend/src/modules/evidence/                   @<role-c>
+# /backend/src/modules/verification/               @<role-c>
+# /backend/src/modules/suppliers/                  @<role-c>
+# /backend/src/modules/assessments/                @<role-c>
+# /backend/src/modules/targets/                    @<role-c>
+# /backend/prisma/seed/verification.ts             @<role-c>
+# /frontend/src/features/verification/             @<role-c>
+# /frontend/src/features/suppliers/                @<role-c>
+# /frontend/src/features/targets/                  @<role-c>
+# /frontend/src/features/audit-log/                @<role-c>
+
+# --- Role D: Public Face and Reporting ---
+# /docs/design/                                    @<role-d>
+# /docs/UI-KIT.md                                  @<role-d>
+# /backend/src/modules/reports/                    @<role-d>
+# /backend/src/modules/inquiries/                  @<role-d>
+# /backend/src/modules/ai/                         @<role-d>
+# /backend/prisma/seed/content.ts                  @<role-d>
+# /frontend/src/app/(public)/                      @<role-d>
+# /frontend/src/components/                        @<role-d>
+# /frontend/src/features/dashboards/               @<role-d>
+# /frontend/src/features/analytics/                @<role-d>
+# /frontend/src/features/reports/                  @<role-d>
