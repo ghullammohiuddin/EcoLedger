@@ -126,6 +126,7 @@ model User {
   reports                   Report[]                @relation("ReportCreatedBy")
   notifications             Notification[]
   auditLogs                 AuditLog[]
+  contactedSuppliers        Supplier[]
 
   @@map("users")
 }
@@ -141,6 +142,8 @@ model Branch {
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   departments    Department[]
   consumptionRecords ConsumptionRecord[]
+  users          User[]
+  targets        Target[]
 
   @@map("branches")
 }
@@ -156,6 +159,7 @@ model Department {
   organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   branch             Branch       @relation(fields: [branchId], references: [id], onDelete: Cascade)
   consumptionRecords ConsumptionRecord[]
+  users              User[]
 
   @@map("departments")
 }
