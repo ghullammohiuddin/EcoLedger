@@ -1,0 +1,406 @@
+// EcoLedger Prisma schema v1
+// Owner: Role A (Platform and Security). Only Role A edits schema.prisma and migrations.
+// See docs/CONTRACT.md Section 3 for the entity contract.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Enums (match docs/CONTRACT.md Section 2)
+// ============================================================================
+
+enum Role {
+  PLATFORM_ADMIN
+  ORG_ADMIN
+  SUSTAINABILITY_MANAGER
+  DEPT_MANAGER
+  SUPPLIER
+  AUDITOR
+}
+
+enum OrgStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum ResourceType {
+  ELECTRICITY
+  FUEL
+  WATER
+  TRAVEL
+  PURCHASED_GOODS
+}
+
+enum ConsumptionStatus {
+  DRAFT
+  SUBMITTED
+  VERIFIED
+  REJECTED
+}
+
+enum EmissionScope {
+  SCOPE_1
+  SCOPE_2
+  SCOPE_3
+}
+
+enum VerificationDecision {
+  APPROVED
+  REJECTED
+}
+
+enum AssessmentStatus {
+  DRAFT
+  SUBMITTED
+  REVIEWED
+}
+
+enum NotificationType {
+  INFO
+  CONSUMPTION_SUBMITTED
+  CONSUMPTION_VERIFIED
+  CONSUMPTION_REJECTED
+  SUPPLIER_INVITED
+  ASSESSMENT_SUBMITTED
+  REPORT_READY
+}
+
+// ============================================================================
+// Core tenant entities
+// ============================================================================
+
+model Organization {
+  id        String    @id() @default(uuid())
+  name      String
+  industry  String?
+  status    OrgStatus @default(ACTIVE)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  users        User[]
+  branches     Branch[]
+  departments  Department[]
+  consumptionRecords ConsumptionRecord[]
+  emissionRecords    EmissionRecord[]
+  emissionFactors    EmissionFactor[]
+  evidence           Evidence[]
+  verifications      Verification[]
+  targets            Target[]
+  suppliers          Supplier[]
+  assessments        Assessment[]
+  reports            Report[]
+  notifications      Notification[]
+  auditLogs          AuditLog[]
+
+  @@map("organizations")
+}
+
+model User {
+  id             String   @id() @default(uuid())
+  email          String   @unique
+  passwordHash   String
+  name           String
+  emailVerified  Boolean  @default(false)
+  role           Role
+  organizationId String?
+  branchId       String?
+  departmentId   String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization      Organization? @relation(fields: [organizationId], references: [id], onDelete: SetNull)
+  branch            Branch?       @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  department        Department?   @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+
+  enteredConsumptionRecords ConsumptionRecord[]     @relation("ConsumptionEnteredBy")
+  evidenceUploads           Evidence[]              @relation("EvidenceUploadedBy")
+  verifications             Verification[]          @relation("VerificationAuditor")
+  assessments               Assessment[]            @relation("AssessmentReviewedBy")
+  reports                   Report[]                @relation("ReportCreatedBy")
+  notifications             Notification[]
+  auditLogs                 AuditLog[]
+
+  @@map("users")
+}
+
+model Branch {
+  id          String   @id() @default(uuid())
+  organizationId String
+  name        String
+  location    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  departments    Department[]
+  consumptionRecords ConsumptionRecord[]
+
+  @@map("branches")
+}
+
+model Department {
+  id          String   @id() @default(uuid())
+  organizationId String
+  branchId    String
+  name        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  organization       Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branch             Branch       @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  consumptionRecords ConsumptionRecord[]
+
+  @@map("departments")
+}
+
+// ============================================================================
+// Consumption & emissions
+// ============================================================================
+
+model ConsumptionRecord {
+  id             String          @id() @default(uuid())
+  organizationId String
+  branchId       String?
+  departmentId   String?
+  resourceType   ResourceType
+  quantity       Decimal
+  unit           String
+  periodStart    DateTime
+  periodEnd      DateTime
+  status         ConsumptionStatus @default(DRAFT)
+  enteredById    String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  organization     Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branch           Branch?        @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  department       Department?    @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  enteredBy        User           @relation("ConsumptionEnteredBy", fields: [enteredById], references: [id])
+  emissionRecord   EmissionRecord?
+  evidence         Evidence[]
+  verifications    Verification[]
+
+  @@map("consumption_records")
+}
+
+model EmissionFactor {
+  id             String         @id() @default(uuid())
+  organizationId String?        // null = global default
+  resourceType   ResourceType
+  unit           String
+  kgCO2ePerUnit  Decimal
+  scope          EmissionScope
+  sourceLabel    String         // e.g. "Sample (demo data)" or "IPCC 2006"
+  validFrom      DateTime       @default(now())
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  organization     Organization?   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  emissionRecords  EmissionRecord[]
+
+  @@map("emission_factors")
+}
+
+model EmissionRecord {
+  id                String   @id() @default(uuid())
+  organizationId    String
+  consumptionRecordId String   @unique
+  factorId          String?
+  factorSnapshot    Json     // immutable snapshot of the factor used at calculation time
+  kgCO2e            Decimal
+  scope             EmissionScope
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  organization        Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  consumptionRecord   ConsumptionRecord @relation(fields: [consumptionRecordId], references: [id], onDelete: Cascade)
+  factor              EmissionFactor?  @relation(fields: [factorId], references: [id], onDelete: SetNull)
+
+  @@map("emission_records")
+}
+
+// ============================================================================
+// Evidence & verification
+// ============================================================================
+
+model Evidence {
+  id              String   @id() @default(uuid())
+  organizationId  String
+  consumptionRecordId String
+  fileUrl         String
+  fileName        String
+  mimeType        String?
+  sizeBytes       Int?
+  uploadedById    String
+  createdAt       DateTime @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  consumptionRecord ConsumptionRecord @relation(fields: [consumptionRecordId], references: [id], onDelete: Cascade)
+  uploadedBy     User         @relation("EvidenceUploadedBy", fields: [uploadedById], references: [id])
+
+  @@map("evidence")
+}
+
+model Verification {
+  id              String             @id() @default(uuid())
+  organizationId  String
+  consumptionRecordId String
+  auditorId       String
+  decision        VerificationDecision
+  comment         String?
+  createdAt       DateTime           @default(now())
+
+  organization      Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  consumptionRecord ConsumptionRecord @relation(fields: [consumptionRecordId], references: [id], onDelete: Cascade)
+  auditor           User             @relation("VerificationAuditor", fields: [auditorId], references: [id])
+
+  @@map("verifications")
+}
+
+// ============================================================================
+// Targets & suppliers & assessments
+// ============================================================================
+
+model Target {
+  id             String   @id() @default(uuid())
+  organizationId String
+  branchId       String?
+  metric         String
+  baselineYear   Int
+  baselineValue  Decimal
+  reductionPercent Decimal
+  deadline       DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branch       Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+
+  @@map("targets")
+}
+
+model Supplier {
+  id             String   @id() @default(uuid())
+  organizationId String
+  name           String
+  contactEmail   String
+  contactUserId  String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  contactUser  User?    @relation(fields: [contactUserId], references: [id], onDelete: SetNull)
+  assessments  Assessment[]
+
+  @@map("suppliers")
+}
+
+model AssessmentTemplate {
+  id          String   @id() @default(uuid())
+  name        String
+  questions   Json
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  assessments Assessment[]
+
+  @@map("assessment_templates")
+}
+
+model Assessment {
+  id             String   @id() @default(uuid())
+  organizationId String
+  supplierId     String
+  templateId     String
+  answers        Json
+  score          Int?
+  status         AssessmentStatus @default(DRAFT)
+  submittedAt    DateTime?
+  reviewedById   String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  supplier     Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  template     AssessmentTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  reviewedBy     User?    @relation("AssessmentReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@map("assessments")
+}
+
+// ============================================================================
+// Reports & public
+// ============================================================================
+
+model Report {
+  id             String   @id() @default(uuid())
+  organizationId String
+  title          String
+  periodStart    DateTime
+  periodEnd      DateTime
+  snapshot       Json
+  fileUrl        String?
+  isPublic       Boolean  @default(false)
+  createdById    String
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User     @relation("ReportCreatedBy", fields: [createdById], references: [id])
+
+  @@map("reports")
+}
+
+model Inquiry {
+  id        String   @id() @default(uuid())
+  name      String
+  email     String
+  company   String?
+  message   String
+  createdAt DateTime @default(now())
+
+  @@map("inquiries")
+}
+
+// ============================================================================
+// Notifications & audit log
+// ============================================================================
+
+model Notification {
+  id          String   @id() @default(uuid())
+  organizationId String?
+  userId      String
+  type        NotificationType
+  message     String
+  meta        Json?
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notifications")
+}
+
+model AuditLog {
+  id          String   @id() @default(uuid())
+  organizationId String?
+  userId      String?
+  action      String
+  entity      String
+  entityId    String?
+  meta        Json?
+  createdAt   DateTime @default(now())
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user         User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("audit_logs")
+}
