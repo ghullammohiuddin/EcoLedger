@@ -178,6 +178,12 @@ Each member works inside **their own module and feature folders**. Editing someo
 
 **Naming:** files `kebab-case`; React components `PascalCase`; variables and functions `camelCase`; enums `UPPER_SNAKE_CASE`.
 
+**Backend module files:** one folder per module, named after the resource in plural kebab-case (`branches`,
+`consumption-records`). Every file inside starts with the module name and uses exactly these suffixes:
+`<module>.routes.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.schema.ts` (Zod),
+`<module>.test.ts`. Example: `modules/branches/branches.routes.ts`. There is exactly one routes file per
+module, so never create both `branch.route.ts` and `branches.routes.ts`. Copy these names from the Branch example.
+
 **Git (GitHub Flow):**
 - `main` is protected. No direct pushes.
 - Branches: `feat/<area>-<thing>`, `fix/<thing>`, `docs/<thing>`.
@@ -268,6 +274,21 @@ your assistant to explain what changed. This confirms your setup, Git and AI wor
 9. Explain what you built in plain language so the human can describe it in the viva.
 10. Do not invent real-world emission factor numbers. Use clearly labelled sample values.
 11. For UI work, use the Stitch reference screens in `docs/design/` as a visual guide, but build with the shared Tailwind theme and shadcn/ui components. Never paste exported HTML into the app unchanged.
+12. **AI tools and limits:** Antigravity's free tier has a weekly limit and can lock you out for about 6 days once it is used up. It loads `AGENTS.md` from the repo root automatically. Use the plan below so the limits last all 20 days.
+
+### Making the free AI limits last
+
+- **Antigravity (free tier): scarce, use for big jobs only.** Scaffolding, multi-file changes, the first draft of a new module. Check your remaining quota before starting a big task.
+- **GitHub Copilot in VS Code: the everyday tool.** Apply for the Student plan today through GitHub Education (verification can take time); use the Free plan until then. When you switch tools, start the session with the first prompt from your role file, because Copilot will not load `AGENTS.md` the same way.
+- **A free chat assistant** for explanations, planning and understanding error messages (paste the file or error in).
+- **Copy, don't regenerate.** Every new module starts by copying the Branch example and changing names and fields.
+- **Plan first, then build.** Ask for a short plan with no code, approve it, then ask for one small piece at a time.
+- **Precise prompts.** Name the exact files, say what "done" looks like and what not to touch.
+- **Stop loops.** If a fix fails twice, stop, read the error yourself or ask a chat assistant to explain it.
+- **Commit after every working step,** so a failed attempt is cheap to undo.
+- **Read the context files once per session.** Do not ask the agent to re-read everything.
+- **Before you run out,** write in your role file what is done and what is next, so you can continue in another tool.
+- **Tell the group chat when you are locked out,** so work can be rebalanced.
 
 ---
 

@@ -16,6 +16,7 @@ If your human has not said which role they have, ask once before writing any cod
 
 - Work only in the folders your role owns. If a change is needed elsewhere, stop and tell your human.
 - Follow the Branch example module for structure, naming and error handling.
+- Name backend module files exactly like the Branch example: `<module>.routes.ts`, `.controller.ts`, `.service.ts`, `.schema.ts`, `.test.ts`. Never create a second file with a near-identical name.
 - Never edit `schema.prisma` or migrations. Tell your human the exact change to request from Role A.
 - `organizationId` and the user's role come from the verified token, never from the client.
 - Validate every request with Zod. Protect every route with the role check.
@@ -24,3 +25,4 @@ If your human has not said which role they have, ask once before writing any cod
   Tailwind theme and shadcn/ui components, and never paste exported HTML in unchanged.
 - Do not invent real emission factor numbers. Use clearly labelled sample values.
 - Explain what you built in plain language, so your human can describe it in the viva.
+- Be economical, because usage limits are tight: propose a short plan before coding, work on one small piece at a time, do not re-read files you have already read, and stop and ask your human if a fix fails twice.
