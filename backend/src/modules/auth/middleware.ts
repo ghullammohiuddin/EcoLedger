@@ -2,23 +2,19 @@ import { Request, Response, NextFunction } from 'express';
 import { verifyAccessToken, Role } from './jwt';
 import { AppError } from '../../lib/app-error';
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: {
-        id: string;
-        email: string;
-        role: Role;
-        organizationId?: string;
-      };
-    }
-  }
+interface AuthRequest {
+  user?: {
+    id: string;
+    email: string;
+    role: Role;
+    organizationId?: string;
+  };
 }
 
 // ---------- requireAuth ----------
 // Verifies the httpOnly access token cookie and attaches req.user.
 // If no valid token, responds with 401.
-export function requireAuth(req: Request, res: Response, next: NextFunction): void {
+export function requireAuth(req: AuthRequest, res: Response, next: NextFunction): void {
   const authHeader = req.headers.authorization;
 
   if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -60,7 +56,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
 // ---------- requireRole ----------
 // Returns 403 if req.user.role is not one of the allowed roles.
 export function requireRole(...allowedRoles: Role[]) {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: AuthRequest, res: Response, next: NextFunction): void => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {
       return next(new AppError('RBAC_INSUFFICIENT', 'Insufficient permissions', 403));
     }
@@ -71,7 +67,7 @@ export function requireRole(...allowedRoles: Role[]) {
 // ---------- requireTenant ----------
 // Ensures non-PLATFORM_ADMIN users always scope by organizationId from the verified token.
 // Platform Admin is the only cross-tenant role. If orgId is missing for a non-admin, 403.
-export function requireTenant(req: Request, res: Response, next: NextFunction): void {
+export function requireTenant(req: AuthRequest, res: Response, next: NextFunction): void {
   if (!req.user) {
     return next(new AppError('AUTH_REQUIRED', 'Authentication required', 401));
   }

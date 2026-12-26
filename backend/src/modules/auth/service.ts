@@ -1,9 +1,4 @@
-// EcoLedger auth service
-// Owner: Role A (Platform and Security)
-// Handles password validation, JWT token generation, and user lookup
-
-import bcrypt from 'bcryptjs';
-import { signAccessToken, signRefreshToken, JwtPayload, verifyRefreshToken } from './jwt';
+import { signAccessToken, signRefreshToken, JwtPayload } from './jwt';
 import { prisma } from '../../lib/prisma';
 import { AppError } from '../../lib/app-error';
 
@@ -84,7 +79,7 @@ export async function refreshAccessToken(refreshToken: string): Promise<{ access
 
     const newAccessToken = signAccessToken(payload);
     return { accessToken: newAccessToken };
-  } catch (_err: any) {
+  } catch (error) {
     throw new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired refresh token', 401);
   }
 }

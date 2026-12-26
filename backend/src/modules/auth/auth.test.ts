@@ -1,8 +1,3 @@
-// EcoLedger auth tests
-// Owner: Role A (Platform and Security)
-// Vitest + Supertest for auth module
-// Tests: login success/fail, me with token, logout, refresh, cross-tenant isolation, 403 RBAC
-
 import request from 'supertest';
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { app } from '../../app';
@@ -82,7 +77,7 @@ describe('Auth module', () => {
       expect(res.body.data).toHaveProperty('message', 'Logged out successfully');
 
       // Cookies should be cleared (empty set-cookie or expired)
-      const setCookie = res.headers['set-cookie'];
+      const _setCookie = res.headers['set-cookie'];
       // After clearing, cookies either disappear or have max-age past
     });
   });
