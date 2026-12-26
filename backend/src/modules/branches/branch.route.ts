@@ -1,7 +1,3 @@
-// EcoLedger branches routes
-// Owner: Role B (Emissions Core)
-// CRUD for branches — Organization Admin can manage, others can view
-
 import { Router, Request, Response, NextFunction } from 'express';
 import { requireAuth, requireRole } from '../auth/middleware';
 import { Role } from '../auth/jwt';
@@ -25,7 +21,7 @@ router.get('/', requireAuth, requireRole(Role.ORG_ADMIN, Role.AUDITOR, Role.DEPT
       success: true,
       data: branches,
     });
-  } catch (_err: any) {
+  } catch {
     next(new AppError('DATABASE_ERROR', 'Failed to fetch branches', 500));
   }
 });
@@ -57,7 +53,7 @@ router.post('/', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Request, 
       success: true,
       data: newBranch,
     });
-  } catch (_err: any) {
+  } catch {
     next(new AppError('DATABASE_ERROR', 'Failed to create branch', 500));
   }
 });
@@ -82,7 +78,7 @@ router.get('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
       success: true,
       data: branch,
     });
-  } catch (err: any) {
+  } catch {
     next(new AppError('DATABASE_ERROR', 'Failed to fetch branch', 500));
   }
 });
@@ -107,7 +103,7 @@ router.patch('/:id', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Reque
       success: true,
       data: updatedBranch,
     });
-  } catch (_err: any) {
+  } catch {
     next(new AppError('DATABASE_ERROR', 'Failed to update branch', 500));
   }
 });
@@ -125,7 +121,7 @@ router.delete('/:id', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Requ
     });
 
     res.status(204).send();
-  } catch (_err: any) {
+  } catch {
     next(new AppError('DATABASE_ERROR', 'Failed to delete branch', 500));
   }
 });

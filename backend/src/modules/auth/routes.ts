@@ -1,9 +1,5 @@
-// EcoLedger auth routes
-// Owner: Role A (Platform and Security)
-// POST /api/v1/auth/login, GET /api/v1/auth/me, POST /api/v1/auth/logout, POST /api/v1/auth/refresh
-
 import { Router, Request, Response, NextFunction } from 'express';
-import { login, logout } from './service';
+import { login } from './service';
 import { requireAuth } from './middleware';
 import { AppError } from '../../lib/app-error';
 

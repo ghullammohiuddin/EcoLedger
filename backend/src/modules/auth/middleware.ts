@@ -1,7 +1,3 @@
-// EcoLedger auth middleware
-// Owner: Role A (Platform and Security)
-// requireAuth, requireRole, requireTenant — used on every protected route
-
 import { Request, Response, NextFunction } from 'express';
 import { verifyAccessToken, Role } from './jwt';
 import { AppError } from '../../lib/app-error';
@@ -36,7 +32,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
         organizationId: decoded.organizationId,
       };
       return next();
-    } catch (_err) {
+    } catch {
       // fall through to cookie check below
     }
   }
@@ -56,7 +52,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
       organizationId: decoded.organizationId,
     };
     return next();
-  } catch (_err) {
+  } catch {
     return next(new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired access token', 401));
   }
 }

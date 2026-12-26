@@ -7,15 +7,11 @@ import request from 'supertest';
 import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { app } from '../../app';
 import { prisma } from '../../lib/prisma';
-import bcrypt from 'bcryptjs';
 
 import { Role } from '../auth/jwt';
 
 describe('Auth module', () => {
   let serverToken: string;
-  let adminToken: string;
-  let orgAdminToken: string;
-  let deptManagerToken: string;
 
   beforeAll(async () => {
     // Ensure we have a clean user state — create demo users if needed
