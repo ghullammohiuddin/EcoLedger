@@ -1,6 +1,7 @@
-import { signAccessToken, signRefreshToken, JwtPayload } from './jwt';
+import { signAccessToken, signRefreshToken, JwtPayload, verifyRefreshToken } from './jwt';
 import { prisma } from '../../lib/prisma';
 import { AppError } from '../../lib/app-error';
+import bcrypt from 'bcryptjs';
 
 export interface LoginResult {
   user: {
@@ -59,27 +60,29 @@ export function logout(): void {
 }
 
 export async function refreshAccessToken(refreshToken: string): Promise<{ accessToken: string }> {
+  let decoded: JwtPayload;
+
   try {
-    const decoded = verifyRefreshToken(refreshToken);
-    // Optionally: check if user still exists and is active
-    const user = await prisma.user.findUnique({
-      where: { id: decoded.id as string },
-    });
-
-    if (!user) {
-      throw new AppError('AUTH_INVALID_TOKEN', 'User not found', 401);
-    }
-
-    const payload: JwtPayload = {
-      id: user.id,
-      email: user.email,
-      role: user.role,
-      organizationId: user.organizationId || undefined,
-    };
-
-    const newAccessToken = signAccessToken(payload);
-    return { accessToken: newAccessToken };
-  } catch (error) {
+    decoded = verifyRefreshToken(refreshToken) as JwtPayload;
+  } catch {
     throw new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired refresh token', 401);
   }
+
+  const user = await prisma.user.findUnique({
+    where: { id: decoded.id },
+  });
+
+  if (!user) {
+    throw new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired refresh token', 401);
+  }
+
+  const payload: JwtPayload = {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    organizationId: user.organizationId ?? undefined,
+  };
+
+  const newAccessToken = signAccessToken(payload);
+  return { accessToken: newAccessToken };
 }

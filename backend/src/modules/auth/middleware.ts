@@ -1,14 +1,27 @@
-import { Response, NextFunction } from 'express';
+import { Request, Response, NextFunction } from 'express';
 import { verifyAccessToken, Role } from './jwt';
 import { AppError } from '../../lib/app-error';
 
-interface AuthRequest {
+export interface AuthRequest extends Request {
   user?: {
     id: string;
     email: string;
     role: Role;
     organizationId?: string;
   };
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: {
+        id: string;
+        email: string;
+        role: Role;
+        organizationId?: string;
+      };
+    }
+  }
 }
 
 // ---------- requireAuth ----------

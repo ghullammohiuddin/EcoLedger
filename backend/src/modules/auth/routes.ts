@@ -1,5 +1,5 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { login } from './service';
+import { login, refreshAccessToken } from './service';
 import { requireAuth } from './middleware';
 import { AppError } from '../../lib/app-error';
 
