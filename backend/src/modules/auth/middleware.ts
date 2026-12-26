@@ -1,4 +1,4 @@
-import { Request, Response, NextFunction } from 'express';
+import { Response, NextFunction } from 'express';
 import { verifyAccessToken, Role } from './jwt';
 import { AppError } from '../../lib/app-error';
 

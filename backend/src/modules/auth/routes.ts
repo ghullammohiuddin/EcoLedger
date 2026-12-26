@@ -39,8 +39,8 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction): P
       success: true,
       data: { id, email, role, organizationId },
     });
-  } catch (_err: any) {
-    next(_err);
+  } catch (error: any) {
+    next(error);
   }
 });
 
@@ -101,8 +101,8 @@ router.post('/refresh', requireAuth, async (req: Request, res: Response, next: N
       success: true,
       data: { message: 'Access token refreshed' },
     });
-  } catch (_err: any) {
-    next(_err);
+  } catch (error: any) {
+    next(error);
   }
 });
 
