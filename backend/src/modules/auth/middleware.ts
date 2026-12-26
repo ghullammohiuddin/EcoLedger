@@ -3,7 +3,7 @@
 // requireAuth, requireRole, requireTenant — used on every protected route
 
 import { Request, Response, NextFunction } from 'express';
-import { verifyAccessToken, verifyRefreshToken, JwtPayload, Role } from './jwt';
+import { verifyAccessToken, Role } from './jwt';
 import { AppError } from '../../lib/app-error';
 
 declare global {
@@ -36,7 +36,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
         organizationId: decoded.organizationId,
       };
       return next();
-    } catch (err) {
+    } catch (_err) {
       // fall through to cookie check below
     }
   }
@@ -56,7 +56,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction): vo
       organizationId: decoded.organizationId,
     };
     return next();
-  } catch (err) {
+  } catch (_err) {
     return next(new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired access token', 401));
   }
 }

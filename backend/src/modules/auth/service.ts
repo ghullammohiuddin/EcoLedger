@@ -84,7 +84,7 @@ export async function refreshAccessToken(refreshToken: string): Promise<{ access
 
     const newAccessToken = signAccessToken(payload);
     return { accessToken: newAccessToken };
-  } catch (err: any) {
+  } catch (_err: any) {
     throw new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired refresh token', 401);
   }
 }

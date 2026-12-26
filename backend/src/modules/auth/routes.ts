@@ -3,8 +3,8 @@
 // POST /api/v1/auth/login, GET /api/v1/auth/me, POST /api/v1/auth/logout, POST /api/v1/auth/refresh
 
 import { Router, Request, Response, NextFunction } from 'express';
-import { login, logout, refreshAccessToken } from './service';
-import { requireAuth, requireRole, requireTenant } from './middleware';
+import { login, logout } from './service';
+import { requireAuth } from './middleware';
 import { AppError } from '../../lib/app-error';
 
 const router = Router();
@@ -43,8 +43,8 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction): P
       success: true,
       data: { id, email, role, organizationId },
     });
-  } catch (err: any) {
-    next(err);
+  } catch (_err: any) {
+    next(_err);
   }
 });
 
@@ -105,8 +105,8 @@ router.post('/refresh', requireAuth, async (req: Request, res: Response, next: N
       success: true,
       data: { message: 'Access token refreshed' },
     });
-  } catch (err: any) {
-    next(err);
+  } catch (_err: any) {
+    next(_err);
   }
 });
 

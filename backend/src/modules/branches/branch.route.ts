@@ -3,7 +3,7 @@
 // CRUD for branches — Organization Admin can manage, others can view
 
 import { Router, Request, Response, NextFunction } from 'express';
-import { requireAuth, requireRole, requireTenant } from '../auth/middleware';
+import { requireAuth, requireRole } from '../auth/middleware';
 import { Role } from '../auth/jwt';
 import { AppError } from '../../lib/app-error';
 import { prisma } from '../../lib/prisma';
@@ -25,7 +25,7 @@ router.get('/', requireAuth, requireRole(Role.ORG_ADMIN, Role.AUDITOR, Role.DEPT
       success: true,
       data: branches,
     });
-  } catch (err: any) {
+  } catch (_err: any) {
     next(new AppError('DATABASE_ERROR', 'Failed to fetch branches', 500));
   }
 });
@@ -57,7 +57,7 @@ router.post('/', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Request, 
       success: true,
       data: newBranch,
     });
-  } catch (err: any) {
+  } catch (_err: any) {
     next(new AppError('DATABASE_ERROR', 'Failed to create branch', 500));
   }
 });
@@ -107,7 +107,7 @@ router.patch('/:id', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Reque
       success: true,
       data: updatedBranch,
     });
-  } catch (err: any) {
+  } catch (_err: any) {
     next(new AppError('DATABASE_ERROR', 'Failed to update branch', 500));
   }
 });
@@ -125,7 +125,7 @@ router.delete('/:id', requireAuth, requireRole(Role.ORG_ADMIN), async (req: Requ
     });
 
     res.status(204).send();
-  } catch (err: any) {
+  } catch (_err: any) {
     next(new AppError('DATABASE_ERROR', 'Failed to delete branch', 500));
   }
 });
