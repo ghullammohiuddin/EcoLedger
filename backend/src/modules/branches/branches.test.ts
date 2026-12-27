@@ -12,6 +12,9 @@ const prismaMock = vi.hoisted(() => ({
     update: vi.fn(),
     delete: vi.fn(),
   },
+  auditLog: {
+    create: vi.fn().mockResolvedValue({}),
+  },
 }));
 
 vi.mock('../../lib/prisma', () => ({

@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import { AppError } from '../../lib/app-error';
 import { sendSuccess } from '../../lib/response';
+import { auditLog } from '../../lib/audit';
 import {
   CreateBranchInput,
   ListBranchesQuery,
@@ -48,6 +49,14 @@ export async function create(req: Request, res: Response, next: NextFunction): P
       organizationId,
       req.body as CreateBranchInput
     );
+    await auditLog({
+      userId: req.user?.id,
+      organizationId,
+      action: 'CREATE',
+      entity: 'Branch',
+      entityId: branch.id,
+      meta: { name: branch.name },
+    });
     sendSuccess(res, branch, 201);
   } catch (error) {
     next(error);
@@ -62,6 +71,14 @@ export async function update(req: Request, res: Response, next: NextFunction): P
       req.params.id,
       req.body as UpdateBranchInput
     );
+    await auditLog({
+      userId: req.user?.id,
+      organizationId,
+      action: 'UPDATE',
+      entity: 'Branch',
+      entityId: branch.id,
+      meta: { name: branch.name },
+    });
     sendSuccess(res, branch, 200);
   } catch (error) {
     next(error);
@@ -72,6 +89,13 @@ export async function remove(req: Request, res: Response, next: NextFunction): P
   try {
     const organizationId = getScopedOrganizationId(req);
     await branchesService.deleteBranch(organizationId, req.params.id);
+    await auditLog({
+      userId: req.user?.id,
+      organizationId,
+      action: 'DELETE',
+      entity: 'Branch',
+      entityId: req.params.id,
+    });
     res.status(204).send();
   } catch (error) {
     next(error);
