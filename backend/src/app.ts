@@ -6,7 +6,7 @@ import morgan from 'morgan';
 import { env } from './config/env';
 import { errorHandler } from './middleware/error-handler';
 import { notFoundHandler } from './middleware/not-found';
-import { apiLimiter, authLimiter } from './middleware/rate-limit';
+import { apiLimiter } from './middleware/rate-limit';
 import { healthRouter } from './modules/health/health.routes';
 import authRouter from './modules/auth/auth.routes';
 import { branchesRouter } from './modules/branches/branches.routes';
@@ -35,7 +35,6 @@ app.use('/api/v1', apiLimiter);
 
 const apiRouter = Router();
 apiRouter.use('/health', healthRouter);
-apiRouter.use('/auth', authLimiter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/branches', branchesRouter);
 apiRouter.use('/audit-logs', auditRouter);

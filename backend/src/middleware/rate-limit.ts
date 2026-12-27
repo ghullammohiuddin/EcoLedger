@@ -47,5 +47,5 @@ export const authLimiter = makeRateLimiter({
  */
 export const apiLimiter = makeRateLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 600,
 });
