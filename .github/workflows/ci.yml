@@ -13,6 +13,24 @@ jobs:
     defaults:
       run:
         working-directory: backend
+    env:
+      DATABASE_URL: postgresql://ecoledger:ecoledger_dev@localhost:5432/ecoledger?schema=public
+      JWT_ACCESS_SECRET: ci-only-access-secret
+      JWT_REFRESH_SECRET: ci-only-refresh-secret
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ecoledger
+          POSTGRES_PASSWORD: ecoledger_dev
+          POSTGRES_DB: ecoledger
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecoledger -d ecoledger"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,6 +43,15 @@ jobs:
       - name: Install dependencies
         # Switch to `npm ci` (and restore cache-dependency-path) once package-lock.json is committed.
         run: npm install --no-audit --no-fund
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply database migrations
+        run: npx prisma migrate deploy
+
+      - name: Seed database
+        run: npm run seed
 
       - name: Lint
         run: npm run lint
