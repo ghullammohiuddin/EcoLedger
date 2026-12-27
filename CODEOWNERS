@@ -1,0 +1,19 @@
+# CODEOWNERS — EcoLedger
+# See https://docs.github.com/en/repositories/managing-your-repositorys-features/managing-repository-settings/about-codeowners
+
+# Role A — Platform and Security (Team Lead)
+/backend/src/config/ @ghullammohiuddin
+/backend/src/modules/auth/ @ghullammohiuddin
+/backend/src/lib/audit.ts @ghullammohiuddin
+/backend/src/lib/notify.ts @ghullammohiuddin
+/backend/src/lib/socket.ts @ghullammohiuddin
+
+# Role B — Bakhtawar, Emissions Core
+/backend/src/modules/emissions/ @soomrobakhtawar506-blip
+
+# Role C — Hameed, Verification and Suppliers
+/backend/src/modules/verification/ @Hameed786sahi
+/backend/src/modules/suppliers/ @Hameed786sahi
+
+# Role D — Amna, Public Face and Reporting
+/frontend/ @AmnaArshad-coder
