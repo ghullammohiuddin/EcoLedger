@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import { env } from './config/env';
 import { errorHandler } from './middleware/error-handler';
 import { notFoundHandler } from './middleware/not-found';
+import { apiLimiter, authLimiter } from './middleware/rate-limit';
 import { healthRouter } from './modules/health/health.routes';
 import authRouter from './modules/auth/auth.routes';
 import { branchesRouter } from './modules/branches/branches.routes';
@@ -13,6 +14,8 @@ import auditRouter from './modules/audit/audit.routes';
 import notificationsRouter from './modules/notifications/notifications.routes';
 
 export const app = express();
+
+app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(
@@ -28,8 +31,11 @@ if (env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+app.use('/api/v1', apiLimiter);
+
 const apiRouter = Router();
 apiRouter.use('/health', healthRouter);
+apiRouter.use('/auth', authLimiter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/branches', branchesRouter);
 apiRouter.use('/audit-logs', auditRouter);
