@@ -99,7 +99,7 @@ router.post('/logout', requireAuth, (req: Request, res: Response): void => {
  * @desc    Refresh access token using refresh token cookie
  * @access  Private
  */
-router.post('/refresh', requireAuth, async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+router.post('/refresh', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { accessToken } = await refreshAccessToken(req.cookies?.refreshToken || '');
 
