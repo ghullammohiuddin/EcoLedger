@@ -1,4 +1,5 @@
 import request from 'supertest';
+import { Prisma } from '@prisma/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../../app';
 import { Role, signAccessToken } from '../auth/auth.jwt';
@@ -11,6 +12,9 @@ const prismaMock = vi.hoisted(() => ({
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
+  },
+  auditLog: {
+    create: vi.fn().mockResolvedValue({}),
   },
 }));
 
@@ -83,7 +87,7 @@ describe('Branches API (/api/v1/branches)', () => {
     });
     expect(prismaMock.branch.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: { organizationId: ORG_A_ID },
+        where: { organizationId: ORG_A_ID, isActive: true },
         skip: 0,
         take: 10,
       })
@@ -125,6 +129,15 @@ describe('Branches API (/api/v1/branches)', () => {
         location: 'Karachi',
       },
     });
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          action: 'CREATE',
+          entity: 'Branch',
+          entityId: BRANCH_ID,
+        }),
+      })
+    );
   });
 
   it('returns 404 when reading a branch owned by another organization', async () => {
@@ -163,16 +176,28 @@ describe('Branches API (/api/v1/branches)', () => {
     expect(prismaMock.branch.findFirst).toHaveBeenCalledWith({
       where: { id: BRANCH_ID, organizationId: ORG_A_ID },
     });
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          action: 'UPDATE',
+          entity: 'Branch',
+          entityId: BRANCH_ID,
+        }),
+      })
+    );
   });
 
-  it('deletes a branch after confirming tenant ownership', async () => {
-    prismaMock.branch.findFirst.mockResolvedValue({
+  it('deactivates a branch (soft delete) after confirming tenant ownership', async () => {
+    const existing = {
       id: BRANCH_ID,
       organizationId: ORG_A_ID,
       name: 'Temp',
       location: null,
-    });
-    prismaMock.branch.delete.mockResolvedValue({});
+      isActive: true,
+    };
+    const deactivated = { ...existing, isActive: false };
+    prismaMock.branch.findFirst.mockResolvedValue(existing);
+    prismaMock.branch.update.mockResolvedValue(deactivated);
 
     const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
     const res = await request(app)
@@ -180,8 +205,81 @@ describe('Branches API (/api/v1/branches)', () => {
       .set('Authorization', `Bearer ${token}`);
 
     expect(res.status).toBe(204);
-    expect(prismaMock.branch.delete).toHaveBeenCalledWith({
+    expect(prismaMock.branch.update).toHaveBeenCalledWith({
       where: { id: BRANCH_ID },
+      data: { isActive: false },
     });
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          action: 'DELETE',
+          entity: 'Branch',
+          entityId: BRANCH_ID,
+        }),
+      })
+    );
+  });
+
+  it('hides inactive branches by default in list', async () => {
+    const activeBranches = [{ id: BRANCH_ID, organizationId: ORG_A_ID, name: 'Active', isActive: true }];
+    prismaMock.branch.findMany.mockResolvedValue(activeBranches);
+    prismaMock.branch.count.mockResolvedValue(1);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .get('/api/v1/branches')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(prismaMock.branch.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          organizationId: ORG_A_ID,
+          isActive: true,
+        }),
+      })
+    );
+  });
+
+  it('includes inactive branches when includeInactive is true', async () => {
+    const allBranches = [{ id: BRANCH_ID, organizationId: ORG_A_ID, name: 'Temp', isActive: false }];
+    prismaMock.branch.findMany.mockResolvedValue(allBranches);
+    prismaMock.branch.count.mockResolvedValue(1);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .get('/api/v1/branches?includeInactive=true')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(prismaMock.branch.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          organizationId: ORG_A_ID,
+        }),
+      })
+    );
+    expect(prismaMock.branch.findMany).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ isActive: true }),
+      })
+    );
+  });
+
+  it('returns 409 when creating a duplicate branch name in the same organization', async () => {
+    const prismaError = new Prisma.PrismaClientKnownRequestError('Unique constraint failed', {
+      code: 'P2002',
+      clientVersion: '6.19.3',
+    });
+    prismaMock.branch.create.mockRejectedValue(prismaError);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/branches')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ name: 'Duplicate Name', location: 'Lahore' });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('BRANCH_DUPLICATE_NAME');
   });
 });

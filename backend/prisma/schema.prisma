@@ -136,6 +136,7 @@ model Branch {
   organizationId String
   name        String
   location    String?
+  isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -145,6 +146,7 @@ model Branch {
   users          User[]
   targets        Target[]
 
+  @@unique([organizationId, name])
   @@map("branches")
 }
 
