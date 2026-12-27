@@ -7,6 +7,8 @@ import { env } from './config/env';
 import { errorHandler } from './middleware/error-handler';
 import { notFoundHandler } from './middleware/not-found';
 import { healthRouter } from './modules/health/health.routes';
+import authRouter from './modules/auth/auth.routes';
+import { branchesRouter } from './modules/branches/branches.routes';
 
 export const app = express();
 
@@ -26,6 +28,8 @@ if (env.NODE_ENV !== 'test') {
 
 const apiRouter = Router();
 apiRouter.use('/health', healthRouter);
+apiRouter.use('/auth', authRouter);
+apiRouter.use('/branches', branchesRouter);
 
 app.use('/api/v1', apiRouter);
 

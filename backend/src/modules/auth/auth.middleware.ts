@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { verifyAccessToken, Role } from './jwt';
+import { verifyAccessToken, Role } from './auth.jwt';
 import { AppError } from '../../lib/app-error';
 
 export interface AuthRequest extends Request {
@@ -12,6 +12,7 @@ export interface AuthRequest extends Request {
 }
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace -- Express.Request augmentation for req.user
   namespace Express {
     interface Request {
       user?: {
