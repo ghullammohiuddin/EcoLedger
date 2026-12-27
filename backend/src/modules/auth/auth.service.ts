@@ -85,6 +85,10 @@ export async function refreshAccessToken(refreshToken: string): Promise<{ access
     throw new AppError('AUTH_INVALID_TOKEN', 'Invalid or expired refresh token', 401);
   }
 
+  if (!user.isActive) {
+    throw new AppError('AUTH_USER_INACTIVE', 'User account is deactivated', 401);
+  }
+
   const payload: JwtPayload = {
     id: user.id,
     email: user.email,

@@ -2,7 +2,7 @@ import request from 'supertest';
 import bcrypt from 'bcryptjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../../app';
-import { Role, signAccessToken, signPurposeToken } from './auth.jwt';
+import { Role, signAccessToken, signPurposeToken, signRefreshToken } from './auth.jwt';
 
 const prismaMock = vi.hoisted(() => ({
   user: {
@@ -257,5 +257,49 @@ describe('Auth email flow (/api/v1/auth)', () => {
 
     expect(res.status).toBe(400);
     expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  // ---------- REFRESH ----------
+
+  it('rejects refresh for an inactive user with 401', async () => {
+    const refreshToken = signRefreshToken({
+      id: USER_ID,
+      email: 'inactive@green.test',
+      role: Role.ORG_ADMIN,
+      organizationId: ORG_ID,
+    });
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'inactive@green.test',
+      isActive: false,
+    });
+
+    const res = await request(app)
+      .post('/api/v1/auth/refresh')
+      .set('Cookie', `refreshToken=${refreshToken}`);
+
+    expect(res.status).toBe(401);
+    expect(res.body.error.code).toBe('AUTH_USER_INACTIVE');
+  });
+
+  it('refreshes access token for an active user', async () => {
+    const refreshToken = signRefreshToken({
+      id: USER_ID,
+      email: 'active@green.test',
+      role: Role.ORG_ADMIN,
+      organizationId: ORG_ID,
+    });
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'active@green.test',
+      isActive: true,
+    });
+
+    const res = await request(app)
+      .post('/api/v1/auth/refresh')
+      .set('Cookie', `refreshToken=${refreshToken}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
   });
 });
