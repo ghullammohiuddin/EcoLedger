@@ -94,6 +94,28 @@ describe('Branches API (/api/v1/branches)', () => {
     );
   });
 
+  it('treats includeInactive=false as inactive-hidden by default', async () => {
+    const mockBranches = [
+      { id: BRANCH_ID, organizationId: ORG_A_ID, name: 'HQ', location: 'Lahore' },
+    ];
+    prismaMock.branch.findMany.mockResolvedValue(mockBranches);
+    prismaMock.branch.count.mockResolvedValue(1);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .get('/api/v1/branches?includeInactive=false')
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(prismaMock.branch.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { organizationId: ORG_A_ID, isActive: true },
+        skip: 0,
+        take: 20,
+      })
+    );
+  });
+
   it('validates request body with Zod on create (400)', async () => {
     const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
     const res = await request(app)
@@ -212,7 +234,7 @@ describe('Branches API (/api/v1/branches)', () => {
     expect(prismaMock.auditLog.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
-          action: 'DELETE',
+          action: 'DEACTIVATE',
           entity: 'Branch',
           entityId: BRANCH_ID,
         }),

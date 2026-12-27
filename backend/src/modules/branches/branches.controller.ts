@@ -92,7 +92,7 @@ export async function remove(req: Request, res: Response, next: NextFunction): P
     await auditLog({
       userId: req.user?.id,
       organizationId,
-      action: 'DELETE',
+      action: 'DEACTIVATE',
       entity: 'Branch',
       entityId: req.params.id,
     });
