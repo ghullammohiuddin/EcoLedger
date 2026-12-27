@@ -3,17 +3,17 @@
 // Creates: Platform Admin, 1 demo organization, 1 user per role,
 // sample branches/departments, and sample emission factors labelled "Sample (demo data)".
 
-import { PrismaClient } from '@prisma/client';
+import { EmissionScope, PrismaClient, ResourceType } from '@prisma/client';
+import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
 async function main() {
   console.log('Seeding base data...');
 
-  // ---- Password hash placeholder ----
-  // In production this would be bcrypt-hashed. For the seed we use a clear placeholder
-  // that the auth service will treat as "must reset on first login".
-  const passwordHash = '$2b$10$SEED_PLACEHOLDER_DO_NOT_USE_IN_PRODUCTION';
+  // Demo password for all seeded users (used by local dev and CI).
+  // The auth tests log in with admin@ecoledger.demo / DemoPass123!.
+  const passwordHash = await bcrypt.hash('DemoPass123!', 10);
 
   // ---- Platform Admin ----
   const platformAdmin = await prisma.user.upsert({
@@ -146,7 +146,13 @@ async function main() {
   console.log('Created users: org admin, sustainability manager, dept manager, supplier, auditor');
 
   // ---- Emission factors (global defaults, labelled as sample/demo data) ----
-  const factors = [
+  const factors: {
+    resourceType: ResourceType;
+    unit: string;
+    kgCO2ePerUnit: string;
+    scope: EmissionScope;
+    sourceLabel: string;
+  }[] = [
     {
       resourceType: 'ELECTRICITY',
       unit: 'kWh',

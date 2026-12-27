@@ -1,6 +1,6 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { login, refreshAccessToken } from './service';
-import { requireAuth } from './middleware';
+import { login, refreshAccessToken } from './auth.service';
+import { requireAuth } from './auth.middleware';
 import { AppError } from '../../lib/app-error';
 
 const router = Router();
@@ -39,7 +39,7 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction): P
       success: true,
       data: { id, email, role, organizationId },
     });
-  } catch (error: any) {
+  } catch (error) {
     next(error);
   }
 });
@@ -101,7 +101,7 @@ router.post('/refresh', requireAuth, async (req: Request, res: Response, next: N
       success: true,
       data: { message: 'Access token refreshed' },
     });
-  } catch (error: any) {
+  } catch (error) {
     next(error);
   }
 });

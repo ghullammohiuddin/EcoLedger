@@ -1,4 +1,4 @@
-import { signAccessToken, signRefreshToken, JwtPayload, verifyRefreshToken } from './jwt';
+import { signAccessToken, signRefreshToken, JwtPayload, verifyRefreshToken } from './auth.jwt';
 import { prisma } from '../../lib/prisma';
 import { AppError } from '../../lib/app-error';
 import bcrypt from 'bcryptjs';

@@ -3,7 +3,7 @@ import { describe, expect, it, beforeAll, afterAll } from 'vitest';
 import { app } from '../../app';
 import { prisma } from '../../lib/prisma';
 
-import { Role } from '../auth/jwt';
+import { Role } from './auth.jwt';
 
 describe('Auth module', () => {
   let serverToken: string;
