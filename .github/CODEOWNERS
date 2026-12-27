@@ -1,61 +1,58 @@
 # EcoLedger CODEOWNERS
-# Replace the placeholder comments below with each owner's GitHub @username.
-# Format: <path> @username
-# See PROJECT_CONTEXT.md and ROLE_*.md for full ownership details.
 
 # --- Role A: Platform and Security (Technical Lead) ---
-# /docker-compose.yml                              @<role-a>
-# /.github/                                        @<role-a>
-# /docs/                                           @<role-a>
-# /PROJECT_CONTEXT.md                              @<role-a>
-# /AGENTS.md                                       @<role-a>
-# /backend/prisma/schema.prisma                    @<role-a>
-# /backend/prisma/migrations/                      @<role-a>
-# /backend/prisma/seed/index.ts                    @<role-a>
-# /backend/src/middleware/                         @<role-a>
-# /backend/src/lib/                                @<role-a>
-# /backend/src/modules/auth/                       @<role-a>
-# /backend/src/modules/users/                      @<role-a>
-# /backend/src/modules/organizations/              @<role-a>
-# /backend/src/modules/audit/                      @<role-a>
-# /backend/src/modules/notifications/              @<role-a>
-# /frontend/src/app/(auth)/                        @<role-a>
-# /frontend/src/app/(dashboard)/admin/             @<role-a>
-# /frontend/src/lib/api.ts                         @<role-a>
-# /frontend/src/components/shared/                 @<role-a>
+/docker-compose.yml @ghullammohiuddin
+/.github/ @ghullammohiuddin
+/docs/ @ghullammohiuddin
+/PROJECT_CONTEXT.md @ghullammohiuddin
+/AGENTS.md @ghullammohiuddin
+/backend/prisma/schema.prisma @ghullammohiuddin
+/backend/prisma/migrations/ @ghullammohiuddin
+/backend/prisma/seed/index.ts @ghullammohiuddin
+/backend/src/middleware/ @ghullammohiuddin
+/backend/src/lib/ @ghullammohiuddin
+/backend/src/modules/auth/ @ghullammohiuddin
+/backend/src/modules/users/ @ghullammohiuddin
+/backend/src/modules/organizations/ @ghullammohiuddin
+/backend/src/modules/audit/ @ghullammohiuddin
+/backend/src/modules/notifications/ @ghullammohiuddin
+/frontend/src/app/(auth)/ @ghullammohiuddin
+/frontend/src/app/(dashboard)/admin/ @ghullammohiuddin
+/frontend/src/lib/api.ts @ghullammohiuddin
+/frontend/src/components/shared/ @ghullammohiuddin
 
 # --- Role B: Emissions Core ---
-# /backend/src/modules/branches/                   @<role-b>
-# /backend/src/modules/departments/                @<role-b>
-# /backend/src/modules/consumption/                @<role-b>
-# /backend/src/modules/emission-factors/           @<role-b>
-# /backend/src/modules/emissions/                  @<role-b>
-# /backend/prisma/seed/emissions.ts                @<role-b>
-# /frontend/src/features/organization-structure/   @<role-b>
-# /frontend/src/features/consumption/              @<role-b>
-# /frontend/src/features/emissions-calculator/     @<role-b>
+/backend/src/modules/branches/ @soomrobakhtawar506-blip
+/backend/src/modules/departments/ @soomrobakhtawar506-blip
+/backend/src/modules/consumption/ @soomrobakhtawar506-blip
+/backend/src/modules/emission-factors/ @soomrobakhtawar506-blip
+/backend/src/modules/emissions/ @soomrobakhtawar506-blip
+/backend/prisma/seed/emissions.ts @soomrobakhtawar506-blip
+/frontend/src/features/organization-structure/ @soomrobakhtawar506-blip
+/frontend/src/features/consumption/ @soomrobakhtawar506-blip
+/frontend/src/features/emissions-calculator/ @soomrobakhtawar506-blip
 
 # --- Role C: Verification and Suppliers (Git Steward) ---
-# /backend/src/modules/evidence/                   @<role-c>
-# /backend/src/modules/verification/               @<role-c>
-# /backend/src/modules/suppliers/                  @<role-c>
-# /backend/src/modules/assessments/                @<role-c>
-# /backend/src/modules/targets/                    @<role-c>
-# /backend/prisma/seed/verification.ts             @<role-c>
-# /frontend/src/features/verification/             @<role-c>
-# /frontend/src/features/suppliers/                @<role-c>
-# /frontend/src/features/targets/                  @<role-c>
-# /frontend/src/features/audit-log/                @<role-c>
+/backend/src/modules/evidence/ @Hameed786sahi
+/backend/src/modules/verification/ @Hameed786sahi
+/backend/src/modules/suppliers/ @Hameed786sahi
+/backend/src/modules/assessments/ @Hameed786sahi
+/backend/src/modules/targets/ @Hameed786sahi
+/backend/prisma/seed/verification.ts @Hameed786sahi
+/frontend/src/features/verification/ @Hameed786sahi
+/frontend/src/features/suppliers/ @Hameed786sahi
+/frontend/src/features/targets/ @Hameed786sahi
+/frontend/src/features/audit-log/ @Hameed786sahi
 
 # --- Role D: Public Face and Reporting ---
-# /docs/design/                                    @<role-d>
-# /docs/UI-KIT.md                                  @<role-d>
-# /backend/src/modules/reports/                    @<role-d>
-# /backend/src/modules/inquiries/                  @<role-d>
-# /backend/src/modules/ai/                         @<role-d>
-# /backend/prisma/seed/content.ts                  @<role-d>
-# /frontend/src/app/(public)/                      @<role-d>
-# /frontend/src/components/                        @<role-d>
-# /frontend/src/features/dashboards/               @<role-d>
-# /frontend/src/features/analytics/                @<role-d>
-# /frontend/src/features/reports/                  @<role-d>
+/docs/design/ @AmnaArshad-coder
+/docs/UI-KIT.md @AmnaArshad-coder
+/backend/src/modules/reports/ @AmnaArshad-coder
+/backend/src/modules/inquiries/ @AmnaArshad-coder
+/backend/src/modules/ai/ @AmnaArshad-coder
+/backend/prisma/seed/content.ts @AmnaArshad-coder
+/frontend/src/app/(public)/ @AmnaArshad-coder
+/frontend/src/components/ @AmnaArshad-coder
+/frontend/src/features/dashboards/ @AmnaArshad-coder
+/frontend/src/features/analytics/ @AmnaArshad-coder
+/frontend/src/features/reports/ @AmnaArshad-coder
