@@ -14,6 +14,8 @@ Location: `frontend/src/components/ui/`
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | `table.tsx` | Simple data table primitives |
 | `EmptyState` | `empty-state.tsx` | Friendly empty state with optional action |
 | `ErrorState` | `error-state.tsx` | Error state with optional retry |
+| `Modal` | `modal.tsx` | Dialog with overlay, Escape/overlay click to close |
+| `ToastProvider`, `useToast` | `toast.tsx` | Lightweight toast notifications (default/success/error, auto-dismiss 4s)
 
 Shared helper: `cn(...)` in `frontend/src/lib/utils.ts` (class merging).
 
