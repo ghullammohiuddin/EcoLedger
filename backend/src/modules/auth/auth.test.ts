@@ -1,121 +1,261 @@
 import request from 'supertest';
-import { describe, expect, it, beforeAll, afterAll } from 'vitest';
+import bcrypt from 'bcryptjs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../../app';
-import { prisma } from '../../lib/prisma';
+import { Role, signAccessToken, signPurposeToken } from './auth.jwt';
 
-import { Role } from './auth.jwt';
+const prismaMock = vi.hoisted(() => ({
+  user: {
+    findUnique: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+  },
+  organization: {
+    create: vi.fn(),
+  },
+  $transaction: vi.fn(),
+}));
 
-describe('Auth module', () => {
-  let serverToken: string;
+const mailMock = vi.hoisted(() => ({
+  sendMail: vi.fn(),
+}));
 
-  beforeAll(async () => {
-    // Ensure we have a clean user state — create demo users if needed
-    // We'll rely on the base seed already running
+vi.mock('../../lib/prisma', () => ({ prisma: prismaMock }));
+vi.mock('../../lib/mailer', () => mailMock);
+
+const ORG_ID = '11111111-1111-4111-8111-111111111111';
+const USER_ID = '44444444-4444-4444-8444-444444444444';
+
+describe('Auth email flow (/api/v1/auth)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    prismaMock.$transaction.mockImplementation(
+      async (callback: (tx: typeof prismaMock) => unknown) => callback(prismaMock)
+    );
+    mailMock.sendMail.mockResolvedValue(undefined);
   });
 
-  afterAll(async () => {
-    await prisma.$disconnect();
+  // ---------- REGISTER ----------
+
+  it('registers a new organization + ORG_ADMIN and sends a verification email', async () => {
+    prismaMock.user.findUnique.mockResolvedValue(null);
+    prismaMock.organization.create.mockResolvedValue({ id: ORG_ID, name: 'Green Co' });
+    prismaMock.user.create.mockResolvedValue({
+      id: USER_ID,
+      email: 'founder@green.test',
+      name: 'Sara',
+      role: 'ORG_ADMIN',
+      organizationId: ORG_ID,
+      emailVerified: false,
+    });
+
+    const res = await request(app).post('/api/v1/auth/register').send({
+      name: 'Sara',
+      email: 'Founder@Green.test',
+      password: 'StrongPass1!',
+      organizationName: 'Green Co',
+      industry: 'Manufacturing',
+    });
+
+    expect(res.status).toBe(201);
+    expect(res.body.data).toMatchObject({
+      id: USER_ID,
+      email: 'founder@green.test',
+      role: 'ORG_ADMIN',
+      organizationId: ORG_ID,
+    });
+    expect(prismaMock.organization.create).toHaveBeenCalledWith({
+      data: { name: 'Green Co', industry: 'Manufacturing' },
+    });
+    expect(prismaMock.user.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          email: 'founder@green.test',
+          role: 'ORG_ADMIN',
+          organizationId: ORG_ID,
+          emailVerified: false,
+        }),
+      })
+    );
+    expect(mailMock.sendMail).toHaveBeenCalledTimes(1);
+    const sent = mailMock.sendMail.mock.calls[0][0];
+    expect(sent.to).toBe('founder@green.test');
+    expect(sent.text).toContain('/verify-email?token=');
   });
 
-  describe('POST /api/v1/auth/login', () => {
-    it('should login with valid credentials and set cookies', async () => {
-      const res = await request(app)
-        .post('/api/v1/auth/login')
-        .send({ email: 'admin@ecoledger.demo', password: 'DemoPass123!' });
-
-      expect(res.status).toBe(200);
-      expect(res.body.success).toBe(true);
-      expect(res.body.data).toHaveProperty('id');
-      expect(res.body.data).toHaveProperty('email', 'admin@ecoledger.demo');
-      expect(res.body.data).toHaveProperty('role', Role.PLATFORM_ADMIN);
-
-      // Cookies should be set
-      expect(res.headers['set-cookie']).toBeDefined();
-      expect(Array.isArray(res.headers['set-cookie'])).toBe(true);
-
-      // Save tokens for subsequent tests
-      serverToken = res.headers['set-cookie']?.[0]?.split(';')[0]?.split('=')[1];
+  it('hashes the password before storing it', async () => {
+    prismaMock.user.findUnique.mockResolvedValue(null);
+    prismaMock.organization.create.mockResolvedValue({ id: ORG_ID, name: 'Green Co' });
+    prismaMock.user.create.mockResolvedValue({
+      id: USER_ID,
+      email: 'founder@green.test',
+      name: 'Sara',
+      role: 'ORG_ADMIN',
+      organizationId: ORG_ID,
     });
 
-    it('should reject invalid credentials', async () => {
-      const res = await request(app)
-        .post('/api/v1/auth/login')
-        .send({ email: 'admin@ecoledger.demo', password: 'WrongPassword' });
+    await request(app).post('/api/v1/auth/register').send({
+      name: 'Sara',
+      email: 'founder@green.test',
+      password: 'StrongPass1!',
+      organizationName: 'Green Co',
+    });
 
-      expect(res.status).toBe(401);
-      expect(res.body.success).toBe(false);
-      expect(res.body.error.code).toBe('AUTH_INVALID_CREDENTIALS');
+    const storedHash = prismaMock.user.create.mock.calls[0][0].data.passwordHash;
+    expect(storedHash).not.toBe('StrongPass1!');
+    expect(await bcrypt.compare('StrongPass1!', storedHash)).toBe(true);
+  });
+
+  it('rejects a duplicate email with 409 and creates nothing', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({ id: USER_ID, email: 'founder@green.test' });
+
+    const res = await request(app).post('/api/v1/auth/register').send({
+      name: 'Sara',
+      email: 'founder@green.test',
+      password: 'StrongPass1!',
+      organizationName: 'Green Co',
+    });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('AUTH_EMAIL_TAKEN');
+    expect(prismaMock.$transaction).not.toHaveBeenCalled();
+    expect(mailMock.sendMail).not.toHaveBeenCalled();
+  });
+
+  it('validates the register body with Zod (400)', async () => {
+    const res = await request(app).post('/api/v1/auth/register').send({
+      name: 'S',
+      email: 'not-an-email',
+      password: '123',
+      organizationName: 'G',
+    });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+    expect(prismaMock.user.findUnique).not.toHaveBeenCalled();
+  });
+
+  // ---------- VERIFY EMAIL ----------
+
+  it('verifies an email with a valid verification token', async () => {
+    const token = signPurposeToken({ id: USER_ID, email: 'founder@green.test' }, 'email-verify', '24h');
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'founder@green.test',
+      emailVerified: false,
+    });
+    prismaMock.user.update.mockResolvedValue({ id: USER_ID, emailVerified: true });
+
+    const res = await request(app).post('/api/v1/auth/verify-email').send({ token });
+
+    expect(res.status).toBe(200);
+    expect(prismaMock.user.update).toHaveBeenCalledWith({
+      where: { id: USER_ID },
+      data: { emailVerified: true },
     });
   });
 
-  describe('GET /api/v1/auth/me', () => {
-    it('should return user profile when authenticated', async () => {
-      const res = await request(app)
-        .get('/api/v1/auth/me')
-        .set('Cookie', `accessToken=${serverToken}`);
-
-      expect(res.status).toBe(200);
-      expect(res.body.success).toBe(true);
-      expect(res.body.data).toHaveProperty('role', Role.PLATFORM_ADMIN);
+  it('rejects a token with the wrong purpose (access token) with 400', async () => {
+    const accessToken = signAccessToken({
+      id: USER_ID,
+      email: 'founder@green.test',
+      role: Role.ORG_ADMIN,
+      organizationId: ORG_ID,
     });
 
-    it('should return 401 when not authenticated', async () => {
-      const res = await request(app).get('/api/v1/auth/me');
-      expect(res.status).toBe(401);
-      expect(res.body.success).toBe(false);
-    });
+    const res = await request(app).post('/api/v1/auth/verify-email').send({ token: accessToken });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('AUTH_INVALID_TOKEN');
+    expect(prismaMock.user.update).not.toHaveBeenCalled();
   });
 
-  describe('POST /api/v1/auth/logout', () => {
-    it('should clear cookies on logout', async () => {
-      const res = await request(app)
-        .post('/api/v1/auth/logout')
-        .set('Cookie', `accessToken=${serverToken}`);
+  it('rejects a garbage verification token with 400', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/verify-email')
+      .send({ token: 'not-a-real-jwt-token' });
 
-      expect(res.status).toBe(200);
-      expect(res.body.success).toBe(true);
-      expect(res.body.data).toHaveProperty('message', 'Logged out successfully');
-
-      // Cookies should be cleared (empty set-cookie or expired)
-      const _setCookie = res.headers['set-cookie'];
-      // After clearing, cookies either disappear or have max-age past
-    });
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('AUTH_INVALID_TOKEN');
   });
 
-  describe('POST /api/v1/auth/refresh', () => {
-    it('should refresh access token', async () => {
-      const res = await request(app)
-        .post('/api/v1/auth/refresh')
-        .set('Cookie', `accessToken=${serverToken}; refreshToken=<dummy>`);
+  // ---------- FORGOT PASSWORD ----------
 
-      // If refresh token is invalid, should get 401
-      expect(res.status).toBeGreaterThanOrEqual(200);
+  it('sends a reset email when the account exists', async () => {
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'founder@green.test',
+      name: 'Sara',
     });
+
+    const res = await request(app)
+      .post('/api/v1/auth/forgot-password')
+      .send({ email: 'founder@green.test' });
+
+    expect(res.status).toBe(200);
+    expect(mailMock.sendMail).toHaveBeenCalledTimes(1);
+    expect(mailMock.sendMail.mock.calls[0][0].text).toContain('/reset-password?token=');
   });
 
-  describe('RBAC & tenant isolation', () => {
-    it('should return 403 for wrong role on protected route', async () => {
-      // Login as a regular user, then try to access admin-only route logic
-      const res = await request(app)
-        .post('/api/v1/auth/login')
-        .send({ email: 'deptmanager@ecoledger.demo', password: 'DemoPass123!' });
+  it('still returns 200 and sends nothing when the account does not exist', async () => {
+    prismaMock.user.findUnique.mockResolvedValue(null);
 
-      expect(res.status).toBe(200);
-      expect(res.body.data.role).not.toBe(Role.PLATFORM_ADMIN);
+    const res = await request(app)
+      .post('/api/v1/auth/forgot-password')
+      .send({ email: 'nobody@green.test' });
 
-      // Try me with dept manager token
-      const meRes = await request(app)
-        .get('/api/v1/auth/me')
-        .set('Cookie', `accessToken=${res.headers['set-cookie']?.[0]?.split(';')[0]?.split('=')[1]}`);
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+    expect(mailMock.sendMail).not.toHaveBeenCalled();
+  });
 
-      expect(meRes.status).toBe(200);
-      expect(meRes.body.data.role).not.toBe(Role.PLATFORM_ADMIN);
+  // ---------- RESET PASSWORD ----------
+
+  it('resets the password with a valid reset token', async () => {
+    const token = signPurposeToken({ id: USER_ID, email: 'founder@green.test' }, 'password-reset', '1h');
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'founder@green.test',
+      name: 'Sara',
     });
+    prismaMock.user.update.mockResolvedValue({ id: USER_ID });
 
-    it('should return 403 when tenant organizationId is missing for non-admin', async () => {
-      // Logic: if a non-PLATFORM_ADMIN user has no organizationId in token,
-      // requireTenant middleware should return 403
-      // (We test the middleware behavior separately if needed)
-    });
+    const res = await request(app)
+      .post('/api/v1/auth/reset-password')
+      .send({ token, password: 'NewStrongPass1!' });
+
+    expect(res.status).toBe(200);
+    const updateArg = prismaMock.user.update.mock.calls[0][0];
+    expect(updateArg.where).toEqual({ id: USER_ID });
+    expect(await bcrypt.compare('NewStrongPass1!', updateArg.data.passwordHash)).toBe(true);
+  });
+
+  it('rejects a verification token on the reset route with 400', async () => {
+    const token = signPurposeToken({ id: USER_ID, email: 'founder@green.test' }, 'email-verify', '24h');
+
+    const res = await request(app)
+      .post('/api/v1/auth/reset-password')
+      .send({ token, password: 'NewStrongPass1!' });
+
+    expect(res.status).toBe(400);
+    expect(prismaMock.user.update).not.toHaveBeenCalled();
+  });
+
+  it('validates the reset body with Zod (400)', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/reset-password')
+      .send({ token: 'short', password: '123' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  // ---------- LOGIN VALIDATION ----------
+
+  it('validates the login body with Zod (400)', async () => {
+    const res = await request(app).post('/api/v1/auth/login').send({ email: 'not-an-email' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
   });
 });

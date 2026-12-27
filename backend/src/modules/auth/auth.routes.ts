@@ -1,6 +1,21 @@
 import { Router, Request, Response, NextFunction } from 'express';
-import { login, refreshAccessToken } from './auth.service';
+import {
+  login,
+  refreshAccessToken,
+  register,
+  verifyEmail,
+  forgotPassword,
+  resetPassword,
+} from './auth.service';
 import { requireAuth } from './auth.middleware';
+import { validateBody } from '../../middleware/validate';
+import {
+  loginSchema,
+  registerSchema,
+  verifyEmailSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} from './auth.schema';
 import { AppError } from '../../lib/app-error';
 
 const router = Router();
@@ -11,7 +26,7 @@ const router = Router();
  * @desc    Login user, set httpOnly access/refresh cookies
  * @access  Public
  */
-router.post('/login', async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+router.post('/login', validateBody(loginSchema), async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const { email: userEmail, password: userPassword } = req.body;
     const result = await login(userEmail, userPassword);
@@ -101,6 +116,69 @@ router.post('/refresh', requireAuth, async (req: Request, res: Response, next: N
       success: true,
       data: { message: 'Access token refreshed' },
     });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------- REGISTER ----------
+/**
+ * @route   POST /api/v1/auth/register
+ * @desc    Create an organization and its first ORG_ADMIN user, send a verification email
+ * @access  Public
+ */
+router.post('/register', validateBody(registerSchema), async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const data = await register(req.body);
+    res.status(201).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------- VERIFY EMAIL ----------
+/**
+ * @route   POST /api/v1/auth/verify-email
+ * @desc    Confirm the user's email using the token from the verification link
+ * @access  Public
+ */
+router.post('/verify-email', validateBody(verifyEmailSchema), async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const data = await verifyEmail(req.body.token);
+    res.status(200).json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------- FORGOT PASSWORD ----------
+/**
+ * @route   POST /api/v1/auth/forgot-password
+ * @desc    Send a password reset link if the email belongs to an account (always 200)
+ * @access  Public
+ */
+router.post('/forgot-password', validateBody(forgotPasswordSchema), async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    await forgotPassword(req.body.email);
+    res.status(200).json({
+      success: true,
+      data: { message: 'If that email exists, a password reset link has been sent' },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// ---------- RESET PASSWORD ----------
+/**
+ * @route   POST /api/v1/auth/reset-password
+ * @desc    Set a new password using the token from the reset link
+ * @access  Public
+ */
+router.post('/reset-password', validateBody(resetPasswordSchema), async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const data = await resetPassword(req.body.token, req.body.password);
+    res.status(200).json({ success: true, data });
   } catch (error) {
     next(error);
   }
