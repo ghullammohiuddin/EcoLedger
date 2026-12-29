@@ -8,6 +8,7 @@
 //
 // Run standalone: npx tsx prisma/seed/emissions.ts
 
+import 'dotenv/config';
 import {
   ConsumptionStatus,
   EmissionScope,
