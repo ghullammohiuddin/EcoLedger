@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Sustainability Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-warm-ivory text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-warm-ivory border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-forest-green text-white flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../ecoledger-home/EcoLedgerHome.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Home</a>
+        <a href="../ecoledger-about/EcoLedgerAbout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">About Us</a>
+        <a href="../ecoledger-services/EcoLedgerServices.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Our Services</a>
+        <a href="../ecoledger-pricing/EcoLedgerPricing.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 font-label text-label-lg text-primary hover:bg-pale-sage transition-colors duration-state-change">
+          Sign In
+        </a>
+        <a href="../ecoledger-register/EcoLedgerRegister.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span>Get Started</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-warm-ivory pt-12 pb-14 lg:pt-16 lg:pb-16 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="max-w-3xl flex flex-col gap-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-3.5 py-1.5 font-label text-label-md border border-sage-green">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">summarize</span>
+              <span>Sustainability Reports</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-pale-sage text-charcoal px-3.5 py-1.5 font-label text-label-md border border-outline-variant">
+              <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">info</span>
+              <span>Sample Demo Directory</span>
+            </span>
+          </div>
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-charcoal text-balance">
+            Transparent Environmental &amp; ESG Reporting
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            EcoLedger structures branch-level resource consumption, supporting evidence, and auditor-verified Scope 1, 2, and 3 calculations into clear annual sustainability disclosures. Browse illustrative sample reports below to see how organizations present verified emissions data.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Report Section -->
+    <section class="bg-pale-sage py-14 lg:py-16 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Featured Report</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Highlighted ESG Disclosure (Sample)</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white text-forest-green px-3.5 py-1.5 font-label text-label-md border border-sage-green">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+            <span>Verified Scope 1–3 Sample</span>
+          </span>
+        </div>
+
+        <article class="bg-white rounded-xl border border-outline-variant p-6 md:p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">FY 2025</span>
+              <span class="rounded-full bg-warm-ivory text-on-surface-variant px-3 py-1 font-label text-label-md border border-outline-variant">Sample Demo Report</span>
+            </div>
+            <h3 class="font-headline text-headline-lg text-charcoal text-balance">
+              FY 2025 Annual Corporate Sustainability &amp; GHG Ledger
+            </h3>
+            <p class="font-label text-label-lg text-primary">
+              Verdant Logistics Group (Sample Organization) · Jan 1 – Dec 31, 2025
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              An illustrative multi-branch ESG disclosure consolidating verified electricity, fleet fuel, water, and upstream purchased goods records across 14 regional hubs under GHG Protocol scope accounting.
+            </p>
+            <div class="pt-2">
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Scope 1 (Direct)</span>
+              <span class="font-mono text-headline-md text-charcoal tabular-nums">1,420 <span class="text-body-sm text-on-surface-variant">tCO₂e</span></span>
+            </div>
+            <div class="rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Scope 2 (Energy)</span>
+              <span class="font-mono text-headline-md text-charcoal tabular-nums">890 <span class="text-body-sm text-on-surface-variant">tCO₂e</span></span>
+            </div>
+            <div class="rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface-variant">Scope 3 (Value Chain)</span>
+              <span class="font-mono text-headline-md text-charcoal tabular-nums">3,150 <span class="text-body-sm text-on-surface-variant">tCO₂e</span></span>
+            </div>
+            <div class="rounded-lg bg-forest-green text-white p-4 flex flex-col gap-1">
+              <span class="font-label text-label-md text-pale-sage">Total Verified (Demo)</span>
+              <span class="font-mono text-headline-md text-white tabular-nums">5,460 <span class="text-body-sm text-pale-sage">tCO₂e</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reports Listing Section -->
+    <section class="bg-warm-ivory py-16 lg:py-20 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Report Directory</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Sample Sustainability Reports</h2>
+            <p class="font-body text-body-md text-on-surface-variant mt-1">
+              All entries below use clearly labelled sample data for prototype demonstration.
+            </p>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            <div class="relative flex-1 sm:w-72">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-md absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="report-search" type="search" placeholder="Search title or organization..." aria-label="Search sustainability reports" class="w-full rounded-full bg-white border border-outline-variant pl-10 pr-4 py-2.5 font-body text-body-md text-charcoal placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div class="shrink-0">
+              <label for="year-filter" class="sr-only">Filter by reporting year</label>
+              <select id="year-filter" class="w-full sm:w-44 rounded-full bg-white border border-outline-variant px-4 py-2.5 font-label text-label-lg text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="all">All Years</option>
+                <option value="2025">FY 2025</option>
+                <option value="2024">FY 2024</option>
+                <option value="2023">FY 2023</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-outline-variant">
+          <p id="results-count" class="font-body text-body-sm text-on-surface-variant">
+            Showing 6 of 9 sample reports
+          </p>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Quick reporting year filter">
+            <button type="button" data-year-btn="all" class="year-pill rounded-full bg-forest-green text-white px-3.5 py-1 font-label text-label-md transition-colors duration-state-change">All</button>
+            <button type="button" data-year-btn="2025" class="year-pill rounded-full bg-white text-on-surface-variant border border-outline-variant px-3.5 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">2025</button>
+            <button type="button" data-year-btn="2024" class="year-pill rounded-full bg-white text-on-surface-variant border border-outline-variant px-3.5 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">2024</button>
+            <button type="button" data-year-btn="2023" class="year-pill rounded-full bg-white text-on-surface-variant border border-outline-variant px-3.5 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">2023</button>
+          </div>
+        </div>
+
+        <!-- Reports Grid -->
+        <div id="reports-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2025" data-search="annual emissions &amp; resource report northwind packaging ltd sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">FY 2025</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Annual Emissions &amp; Resource Report</h3>
+              <p class="font-label text-label-md text-primary">Northwind Packaging Ltd. (Sample) · Q1–Q4 2025</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Verified plant electricity, natural gas heating, and corrugated material procurement across 6 regional facilities.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">640 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">510 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,820 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2025" data-search="retail branch carbon disclosure harborview retail co sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">FY 2025</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Retail Branch Carbon Disclosure</h3>
+              <p class="font-label text-label-md text-primary">Harborview Retail Co. (Sample) · Jan – Dec 2025</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Store-level electricity, municipal water, and last-mile delivery fuel accounting across 22 retail locations.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">315 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">940 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,490 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2024" data-search="cold chain &amp; processing esg summary cascadia food systems sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">FY 2024</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Cold Chain &amp; Processing ESG Summary</h3>
+              <p class="font-label text-label-md text-primary">Cascadia Food Systems (Sample) · FY 2024</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Refrigeration electricity, diesel generator fuel, and supplier packaging emissions verified by internal audit.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">980 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,120 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">2,410 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2024" data-search="regional clinic environmental ledger summit healthcare network sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">FY 2024</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Regional Clinic Environmental Ledger</h3>
+              <p class="font-label text-label-md text-primary">Summit Healthcare Network (Sample) · FY 2024</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Campus HVAC electricity, backup fuel, water usage, and medical supply chain emissions across 8 clinics.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">410 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">760 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,650 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2024" data-search="industrial operations carbon report oakridge manufacturing sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">FY 2024</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Industrial Operations Carbon Report</h3>
+              <p class="font-label text-label-md text-primary">Oakridge Manufacturing (Sample) · FY 2024</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Assembly line power consumption, process fuel, and raw metal supplier assessments for annual target tracking.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,280 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">950 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">2,940 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="report-card bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2023" data-search="warehouse energy &amp; freight baseline meridian cold storage sample">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-pale-sage text-charcoal px-3 py-1 font-label text-label-md border border-outline-variant">FY 2023</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Warehouse Energy &amp; Freight Baseline</h3>
+              <p class="font-label text-label-md text-primary">Meridian Cold Storage (Sample) · FY 2023</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Baseline year inventory establishing verified electricity, fleet diesel, and business travel benchmarks.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">790 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,040 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,760 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 7 (Initially hidden for Load More) -->
+          <article class="report-card extra-report bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2025" data-search="hospitality water &amp; energy ledger clearwater hospitality sample" hidden>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">FY 2025</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Hospitality Water &amp; Energy Ledger</h3>
+              <p class="font-label text-label-md text-primary">Clearwater Hospitality (Sample) · FY 2025</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Property-level electricity, natural gas, water consumption, and catering procurement across 11 hotels.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">520 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">830 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,380 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 8 (Initially hidden for Load More) -->
+          <article class="report-card extra-report bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2023" data-search="forestry &amp; distribution emissions report timberline supply co sample" hidden>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-pale-sage text-charcoal px-3 py-1 font-label text-label-md border border-outline-variant">FY 2023</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Forestry &amp; Distribution Emissions Report</h3>
+              <p class="font-label text-label-md text-primary">Timberline Supply Co. (Sample) · FY 2023</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Mill electricity, heavy transport fuel, and supplier sustainability assessments compiled for annual review.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,110 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">620 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">2,190 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 9 (Initially hidden for Load More) -->
+          <article class="report-card extra-report bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5 shadow-sm h-full" data-year="2023" data-search="apparel supply chain esg disclosure crestview textiles sample" hidden>
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="rounded-full bg-pale-sage text-charcoal px-3 py-1 font-label text-label-md border border-outline-variant">FY 2023</span>
+                <span class="font-label text-label-md text-on-surface-variant">Sample Demo</span>
+              </div>
+              <h3 class="font-title text-title-lg text-charcoal">Apparel Supply Chain ESG Disclosure</h3>
+              <p class="font-label text-label-md text-primary">Crestview Textiles (Sample) · FY 2023</p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Dye-house water tracking, facility electricity, and Tier 1 supplier emission disclosures verified in EcoLedger.
+              </p>
+            </div>
+            <div class="flex flex-col gap-4 pt-4 border-t border-outline-variant">
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">470 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">710 t</span>
+                </div>
+                <div class="rounded-md bg-warm-ivory p-2">
+                  <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">2,640 t</span>
+                </div>
+              </div>
+              <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-4 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="bg-white rounded-xl border border-outline-variant p-10 text-center flex flex-col items-center gap-3 mt-6" hidden>
+          <span class="material-symbols-outlined text-display-lg text-sage-green" aria-hidden="true">search_off</span>
+          <h3 class="font-title text-title-lg text-charcoal">No matching sample reports found</h3>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md">
+            Try clearing your search term or selecting a different reporting year.
+          </p>
+          <button id="reset-filters-btn" type="button" class="mt-2 rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+            Reset Filters
+          </button>
+        </div>
+
+        <!-- Load More / Pagination -->
+        <div class="mt-10 flex flex-col items-center gap-3">
+          <button id="load-more-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-outline-variant px-7 py-3 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+            <span>Load More Sample Reports</span>
+          </button>
+          <span id="pagination-hint" class="font-body text-body-sm text-on-surface-variant">Page 1 of 2 · 3 more sample reports available</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="bg-warm-ivory py-16 lg:py-20">
+      <div class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="rounded-xl bg-forest-green text-white p-8 lg:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
+          <div class="max-w-xl">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-white text-balance">Publish your own verified ESG report.</h2>
+            <p class="font-body text-body-lg text-pale-sage mt-2 text-pretty">Collect branch consumption, verify supporting evidence, and generate Scope 1, 2, and 3 sustainability reports in one workspace.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="../ecoledger-register/EcoLedgerRegister.html" class="rounded-full bg-white text-forest-green px-6 py-3 font-label text-label-lg hover:bg-pale-sage transition-colors duration-state-change">Create Account</a>
+            <a href="../ecoledger-services/EcoLedgerServices.html" class="rounded-full border border-sage-green text-white px-6 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Our Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-green text-white py-14 border-t border-secondary">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-10 border-b border-secondary">
+        <div class="md:col-span-5 flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-pale-sage text-forest-green flex items-center justify-center font-mono font-semibold">EL</span>
+            <span class="font-headline text-headline-md text-white">EcoLedger</span>
+          </div>
+          <p class="font-body text-body-md text-pale-sage max-w-sm">
+            Environmental intelligence and verifiable ESG accounting software for organizations.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Platform</h4>
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="font-body text-body-sm text-pale-sage hover:text-white">Home</a>
+          <a href="../ecoledger-about/EcoLedgerAbout.html" class="font-body text-body-sm text-pale-sage hover:text-white">About Us</a>
+          <a href="../ecoledger-services/EcoLedgerServices.html" class="font-body text-body-sm text-pale-sage hover:text-white">Our Services</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Standards</h4>
+          <a href="../ecoledger-services/EcoLedgerServices.html" class="font-body text-body-sm text-pale-sage hover:text-white">GHG Protocol Scopes</a>
+          <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="font-body text-body-sm text-pale-sage hover:text-white">ESG Reporting</a>
+          <a href="../ecoledger-pricing/EcoLedgerPricing.html" class="font-body text-body-sm text-pale-sage hover:text-white">Pricing Plans</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Account</h4>
+          <a href="../ecoledger-login/EcoLedgerLogin.html" class="font-body text-body-sm text-pale-sage hover:text-white">Sign In</a>
+          <a href="../ecoledger-register/EcoLedgerRegister.html" class="font-body text-body-sm text-pale-sage hover:text-white">Create Account</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-pale-sage">
+        <span>© 2026 EcoLedger Technologies. Structured around GHG Protocol scopes.</span>
+        <span class="font-mono">Pale Sage Sustainability Design System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('report-search');
+      const yearSelect = document.getElementById('year-filter');
+      const yearPills = document.querySelectorAll('.year-pill');
+      const cards = Array.from(document.querySelectorAll('.report-card'));
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const paginationHint = document.getElementById('pagination-hint');
+      const resultsCount = document.getElementById('results-count');
+      const emptyState = document.getElementById('empty-state');
+      const resetBtn = document.getElementById('reset-filters-btn');
+
+      let showAll = false;
+      let activeYear = 'all';
+
+      function syncPills() {
+        yearPills.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-year-btn') === activeYear;
+          btn.className = isMatch
+            ? 'year-pill rounded-full bg-forest-green text-white px-3.5 py-1 font-label text-label-md transition-colors duration-state-change'
+            : 'year-pill rounded-full bg-white text-on-surface-variant border border-outline-variant px-3.5 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change';
+        });
+      }
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const isFiltered = query.length > 0 || activeYear !== 'all';
+        let visibleCount = 0;
+        let matchingCount = 0;
+
+        cards.forEach((card) => {
+          const cardYear = card.getAttribute('data-year');
+          const cardText = (card.getAttribute('data-search') || '').toLowerCase();
+          const matchesYear = activeYear === 'all' || cardYear === activeYear;
+          const matchesQuery = !query || cardText.includes(query);
+          const matches = matchesYear && matchesQuery;
+
+          if (matches) {
+            matchingCount += 1;
+            const isExtra = card.classList.contains('extra-report');
+            if (isFiltered || showAll || !isExtra) {
+              card.hidden = false;
+              visibleCount += 1;
+            } else {
+              card.hidden = true;
+            }
+          } else {
+            card.hidden = true;
+          }
+        });
+
+        resultsCount.textContent = 'Showing ' + visibleCount + ' of ' + matchingCount + ' sample reports';
+        emptyState.hidden = matchingCount > 0;
+
+        if (isFiltered || showAll) {
+          loadMoreBtn.hidden = true;
+          paginationHint.hidden = true;
+        } else {
+          loadMoreBtn.hidden = false;
+          paginationHint.hidden = false;
+        }
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      yearSelect.addEventListener('change', function () {
+        activeYear = yearSelect.value;
+        syncPills();
+        applyFilters();
+      });
+
+      yearPills.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          activeYear = btn.getAttribute('data-year-btn');
+          yearSelect.value = activeYear;
+          syncPills();
+          applyFilters();
+        });
+      });
+
+      loadMoreBtn.addEventListener('click', function () {
+        showAll = true;
+        applyFilters();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        activeYear = 'all';
+        yearSelect.value = 'all';
+        showAll = false;
+        syncPills();
+        applyFilters();
+      });
+
+      applyFilters();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — UI States Design Showcase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-warm-ivory text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-warm-ivory border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-forest-green text-white flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+        <span class="hidden sm:inline-flex rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">UI States Kit</span>
+      </div>
+
+      <nav aria-label="State Categories" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#loading-states" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Loading</a>
+        <a href="#empty-states" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Empty</a>
+        <a href="#error-states" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Error</a>
+        <a href="#success-states" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Success</a>
+      </nav>
+
+      <a href="../ecoledger-role-sustainability/EcoLedgerRoleSustainability.html" class="rounded-full bg-white border border-outline-variant px-4 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">
+        Back to Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Header Banner -->
+    <section class="bg-warm-ivory py-12 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <span class="font-label text-label-md text-primary uppercase tracking-wider">Design System Component States</span>
+        <h1 class="font-display text-display-xl-mobile md:text-display-xl text-charcoal mt-1">
+          UI States Design Showcase
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-2xl mt-2 text-pretty">
+          Reusable loading, empty, error, and success state patterns built with the EcoLedger Pale Sage and Forest Green design system.
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. LOADING STATES -->
+    <section id="loading-states" class="bg-pale-sage py-14 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">01 / Loading States</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Skeletons &amp; Loading Placeholders</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Dashboard Loading Skeleton -->
+          <article class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-charcoal">Dashboard Loading Skeleton</h3>
+              <span class="rounded-full bg-warm-ivory border border-outline-variant px-2.5 py-0.5 font-label text-label-md text-on-surface-variant">Skeleton</span>
+            </div>
+            <div class="animate-pulse flex flex-col gap-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="h-20 rounded-lg bg-pale-sage"></div>
+                <div class="h-20 rounded-lg bg-pale-sage"></div>
+                <div class="h-20 rounded-lg bg-pale-sage"></div>
+                <div class="h-20 rounded-lg bg-pale-sage"></div>
+              </div>
+              <div class="h-28 rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col justify-between">
+                <div class="h-4 w-40 rounded bg-pale-sage"></div>
+                <div class="h-3 w-full rounded bg-pale-sage"></div>
+                <div class="h-3 w-3/4 rounded bg-pale-sage"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Table Loading Skeleton -->
+          <article class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-charcoal">Table Loading Skeleton</h3>
+              <span class="rounded-full bg-warm-ivory border border-outline-variant px-2.5 py-0.5 font-label text-label-md text-on-surface-variant">Skeleton</span>
+            </div>
+            <div class="animate-pulse flex flex-col gap-3">
+              <div class="h-8 rounded bg-warm-ivory border border-outline-variant"></div>
+              <div class="grid grid-cols-4 gap-3 py-2 border-b border-outline-variant">
+                <div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-3 py-2 border-b border-outline-variant">
+                <div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div>
+              </div>
+              <div class="grid grid-cols-4 gap-3 py-2">
+                <div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div><div class="h-4 rounded bg-pale-sage"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart Loading Placeholder -->
+          <article class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-charcoal">Chart Loading Placeholder</h3>
+              <span class="rounded-full bg-warm-ivory border border-outline-variant px-2.5 py-0.5 font-label text-label-md text-on-surface-variant">Skeleton</span>
+            </div>
+            <div class="animate-pulse flex flex-col gap-3">
+              <div class="h-4 w-48 rounded bg-pale-sage"></div>
+              <div class="h-36 rounded-lg bg-warm-ivory border border-outline-variant p-4 flex items-end gap-3">
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 45%"></div>
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 75%"></div>
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 60%"></div>
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 85%"></div>
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 55%"></div>
+                <div class="flex-1 bg-pale-sage rounded-t" style="height: 70%"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Button Loading State -->
+          <article class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-title text-title-lg text-charcoal">Button Loading State</h3>
+              <span class="rounded-full bg-warm-ivory border border-outline-variant px-2.5 py-0.5 font-label text-label-md text-on-surface-variant">Interactive</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Disabled primary and secondary action buttons displaying an inline spinner while a record or report is processed.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" disabled class="inline-flex items-center gap-2 rounded-full bg-forest-green/80 text-white px-6 py-2.5 font-label text-label-lg cursor-not-allowed">
+                <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" class="opacity-30"></circle>
+                  <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+                <span>Submitting Record...</span>
+              </button>
+              <button type="button" disabled class="inline-flex items-center gap-2 rounded-full bg-warm-ivory border border-outline-variant text-on-surface-variant px-5 py-2.5 font-label text-label-lg cursor-not-allowed">
+                <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" class="opacity-30"></circle>
+                  <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                </svg>
+                <span>Generating Report...</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EMPTY STATES -->
+    <section id="empty-states" class="bg-warm-ivory py-14 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">02 / Empty States</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Empty Views &amp; Zero-Data Prompts</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- No consumption records available -->
+          <article class="bg-white rounded-xl border border-outline-variant p-8 shadow-sm text-center flex flex-col items-center justify-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+            </span>
+            <h3 class="font-headline text-headline-md text-charcoal">No consumption records available</h3>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              Your department has not logged any electricity, fuel, or water records for this reporting period yet.
+            </p>
+            <a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="mt-2 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Add Record</span>
+            </a>
+          </article>
+
+          <!-- No notifications available -->
+          <article class="bg-white rounded-xl border border-outline-variant p-8 shadow-sm text-center flex flex-col items-center justify-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_off</span>
+            </span>
+            <h3 class="font-headline text-headline-md text-charcoal">No notifications available</h3>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              You are all caught up on consumption approvals, evidence reviews, and ESG report updates.
+            </p>
+            <button type="button" class="mt-2 inline-flex items-center gap-2 rounded-full bg-white border border-outline-variant px-5 py-2.5 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">
+              <span>Go Back</span>
+            </button>
+          </article>
+
+          <!-- No reports generated yet -->
+          <article class="bg-white rounded-xl border border-outline-variant p-8 shadow-sm text-center flex flex-col items-center justify-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">summarize</span>
+            </span>
+            <h3 class="font-headline text-headline-md text-charcoal">No reports generated yet</h3>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              Once consumption records are verified by an auditor, you can compile your official Scope 1, 2, and 3 ESG report.
+            </p>
+            <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="mt-2 inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span>Generate Report</span>
+            </a>
+          </article>
+
+          <!-- No search results found -->
+          <article class="bg-white rounded-xl border border-outline-variant p-8 shadow-sm text-center flex flex-col items-center justify-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-warm-ivory border border-outline-variant text-sage-green flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search_off</span>
+            </span>
+            <h3 class="font-headline text-headline-md text-charcoal">No search results found</h3>
+            <p class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              No records or reports matched your current search term or selected reporting period filter.
+            </p>
+            <button type="button" class="mt-2 inline-flex items-center gap-2 rounded-full bg-white border border-outline-variant px-5 py-2.5 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">
+              <span>Reset Filters</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ERROR STATES -->
+    <section id="error-states" class="bg-pale-sage py-14 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">03 / Error States</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Recovery &amp; Validation States</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Failed to load dashboard data -->
+          <article class="bg-white rounded-xl border border-error p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">error</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Failed to load dashboard data</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  We could not retrieve your branch KPI totals and emissions charts. Please try again.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Retry</button>
+              <button type="button" class="rounded-full bg-white border border-outline-variant px-5 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Go Back</button>
+            </div>
+          </article>
+
+          <!-- Failed to load reports -->
+          <article class="bg-white rounded-xl border border-error p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">report_problem</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Failed to load reports</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  The ESG report archive is temporarily unavailable. Your verified records remain safe.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Retry</button>
+              <button type="button" class="rounded-full bg-white border border-outline-variant px-5 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Go Back</button>
+            </div>
+          </article>
+
+          <!-- Form validation errors -->
+          <article class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-lg text-charcoal">Form validation errors</h3>
+              <span class="rounded-full bg-error/10 text-error px-2.5 py-0.5 font-label text-label-md">Validation</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="demo-error-input" class="font-label text-label-lg text-charcoal">Consumption Quantity (kWh)</label>
+              <input id="demo-error-input" type="text" value="-150" class="w-full rounded-lg bg-warm-ivory border border-error px-4 py-2 font-body text-body-md text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-error">
+              <span class="font-body text-body-sm text-error flex items-center gap-1">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">error_outline</span>
+                <span>Enter a positive consumption quantity greater than 0.</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Network connection error -->
+          <article class="bg-white rounded-xl border border-error p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">wifi_off</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Network connection error</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  Unable to reach the server. Check your internet connection and retry your last action.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Retry Connection</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUCCESS STATES -->
+    <section id="success-states" class="bg-warm-ivory py-14">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-8">
+        <div>
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">04 / Success States</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Confirmations &amp; Completed Actions</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Record submitted successfully -->
+          <article class="bg-white rounded-xl border border-sage-green p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-primary-container text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Record submitted successfully</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  Consumption record REC-2049 has been sent to the Auditor Verification Queue.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Add Record</a>
+              <a href="../ecoledger-consumption-records/EcoLedgerConsumptionRecords.html" class="rounded-full bg-white border border-outline-variant px-5 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">View Records</a>
+            </div>
+          </article>
+
+          <!-- Evidence verified successfully -->
+          <article class="bg-white rounded-xl border border-sage-green p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-primary-container text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Evidence verified successfully</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  The attached utility invoice is approved and now contributes to official Scope 2 report totals.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="../ecoledger-auditor-queue/EcoLedgerAuditorQueue.html" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Next in Queue</a>
+            </div>
+          </article>
+
+          <!-- Report generated successfully -->
+          <article class="bg-white rounded-xl border border-sage-green p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-primary-container text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">task_alt</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Report generated successfully</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  Your FY 2025 Sustainability Report (verified records only) is ready for review and export.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="../ecoledger-report-details/EcoLedgerReportDetails.html" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">View Report</a>
+              <button type="button" class="rounded-full bg-white border border-outline-variant px-5 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Go Back</button>
+            </div>
+          </article>
+
+          <!-- Form submitted successfully -->
+          <article class="bg-white rounded-xl border border-sage-green p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-full bg-primary-container text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">mark_email_read</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Form submitted successfully</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">
+                  Thank you for your submission. Our team has recorded your inquiry in this UI prototype.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" class="rounded-full bg-white border border-outline-variant px-5 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Go Back</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

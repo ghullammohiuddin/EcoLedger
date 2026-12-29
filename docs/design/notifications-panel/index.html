@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Notifications Panel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-transparent text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="w-full max-w-[420px] bg-white rounded-xl border border-outline-variant shadow-md overflow-hidden flex flex-col">
+    <!-- Panel Header -->
+    <div class="bg-warm-ivory px-5 py-4 border-b border-outline-variant flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <h2 class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Notifications</h2>
+        <span id="unread-badge" class="rounded-full bg-forest-green text-white px-2.5 py-0.5 font-label text-label-md tabular-nums">3 unread</span>
+      </div>
+      <button id="mark-all-btn" type="button" class="font-label text-label-md text-primary hover:text-secondary transition-colors duration-state-change">
+        Mark All as Read
+      </button>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="px-5 py-2.5 bg-warm-ivory/60 border-b border-outline-variant flex items-center gap-1.5 overflow-x-auto" role="tablist" aria-label="Notification categories">
+      <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab rounded-full bg-forest-green text-white px-3 py-1 font-label text-label-md transition-colors duration-state-change">All</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="unread" class="cat-tab rounded-full bg-white border border-outline-variant text-on-surface-variant px-3 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">Unread</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="approvals" class="cat-tab rounded-full bg-white border border-outline-variant text-on-surface-variant px-3 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">Approvals</button>
+      <button type="button" role="tab" aria-selected="false" data-cat="reports" class="cat-tab rounded-full bg-white border border-outline-variant text-on-surface-variant px-3 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change">Reports</button>
+    </div>
+
+    <!-- Notifications List -->
+    <ul id="notif-list" class="divide-y divide-outline-variant">
+      <!-- 1. New consumption record submitted (Unread, Approvals) -->
+      <li class="notif-item bg-primary-container/25 px-5 py-3.5 flex items-start gap-3 cursor-pointer hover:bg-pale-sage/50 transition-colors duration-state-change" data-cat="approvals" data-unread="true">
+        <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">post_add</span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-body text-body-sm font-semibold text-charcoal">New consumption record submitted.</p>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-forest-green shrink-0 mt-1.5" aria-label="Unread"></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Pacific NW Hub · Electricity (42,100 kWh)</p>
+          <span class="block font-mono text-[11px] text-on-surface-variant mt-1">Dec 28, 2026 · 10:15 AM</span>
+        </div>
+      </li>
+
+      <!-- 2. Evidence awaiting verification (Unread, Approvals) -->
+      <li class="notif-item bg-primary-container/25 px-5 py-3.5 flex items-start gap-3 cursor-pointer hover:bg-pale-sage/50 transition-colors duration-state-change" data-cat="approvals" data-unread="true">
+        <span class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-body text-body-sm font-semibold text-charcoal">Evidence awaiting verification.</p>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-forest-green shrink-0 mt-1.5" aria-label="Unread"></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Auditor Queue · 3 utility invoices attached</p>
+          <span class="block font-mono text-[11px] text-on-surface-variant mt-1">Dec 28, 2026 · 9:40 AM</span>
+        </div>
+      </li>
+
+      <!-- 3. Environmental target progress updated (Unread, Reports) -->
+      <li class="notif-item bg-primary-container/25 px-5 py-3.5 flex items-start gap-3 cursor-pointer hover:bg-pale-sage/50 transition-colors duration-state-change" data-cat="reports" data-unread="true">
+        <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">track_changes</span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-body text-body-sm font-semibold text-charcoal">Environmental target progress updated.</p>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-forest-green shrink-0 mt-1.5" aria-label="Unread"></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">FY 2026 Scope 1 &amp; 2 goal reached 72%</p>
+          <span class="block font-mono text-[11px] text-on-surface-variant mt-1">Dec 27, 2026 · 1:05 PM</span>
+        </div>
+      </li>
+
+      <!-- 4. Consumption record approved (Read, Approvals) -->
+      <li class="notif-item bg-white px-5 py-3.5 flex items-start gap-3 cursor-pointer hover:bg-pale-sage/50 transition-colors duration-state-change" data-cat="approvals" data-unread="false">
+        <span class="w-9 h-9 rounded-md bg-warm-ivory border border-outline-variant text-forest-green flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-body text-body-sm font-medium text-charcoal">Consumption record approved.</p>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-forest-green shrink-0 mt-1.5" hidden></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Midwest Branch · Fleet Fuel (11,400 L)</p>
+          <span class="block font-mono text-[11px] text-on-surface-variant mt-1">Dec 27, 2026 · 4:20 PM</span>
+        </div>
+      </li>
+
+      <!-- 5. ESG report generated (Read, Reports) -->
+      <li class="notif-item bg-white px-5 py-3.5 flex items-start gap-3 cursor-pointer hover:bg-pale-sage/50 transition-colors duration-state-change" data-cat="reports" data-unread="false">
+        <span class="w-9 h-9 rounded-md bg-warm-ivory border border-outline-variant text-forest-green flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">summarize</span>
+        </span>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-body text-body-sm font-medium text-charcoal">ESG report generated.</p>
+            <span class="unread-dot w-2.5 h-2.5 rounded-full bg-forest-green shrink-0 mt-1.5" hidden></span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">FY 2025 Verified Sustainability Report ready</p>
+          <span class="block font-mono text-[11px] text-on-surface-variant mt-1">Dec 26, 2026 · 3:50 PM</span>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Empty Notifications State -->
+    <div id="notif-empty" class="px-6 py-10 text-center flex flex-col items-center gap-2.5" hidden>
+      <span class="w-11 h-11 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_off</span>
+      </span>
+      <p class="font-title text-title-md text-charcoal">No notifications in this view</p>
+      <p class="font-body text-body-sm text-on-surface-variant max-w-xs">
+        You are all caught up on consumption submissions, verifications, and ESG report updates.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-warm-ivory px-5 py-3 border-t border-outline-variant flex items-center justify-between gap-3">
+      <span class="font-body text-[11px] text-on-surface-variant">Sample UI Data</span>
+      <a href="../screens/ecoledger-sustainability-analytics/EcoLedgerSustainabilityAnalytics.html" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-secondary transition-colors duration-state-change">
+        <span>View All Notifications</span>
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.cat-tab');
+      var items = Array.from(document.querySelectorAll('.notif-item'));
+      var emptyBox = document.getElementById('notif-empty');
+      var unreadBadge = document.getElementById('unread-badge');
+      var markAllBtn = document.getElementById('mark-all-btn');
+      var activeCat = 'all';
+
+      function updateUnreadCount() {
+        var unreadCount = items.filter(function (el) {
+          return el.getAttribute('data-unread') === 'true';
+        }).length;
+        unreadBadge.textContent = unreadCount + ' unread';
+        unreadBadge.hidden = unreadCount === 0;
+      }
+
+      function applyFilter() {
+        var visible = 0;
+        items.forEach(function (el) {
+          var cat = el.getAttribute('data-cat');
+          var isUnread = el.getAttribute('data-unread') === 'true';
+          var match = activeCat === 'all' || (activeCat === 'unread' && isUnread) || cat === activeCat;
+          el.hidden = !match;
+          if (match) visible += 1;
+        });
+        emptyBox.hidden = visible > 0;
+        updateUnreadCount();
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeCat = tab.getAttribute('data-cat');
+          tabs.forEach(function (t) {
+            var selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.className = selected
+              ? 'cat-tab rounded-full bg-forest-green text-white px-3 py-1 font-label text-label-md transition-colors duration-state-change'
+              : 'cat-tab rounded-full bg-white border border-outline-variant text-on-surface-variant px-3 py-1 font-label text-label-md hover:bg-pale-sage transition-colors duration-state-change';
+          });
+          applyFilter();
+        });
+      });
+
+      items.forEach(function (el) {
+        el.addEventListener('click', function () {
+          el.setAttribute('data-unread', 'false');
+          el.classList.remove('bg-primary-container/25');
+          el.classList.add('bg-white');
+          var dot = el.querySelector('.unread-dot');
+          if (dot) dot.hidden = true;
+          applyFilter();
+        });
+      });
+
+      markAllBtn.addEventListener('click', function () {
+        items.forEach(function (el) {
+          el.setAttribute('data-unread', 'false');
+          el.classList.remove('bg-primary-container/25');
+          el.classList.add('bg-white');
+          var dot = el.querySelector('.unread-dot');
+          if (dot) dot.hidden = true;
+        });
+        applyFilter();
+      });
+
+      applyFilter();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Consumption Records</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" hidden class="fixed inset-0 z-40 bg-charcoal/40 lg:hidden"></div>
+
+    <!-- Department Manager Sidebar -->
+    <aside id="dashboard-sidebar" aria-label="Department Manager Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-ivory border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-20 px-6 border-b border-outline-variant flex items-center justify-between gap-2">
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-forest-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="px-4 pt-4 pb-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-green text-white px-3 py-1 font-label text-label-md">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">workspaces</span>
+            <span>Department Manager</span>
+          </span>
+        </div>
+
+        <nav class="p-4 pt-2 flex flex-col gap-1" aria-label="Department Manager modules">
+          <a href="../ecoledger-role-department/EcoLedgerRoleDepartment.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="EcoLedgerConsumptionRecords.html" aria-current="page" class="flex items-center gap-3 rounded-md bg-forest-green text-white px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span>Consumption Records</span>
+          </a>
+          <a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span>Add Consumption</span>
+          </a>
+          <button type="button" onclick="openToast(&#39;1 monthly water log due Dec 31, 2026&#39;)" class="w-full text-left flex items-center justify-between gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span>Notifications</span>
+            </span>
+            <span class="rounded-full bg-primary-container text-on-primary-container px-2 py-0.5 font-label text-label-md">1</span>
+          </button>
+          <button type="button" onclick="openToast(&#39;Signed in as Dept. Manager — Northwind Central Hub&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span>Profile &amp; Settings</span>
+          </button>
+        </nav>
+
+        <!-- Role Switcher Links -->
+        <div class="px-4 py-3 border-t border-outline-variant">
+          <p class="font-label text-label-md text-on-surface-variant uppercase px-2 mb-2">Switch Role View</p>
+          <div class="flex flex-col gap-1 font-body text-body-sm">
+            <a href="../ecoledger-role-platform-admin/EcoLedgerRolePlatformAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">1. Platform Admin</a>
+            <a href="../ecoledger-role-org-admin/EcoLedgerRoleOrgAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">2. Organization Admin</a>
+            <a href="../ecoledger-role-sustainability/EcoLedgerRoleSustainability.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">3. Sustainability Manager</a>
+            <a href="../ecoledger-role-department/EcoLedgerRoleDepartment.html" class="rounded-md px-2.5 py-1.5 bg-primary-container text-on-primary-container font-medium">4. Department Manager</a>
+            <a href="../ecoledger-role-supplier/EcoLedgerRoleSupplier.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">5. Supplier</a>
+            <a href="../ecoledger-role-auditor/EcoLedgerRoleAuditor.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">6. Auditor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-warm-ivory border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-md text-forest-green text-balance" data-design-text-token="headline-md">Consumption Records</h1>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Sample UI Data</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5 text-balance">View and manage your department&#39;s submitted resource consumption records.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+            <a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="h-10 rounded-full bg-primary text-on-primary px-4 font-label text-label-lg hover:bg-secondary inline-flex items-center gap-2 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Add Consumption</span>
+            </a>
+            <button type="button" onclick="openToast(&#39;1 monthly water submission due Dec 31, 2026&#39;)" aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal hover:bg-pale-sage">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">1</span>
+            </button>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white border border-outline-variant pl-1.5 pr-3 py-1">
+              <span class="w-8 h-8 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">DM</span>
+              <span class="hidden sm:inline font-label text-label-lg text-charcoal">Dept. Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- State Switcher -->
+        <div class="bg-warm-ivory rounded-lg border border-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-body text-body-sm text-on-surface-variant">Preview Records UI States:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-forest-green text-white px-3.5 py-1 font-label text-label-md">Loaded</button>
+            <button type="button" onclick="setUIState(&#39;loading&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Loading</button>
+            <button type="button" onclick="setUIState(&#39;empty&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Empty</button>
+            <button type="button" onclick="setUIState(&#39;error&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Error</button>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <section id="state-loading" hidden class="bg-white rounded-lg border border-outline-variant p-8 flex flex-col gap-4 animate-pulse">
+          <div class="h-6 w-48 rounded-md bg-pale-sage"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4"><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div></div>
+          <div class="h-64 rounded-lg bg-pale-sage"></div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="state-empty" hidden class="bg-white rounded-lg border border-outline-variant p-12 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span></span>
+          <h2 class="font-headline text-headline-md text-charcoal">No consumption records found</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">Your department has not logged any resource consumption records yet, or no records match your active filters.</p>
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg">Add Consumption Record</a>
+            <button type="button" onclick="resetFilters()" class="rounded-full bg-white border border-outline-variant text-charcoal px-5 py-2.5 font-label text-label-lg hover:bg-pale-sage">Restore Sample Data</button>
+          </div>
+        </section>
+
+        <!-- Error State -->
+        <section id="state-error" hidden class="bg-white rounded-lg border border-error p-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-lg text-charcoal">Unable to load consumption records</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Could not retrieve departmental resource logs. Please try again.</p>
+            </div>
+          </div>
+          <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg">Retry</button>
+        </section>
+
+        <!-- Loaded State -->
+        <div id="state-loaded" class="flex flex-col gap-gutter-lg">
+          <!-- Summary Cards -->
+          <section aria-label="Consumption Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Total Records</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">8</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Q4 2026 demo dataset</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Drafts</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">2</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-warm-ivory border border-outline-variant text-charcoal flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Editable before submission</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Submitted</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">2</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">hourglass_top</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Awaiting auditor review</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Verified</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">3</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">1 rejected for revision</p>
+            </article>
+          </section>
+
+          <!-- Filter Bar + Table Card -->
+          <section class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-5">
+            <!-- Filters -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3 items-end">
+              <div class="xl:col-span-4 flex flex-col gap-1">
+                <label for="filter-search" class="font-label text-label-md text-charcoal">Search</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="filter-search" type="search" placeholder="Search ID, branch, resource..." oninput="applyFilters()" class="w-full h-10 rounded-md bg-warm-ivory border border-outline-variant pl-9 pr-3 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+              </div>
+
+              <div class="xl:col-span-2 flex flex-col gap-1">
+                <label for="filter-resource" class="font-label text-label-md text-charcoal">Resource Type</label>
+                <select id="filter-resource" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Resources</option>
+                  <option value="Electricity">Electricity</option>
+                  <option value="Fuel">Fuel</option>
+                  <option value="Water">Water</option>
+                  <option value="Business Travel">Business Travel</option>
+                  <option value="Purchased Goods">Purchased Goods</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2 flex flex-col gap-1">
+                <label for="filter-status" class="font-label text-label-md text-charcoal">Status</label>
+                <select id="filter-status" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Statuses</option>
+                  <option value="Draft">Draft</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-3 flex flex-col gap-1">
+                <label for="filter-date" class="font-label text-label-md text-charcoal">Date Range</label>
+                <select id="filter-date" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Dates (Q4 2026)</option>
+                  <option value="2026-12">December 2026</option>
+                  <option value="2026-11">November 2026</option>
+                  <option value="2026-10">October 2026</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-1">
+                <button type="button" onclick="resetFilters()" class="w-full h-10 rounded-md bg-white border border-outline-variant font-label text-label-md text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Reset</button>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+              <table id="records-table" class="w-full text-left border-collapse min-w-[980px]">
+                <thead>
+                  <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                    <th class="py-3 pr-3">Record ID</th>
+                    <th class="py-3 px-3">Resource Type</th>
+                    <th class="py-3 px-3">Branch</th>
+                    <th class="py-3 px-3">Department</th>
+                    <th class="py-3 px-3 text-right">Quantity</th>
+                    <th class="py-3 px-3">Unit</th>
+                    <th class="py-3 px-3">Reporting Period</th>
+                    <th class="py-3 px-3">Submission Date</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 pl-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="records-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <p id="pagination-info" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 8 demo records</p>
+              <div class="flex items-center gap-2">
+                <button id="btn-prev" type="button" onclick="changePage(-1)" class="h-9 rounded-full bg-white border border-outline-variant px-4 font-label text-label-md text-charcoal hover:bg-pale-sage disabled:opacity-50">Previous</button>
+                <span id="page-indicator" class="font-label text-label-md text-charcoal px-2 tabular-nums">Page 1 of 2</span>
+                <button id="btn-next" type="button" onclick="changePage(1)" class="h-9 rounded-full bg-white border border-outline-variant px-4 font-label text-label-md text-charcoal hover:bg-pale-sage disabled:opacity-50">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- View Details Modal -->
+  <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg border border-outline-variant max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-outline-variant">
+        <div>
+          <h2 id="modal-title" class="font-headline text-title-lg text-charcoal">Record Details</h2>
+          <p id="modal-subtitle" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Close details" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <dl id="modal-body" class="grid grid-cols-2 gap-3 font-body text-body-sm"></dl>
+      <div class="pt-3 border-t border-outline-variant flex items-center justify-end gap-3">
+        <a id="modal-edit-link" hidden href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="rounded-full bg-white border border-outline-variant px-4 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage">Edit Record</a>
+        <button type="button" onclick="closeModal()" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    var DEMO_RECORDS = [
+      { id: 'REC-2026-048', resource: 'Electricity', branch: 'Northwind Central Hub', dept: 'Logistics & Fleet', qty: 64200, unit: 'kWh', period: 'Dec 01 – Dec 28, 2026', submitted: '2026-12-28', status: 'Verified' },
+      { id: 'REC-2026-047', resource: 'Fuel', branch: 'Northwind Central Hub', dept: 'Logistics & Fleet', qty: 4850, unit: 'litres', period: 'Dec 01 – Dec 26, 2026', submitted: '2026-12-26', status: 'Submitted' },
+      { id: 'REC-2026-046', resource: 'Water', branch: 'Northwind Central Hub', dept: 'Warehouse & Cold Storage', qty: 605, unit: 'm³', period: 'Dec 01 – Dec 22, 2026', submitted: '2026-12-22', status: 'Draft' },
+      { id: 'REC-2026-045', resource: 'Business Travel', branch: 'Nordic Port Terminal', dept: 'Logistics & Fleet', qty: 3420, unit: 'km', period: 'Nov 01 – Nov 30, 2026', submitted: '2026-12-04', status: 'Rejected' },
+      { id: 'REC-2026-044', resource: 'Purchased Goods', branch: 'Eastern Distribution', dept: 'Warehouse & Cold Storage', qty: 1940, unit: 'kg', period: 'Nov 01 – Nov 30, 2026', submitted: '2026-12-02', status: 'Submitted' },
+      { id: 'REC-2026-043', resource: 'Electricity', branch: 'Nordic Port Terminal', dept: 'Facility Administration', qty: 28900, unit: 'kWh', period: 'Nov 01 – Nov 30, 2026', submitted: '2026-11-30', status: 'Verified' },
+      { id: 'REC-2026-042', resource: 'Fuel', branch: 'Eastern Distribution', dept: 'Logistics & Fleet', qty: 5120, unit: 'litres', period: 'Oct 01 – Oct 31, 2026', submitted: '2026-11-03', status: 'Verified' },
+      { id: 'REC-2026-041', resource: 'Water', branch: 'Northwind Central Hub', dept: 'Facility Administration', qty: 490, unit: 'm³', period: 'Dec 01 – Dec 15, 2026', submitted: '—', status: 'Draft' }
+    ];
+
+    var currentPage = 1;
+    var pageSize = 5;
+    var filteredRecords = DEMO_RECORDS.slice();
+
+    function statusBadge(status) {
+      if (status === 'Verified') return '<span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Verified</span>';
+      if (status === 'Submitted') return '<span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Submitted</span>';
+      if (status === 'Rejected') return '<span class="inline-flex items-center rounded-full bg-error/10 text-error px-2.5 py-0.5 font-label text-label-md">Rejected</span>';
+      return '<span class="inline-flex items-center rounded-full bg-warm-ivory border border-outline-variant text-charcoal px-2.5 py-0.5 font-label text-label-md">Draft</span>';
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('records-tbody');
+      var total = filteredRecords.length;
+      if (total === 0) {
+        setUIState('empty');
+        return;
+      }
+      document.getElementById('state-empty').hidden = true;
+      document.getElementById('state-loaded').hidden = false;
+
+      var totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      var startIdx = (currentPage - 1) * pageSize;
+      var pageItems = filteredRecords.slice(startIdx, startIdx + pageSize);
+
+      tbody.innerHTML = pageItems.map(function (r) {
+        var canEdit = r.status === 'Draft' || r.status === 'Rejected';
+        var editBtn = canEdit
+          ? '<a href="../ecoledger-consumption-entry/EcoLedgerConsumptionEntry.html" class="rounded-full bg-warm-ivory border border-outline-variant px-3 py-1 font-label text-label-md text-charcoal hover:bg-pale-sage">Edit</a>'
+          : '';
+        return '<tr>' +
+          '<td class="py-3 pr-3 font-mono text-charcoal tabular-nums">' + r.id + '</td>' +
+          '<td class="py-3 px-3 font-medium text-charcoal">' + r.resource + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.branch + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.dept + '</td>' +
+          '<td class="py-3 px-3 text-right font-mono tabular-nums text-charcoal">' + r.qty.toLocaleString() + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.unit + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant tabular-nums">' + r.period + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant tabular-nums">' + r.submitted + '</td>' +
+          '<td class="py-3 px-3">' + statusBadge(r.status) + '</td>' +
+          '<td class="py-3 pl-3 text-right"><div class="inline-flex items-center gap-2">' +
+            '<button type="button" onclick="viewDetails(\'' + r.id + '\')" class="rounded-full bg-white border border-outline-variant px-3 py-1 font-label text-label-md text-charcoal hover:bg-pale-sage">View Details</button>' +
+            editBtn +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+
+      document.getElementById('pagination-info').textContent = 'Showing ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' of ' + total + ' demo records';
+      document.getElementById('page-indicator').textContent = 'Page ' + currentPage + ' of ' + totalPages;
+      document.getElementById('btn-prev').disabled = currentPage <= 1;
+      document.getElementById('btn-next').disabled = currentPage >= totalPages;
+    }
+
+    function applyFilters() {
+      var q = document.getElementById('filter-search').value.trim().toLowerCase();
+      var res = document.getElementById('filter-resource').value;
+      var st = document.getElementById('filter-status').value;
+      var dt = document.getElementById('filter-date').value;
+      filteredRecords = DEMO_RECORDS.filter(function (r) {
+        var matchQ = !q || (r.id + ' ' + r.resource + ' ' + r.branch + ' ' + r.dept).toLowerCase().indexOf(q) !== -1;
+        var matchR = !res || r.resource === res;
+        var matchS = !st || r.status === st;
+        var matchD = !dt || r.submitted.indexOf(dt) === 0;
+        return matchQ && matchR && matchS && matchD;
+      });
+      currentPage = 1;
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-resource').value = '';
+      document.getElementById('filter-status').value = '';
+      document.getElementById('filter-date').value = '';
+      filteredRecords = DEMO_RECORDS.slice();
+      currentPage = 1;
+      setUIState('loaded');
+      renderTable();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function viewDetails(id) {
+      var r = DEMO_RECORDS.find(function (item) { return item.id === id; });
+      if (!r) return;
+      document.getElementById('modal-subtitle').textContent = r.id + ' • ' + r.status;
+      document.getElementById('modal-body').innerHTML =
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Resource Type</dt><dd class="text-charcoal font-medium mt-0.5">' + r.resource + '</dd></div>' +
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Quantity</dt><dd class="font-mono tabular-nums text-charcoal mt-0.5">' + r.qty.toLocaleString() + ' ' + r.unit + '</dd></div>' +
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Branch</dt><dd class="text-charcoal mt-0.5">' + r.branch + '</dd></div>' +
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Department</dt><dd class="text-charcoal mt-0.5">' + r.dept + '</dd></div>' +
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Reporting Period</dt><dd class="text-charcoal tabular-nums mt-0.5">' + r.period + '</dd></div>' +
+        '<div><dt class="font-label text-label-md text-on-surface-variant">Submission Date</dt><dd class="text-charcoal tabular-nums mt-0.5">' + r.submitted + '</dd></div>';
+      document.getElementById('modal-edit-link').hidden = !(r.status === 'Draft' || r.status === 'Rejected');
+      document.getElementById('detail-modal').hidden = false;
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').hidden = true;
+    }
+
+    function openToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function () { t.hidden = true; }, 3000);
+    }
+
+    function toggleSidebar(open) {
+      var s = document.getElementById('dashboard-sidebar');
+      var b = document.getElementById('sidebar-backdrop');
+      if (open) { s.classList.remove('-translate-x-full'); b.hidden = false; }
+      else { s.classList.add('-translate-x-full'); b.hidden = true; }
+    }
+
+    function setUIState(state) {
+      ['loaded', 'loading', 'empty', 'error'].forEach(function (st) {
+        document.getElementById('state-' + st).hidden = st !== state;
+      });
+    }
+
+    renderTable();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Auditor Verification Queue</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" hidden class="fixed inset-0 z-40 bg-charcoal/40 lg:hidden"></div>
+
+    <!-- Role-Specific Sidebar: Auditor -->
+    <aside id="dashboard-sidebar" aria-label="Auditor Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-ivory border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-20 px-6 border-b border-outline-variant flex items-center justify-between gap-2">
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-forest-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="px-4 pt-4 pb-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-green text-white px-3 py-1 font-label text-label-md">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">fact_check</span>
+            <span>Auditor</span>
+          </span>
+        </div>
+
+        <nav class="p-4 pt-2 flex flex-col gap-1" aria-label="Auditor modules">
+          <a href="../ecoledger-role-auditor/EcoLedgerRoleAuditor.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Auditor Overview</span>
+          </a>
+          <a href="EcoLedgerAuditorQueue.html" aria-current="page" class="flex items-center gap-3 rounded-md bg-forest-green text-white px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">fact_check</span>
+            <span>Auditor Verification</span>
+          </a>
+          <a href="#evidence-review" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <span>Evidence Review</span>
+          </a>
+          <a href="#record-details-panel" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Verification Decision</span>
+          </a>
+        </nav>
+
+        <!-- Role Switcher Links -->
+        <div class="px-4 py-3 border-t border-outline-variant">
+          <p class="font-label text-label-md text-on-surface-variant uppercase px-2 mb-2">Switch Role View</p>
+          <div class="flex flex-col gap-1 font-body text-body-sm">
+            <a href="../ecoledger-role-platform-admin/EcoLedgerRolePlatformAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">1. Platform Admin</a>
+            <a href="../ecoledger-role-org-admin/EcoLedgerRoleOrgAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">2. Organization Admin</a>
+            <a href="../ecoledger-role-sustainability/EcoLedgerRoleSustainability.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">3. Sustainability Manager</a>
+            <a href="../ecoledger-role-department/EcoLedgerRoleDepartment.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">4. Department Manager</a>
+            <a href="../ecoledger-role-supplier/EcoLedgerRoleSupplier.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">5. Supplier</a>
+            <a href="../ecoledger-role-auditor/EcoLedgerRoleAuditor.html" class="rounded-md px-2.5 py-1.5 bg-primary-container text-on-primary-container font-medium">6. Auditor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-warm-ivory border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-md text-forest-green text-balance" data-design-text-token="headline-md">Auditor Verification Queue</h1>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Sample UI Data</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5 text-balance">Review submitted resource consumption records and verify their supporting evidence.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+            <div class="relative w-full sm:w-56">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="header-search" type="search" aria-label="Search verification queue" placeholder="Search record ID..." oninput="syncHeaderSearch(this.value)" class="w-full h-10 rounded-full bg-white border border-outline-variant pl-9 pr-4 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <button type="button" onclick="openToast(&#39;4 submitted records awaiting verification&#39;)" aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal hover:bg-pale-sage">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">4</span>
+            </button>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white border border-outline-variant pl-1.5 pr-3 py-1">
+              <span class="w-8 h-8 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">AU</span>
+              <span class="hidden sm:inline font-label text-label-lg text-charcoal">Auditor</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- UI State Switcher -->
+        <div class="bg-warm-ivory rounded-lg border border-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-body text-body-sm text-on-surface-variant">Preview Queue UI States:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-forest-green text-white px-3.5 py-1 font-label text-label-md">Loaded</button>
+            <button type="button" onclick="setUIState(&#39;loading&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Loading</button>
+            <button type="button" onclick="setUIState(&#39;empty&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Empty</button>
+            <button type="button" onclick="setUIState(&#39;error&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Error</button>
+          </div>
+        </div>
+
+        <!-- Feedback Banners -->
+        <div id="feedback-success" hidden role="status" class="bg-white rounded-lg border border-success p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            </span>
+            <div>
+              <h2 id="feedback-success-title" class="font-headline text-title-md text-charcoal">Verification decision recorded</h2>
+              <p id="feedback-success-desc" class="font-body text-body-sm text-on-surface-variant"></p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;feedback-success&#39;).hidden = true" class="rounded-full bg-white border border-outline-variant px-4 py-1.5 font-label text-label-md text-charcoal hover:bg-pale-sage">Dismiss</button>
+        </div>
+
+        <div id="feedback-error" hidden role="alert" class="bg-white rounded-lg border border-error p-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="w-9 h-9 rounded-full bg-error/10 text-error flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">error</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-title-md text-charcoal">Auditor comment required for rejection</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Please enter a clear reason in the auditor feedback field before rejecting a record.</p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;feedback-error&#39;).hidden = true" class="rounded-full bg-white border border-outline-variant px-4 py-1.5 font-label text-label-md text-charcoal hover:bg-pale-sage">Dismiss</button>
+        </div>
+
+        <!-- Loading State -->
+        <section id="state-loading" hidden class="bg-white rounded-lg border border-outline-variant p-8 flex flex-col gap-4 animate-pulse">
+          <div class="h-6 w-48 rounded-md bg-pale-sage"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4"><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div><div class="h-24 rounded-lg bg-pale-sage"></div></div>
+          <div class="h-64 rounded-lg bg-pale-sage"></div>
+        </section>
+
+        <!-- Empty State -->
+        <section id="state-empty" hidden class="bg-white rounded-lg border border-outline-variant p-12 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">fact_check</span></span>
+          <h2 class="font-headline text-headline-md text-charcoal">No matching records in queue</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty">All submitted consumption records have been reviewed, or no records match your active filters.</p>
+          <button type="button" onclick="resetFilters()" class="mt-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg">Restore Sample Queue</button>
+        </section>
+
+        <!-- Error State -->
+        <section id="state-error" hidden class="bg-white rounded-lg border border-error p-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-lg text-charcoal">Unable to load verification queue</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Could not retrieve submitted consumption records and supporting evidence.</p>
+            </div>
+          </div>
+          <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg">Retry</button>
+        </section>
+
+        <!-- Loaded Content -->
+        <div id="state-loaded" class="flex flex-col gap-gutter-lg">
+          <!-- 4 Summary KPI Cards -->
+          <section aria-label="Verification Queue Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Pending Verification</p>
+                  <p id="kpi-pending" class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">3</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">hourglass_top</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">SUBMITTED • Demo data</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Verified Records</p>
+                  <p id="kpi-verified" class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">2</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">VERIFIED • Demo data</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Rejected Records</p>
+                  <p id="kpi-rejected" class="font-mono text-mono-lg text-error tabular-nums mt-1">1</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-warm-ivory border border-outline-variant text-error flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">cancel</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">REJECTED • Demo data</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Total Submissions</p>
+                  <p id="kpi-total" class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">7</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Includes 1 DRAFT • Demo data</p>
+            </article>
+          </section>
+
+          <!-- Filter Bar + Verification Queue Table -->
+          <section class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-3 items-end">
+              <div class="xl:col-span-4 flex flex-col gap-1">
+                <label for="filter-search" class="font-label text-label-md text-charcoal">Search Queue</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="filter-search" type="search" placeholder="Search ID, org, submitter..." oninput="applyFilters()" class="w-full h-10 rounded-md bg-warm-ivory border border-outline-variant pl-9 pr-3 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+              </div>
+
+              <div class="xl:col-span-3 flex flex-col gap-1">
+                <label for="filter-period" class="font-label text-label-md text-charcoal">Reporting Period</label>
+                <select id="filter-period" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Periods</option>
+                  <option value="Dec 2026">Dec 2026</option>
+                  <option value="Nov 2026">Nov 2026</option>
+                  <option value="Oct 2026">Oct 2026</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2 flex flex-col gap-1">
+                <label for="filter-branch" class="font-label text-label-md text-charcoal">Branch</label>
+                <select id="filter-branch" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Branches</option>
+                  <option value="Gothenburg Hub">Gothenburg Hub</option>
+                  <option value="Malmö Terminal">Malmö Terminal</option>
+                  <option value="Stockholm East">Stockholm East</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2 flex flex-col gap-1">
+                <label for="filter-status" class="font-label text-label-md text-charcoal">Status</label>
+                <select id="filter-status" onchange="applyFilters()" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <option value>All Statuses</option>
+                  <option value="SUBMITTED">SUBMITTED</option>
+                  <option value="VERIFIED">VERIFIED</option>
+                  <option value="REJECTED">REJECTED</option>
+                  <option value="DRAFT">DRAFT</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-1">
+                <button type="button" onclick="resetFilters()" class="w-full h-10 rounded-md bg-white border border-outline-variant font-label text-label-md text-charcoal hover:bg-pale-sage transition-colors duration-state-change">Reset</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table id="queue-table" class="w-full text-left border-collapse min-w-[1100px]">
+                <thead>
+                  <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                    <th class="py-3 pr-3">Record ID</th>
+                    <th class="py-3 px-3">Organization</th>
+                    <th class="py-3 px-3">Branch</th>
+                    <th class="py-3 px-3">Department</th>
+                    <th class="py-3 px-3">Resource Type</th>
+                    <th class="py-3 px-3 text-right">Consumption Quantity</th>
+                    <th class="py-3 px-3">Reporting Period</th>
+                    <th class="py-3 px-3">Submitted By</th>
+                    <th class="py-3 px-3">Submission Date</th>
+                    <th class="py-3 px-3">Verification Status</th>
+                    <th class="py-3 pl-3 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-tbody" class="divide-y divide-outline-variant font-body text-body-sm"></tbody>
+              </table>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+              <p id="pagination-info" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 7 demo records</p>
+              <div class="flex items-center gap-2">
+                <button id="btn-prev" type="button" onclick="changePage(-1)" class="h-9 rounded-full bg-white border border-outline-variant px-4 font-label text-label-md text-charcoal hover:bg-pale-sage disabled:opacity-50">Previous</button>
+                <span id="page-indicator" class="font-label text-label-md text-charcoal px-2 tabular-nums">Page 1 of 2</span>
+                <button id="btn-next" type="button" onclick="changePage(1)" class="h-9 rounded-full bg-white border border-outline-variant px-4 font-label text-label-md text-charcoal hover:bg-pale-sage disabled:opacity-50">Next</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Record Details + Evidence Review + Verification Actions -->
+          <section id="record-details-panel" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+            <!-- Record Details & Evidence -->
+            <article id="evidence-review" class="xl:col-span-7 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-5">
+              <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-outline-variant">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <h2 id="detail-title" class="font-headline text-headline-md text-charcoal">Record Details: REC-2026-104</h2>
+                    <span id="detail-status-badge" class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">SUBMITTED</span>
+                  </div>
+                  <p id="detail-subtitle" class="font-body text-body-sm text-on-surface-variant mt-1">Northwind Logistics Group • Gothenburg Hub</p>
+                </div>
+                <span class="rounded-full bg-warm-ivory border border-outline-variant px-3 py-1 font-label text-label-md text-on-surface-variant">Selected Record</span>
+              </div>
+
+              <dl id="detail-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 font-body text-body-sm">
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Resource Type &amp; Quantity</dt>
+                  <dd id="d-resource" class="font-mono text-charcoal font-medium mt-0.5 tabular-nums">Electricity — 64,200 kWh</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Branch &amp; Department</dt>
+                  <dd id="d-branch-dept" class="text-charcoal mt-0.5">Gothenburg Hub / Logistics &amp; Fleet</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Reporting Period</dt>
+                  <dd id="d-period" class="text-charcoal tabular-nums mt-0.5">Dec 2026 (Dec 01 – Dec 28)</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Submitted By</dt>
+                  <dd id="d-submitter" class="text-charcoal mt-0.5">Astrid Lindqvist (Dept. Manager)</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Submission Date</dt>
+                  <dd id="d-date" class="text-charcoal tabular-nums mt-0.5">2026-12-28</dd>
+                </div>
+                <div>
+                  <dt class="font-label text-label-md text-on-surface-variant">Calculated Emissions</dt>
+                  <dd id="d-emissions" class="font-mono text-forest-green font-medium tabular-nums mt-0.5">14.12 tCO₂e (Scope 2)</dd>
+                </div>
+              </dl>
+
+              <!-- Evidence Documents -->
+              <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+                <h3 class="font-headline text-title-md text-charcoal">Supporting Evidence Documents</h3>
+                <div id="evidence-list" class="flex flex-col gap-2.5"></div>
+              </div>
+            </article>
+
+            <!-- Verification Actions Panel -->
+            <article class="xl:col-span-5 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4">
+              <div class="pb-3 border-b border-outline-variant">
+                <h2 class="font-headline text-headline-md text-charcoal">Verification Decision</h2>
+                <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Approve verified evidence or reject with required auditor feedback.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="auditor-comment" class="font-label text-label-lg text-charcoal">
+                  Auditor Feedback / Comment <span class="text-on-surface-variant font-normal">(Required for Rejection)</span>
+                </label>
+                <textarea id="auditor-comment" rows="4" placeholder="Add verification notes or reason for rejection..." class="rounded-md bg-warm-ivory border border-outline-variant p-3 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"></textarea>
+                <p id="err-comment" hidden class="font-body text-body-sm text-error">A rejection reason is required before rejecting this record.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" onclick="requestDecision(&#39;VERIFIED&#39;)" class="flex-1 h-11 rounded-full bg-primary text-on-primary px-5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                  Approve / Verify
+                </button>
+                <button type="button" onclick="requestDecision(&#39;REJECTED&#39;)" class="flex-1 h-11 rounded-full bg-warm-ivory border border-error text-error px-5 font-label text-label-lg hover:bg-pale-sage transition-colors duration-state-change">
+                  Reject
+                </button>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg border border-outline-variant max-w-md w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start gap-3">
+        <span id="confirm-icon-wrap" class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span id="confirm-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">fact_check</span>
+        </span>
+        <div>
+          <h2 id="confirm-title" class="font-headline text-title-lg text-charcoal">Confirm Verification</h2>
+          <p id="confirm-desc" class="font-body text-body-sm text-on-surface-variant mt-1"></p>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-outline-variant flex items-center justify-end gap-3">
+        <button type="button" onclick="closeConfirm()" class="rounded-full bg-white border border-outline-variant px-4 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage">Cancel</button>
+        <button id="confirm-submit-btn" type="button" onclick="confirmDecision()" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title" class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg border border-outline-variant max-w-lg w-full p-6 flex flex-col gap-4 shadow-xl">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-outline-variant">
+        <div>
+          <h2 id="doc-modal-title" class="font-headline text-title-lg text-charcoal">Document Preview</h2>
+          <p id="doc-modal-meta" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;doc-modal&#39;).hidden = true" aria-label="Close preview" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="rounded-md bg-warm-ivory border border-outline-variant p-6 flex flex-col items-center text-center gap-2">
+        <span class="material-symbols-outlined text-headline-lg text-forest-green" aria-hidden="true">description</span>
+        <p id="doc-preview-name" class="font-mono text-mono-md text-charcoal"></p>
+        <p class="font-body text-body-sm text-on-surface-variant text-pretty">Sample UI document preview. In production, the uploaded utility bill or invoice PDF/image renders here.</p>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="openToast(&#39;Downloading sample document...&#39;)" class="rounded-full bg-white border border-outline-variant px-4 py-2 font-label text-label-lg text-charcoal hover:bg-pale-sage">Download Document</button>
+        <button type="button" onclick="document.getElementById(&#39;doc-modal&#39;).hidden = true" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    var QUEUE_RECORDS = [
+      {
+        id: 'REC-2026-104', org: 'Northwind Logistics Group', branch: 'Gothenburg Hub', dept: 'Logistics & Fleet',
+        resource: 'Electricity', qty: '64,200 kWh', period: 'Dec 2026', periodRange: 'Dec 01 – Dec 28, 2026',
+        submitter: 'Astrid Lindqvist', date: '2026-12-28', status: 'SUBMITTED', emissions: '14.12 tCO₂e (Scope 2)',
+        docs: [
+          { name: 'electricity_bill.pdf', type: 'Utility Invoice (PDF)', date: '2026-12-28', by: 'Astrid Lindqvist' },
+          { name: 'meter_reading_dec2026.csv', type: 'Meter Export (CSV)', date: '2026-12-28', by: 'Astrid Lindqvist' }
+        ]
+      },
+      {
+        id: 'REC-2026-103', org: 'Northwind Logistics Group', branch: 'Malmö Terminal', dept: 'Fleet Operations',
+        resource: 'Fuel', qty: '4,850 litres', period: 'Dec 2026', periodRange: 'Dec 01 – Dec 26, 2026',
+        submitter: 'Henrik Holm', date: '2026-12-26', status: 'SUBMITTED', emissions: '12.99 tCO₂e (Scope 1)',
+        docs: [
+          { name: 'fuel_invoice.pdf', type: 'Fuel Supplier Invoice (PDF)', date: '2026-12-26', by: 'Henrik Holm' }
+        ]
+      },
+      {
+        id: 'REC-2026-102', org: 'Northwind Logistics Group', branch: 'Stockholm East', dept: 'Cold Storage',
+        resource: 'Water', qty: '605 m³', period: 'Dec 2026', periodRange: 'Dec 01 – Dec 22, 2026',
+        submitter: 'Maya Berg', date: '2026-12-22', status: 'SUBMITTED', emissions: '0.21 tCO₂e (Scope 3)',
+        docs: [
+          { name: 'municipal_water_statement.pdf', type: 'Utility Statement (PDF)', date: '2026-12-22', by: 'Maya Berg' }
+        ]
+      },
+      {
+        id: 'REC-2026-101', org: 'Northwind Logistics Group', branch: 'Gothenburg Hub', dept: 'Logistics & Fleet',
+        resource: 'Fuel', qty: '5,120 litres', period: 'Nov 2026', periodRange: 'Nov 01 – Nov 30, 2026',
+        submitter: 'Astrid Lindqvist', date: '2026-12-03', status: 'VERIFIED', emissions: '13.72 tCO₂e (Scope 1)',
+        docs: [
+          { name: 'november_fleet_fuel_invoice.pdf', type: 'Fuel Supplier Invoice (PDF)', date: '2026-12-03', by: 'Astrid Lindqvist' }
+        ]
+      },
+      {
+        id: 'REC-2026-100', org: 'Northwind Logistics Group', branch: 'Malmö Terminal', dept: 'Facility Admin',
+        resource: 'Electricity', qty: '28,900 kWh', period: 'Nov 2026', periodRange: 'Nov 01 – Nov 30, 2026',
+        submitter: 'Henrik Holm', date: '2026-12-01', status: 'VERIFIED', emissions: '6.36 tCO₂e (Scope 2)',
+        docs: [
+          { name: 'malmo_electricity_nov.pdf', type: 'Utility Invoice (PDF)', date: '2026-12-01', by: 'Henrik Holm' }
+        ]
+      },
+      {
+        id: 'REC-2026-099', org: 'Northwind Logistics Group', branch: 'Stockholm East', dept: 'Logistics & Fleet',
+        resource: 'Business Travel', qty: '3,420 km', period: 'Nov 2026', periodRange: 'Nov 01 – Nov 30, 2026',
+        submitter: 'Maya Berg', date: '2026-11-29', status: 'REJECTED', emissions: '0.58 tCO₂e (Scope 3)',
+        docs: [
+          { name: 'travel_summary_nov.xlsx', type: 'Expense Log (XLSX)', date: '2026-11-29', by: 'Maya Berg' }
+        ]
+      },
+      {
+        id: 'REC-2026-098', org: 'Northwind Logistics Group', branch: 'Gothenburg Hub', dept: 'Facility Admin',
+        resource: 'Water', qty: '490 m³', period: 'Oct 2026', periodRange: 'Oct 01 – Oct 31, 2026',
+        submitter: 'Astrid Lindqvist', date: '—', status: 'DRAFT', emissions: 'Not calculated yet',
+        docs: []
+      }
+    ];
+
+    var filteredRecords = QUEUE_RECORDS.slice();
+    var selectedId = 'REC-2026-104';
+    var currentPage = 1;
+    var pageSize = 5;
+    var pendingDecision = null;
+
+    function statusBadge(status) {
+      if (status === 'VERIFIED') return '<span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">VERIFIED</span>';
+      if (status === 'SUBMITTED') return '<span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">SUBMITTED</span>';
+      if (status === 'REJECTED') return '<span class="inline-flex items-center rounded-full bg-error/10 text-error px-2.5 py-0.5 font-label text-label-md">REJECTED</span>';
+      return '<span class="inline-flex items-center rounded-full bg-warm-ivory border border-outline-variant text-charcoal px-2.5 py-0.5 font-label text-label-md">DRAFT</span>';
+    }
+
+    function updateKPIs() {
+      var pending = QUEUE_RECORDS.filter(function (r) { return r.status === 'SUBMITTED'; }).length;
+      var verified = QUEUE_RECORDS.filter(function (r) { return r.status === 'VERIFIED'; }).length;
+      var rejected = QUEUE_RECORDS.filter(function (r) { return r.status === 'REJECTED'; }).length;
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('kpi-verified').textContent = verified;
+      document.getElementById('kpi-rejected').textContent = rejected;
+      document.getElementById('kpi-total').textContent = QUEUE_RECORDS.length;
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('queue-tbody');
+      var total = filteredRecords.length;
+      if (total === 0) {
+        setUIState('empty');
+        return;
+      }
+      document.getElementById('state-empty').hidden = true;
+      document.getElementById('state-loaded').hidden = false;
+
+      var totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      var start = (currentPage - 1) * pageSize;
+      var items = filteredRecords.slice(start, start + pageSize);
+
+      tbody.innerHTML = items.map(function (r) {
+        var rowCls = r.id === selectedId ? 'bg-warm-ivory' : '';
+        return '<tr class="' + rowCls + '">' +
+          '<td class="py-3 pr-3 font-mono text-charcoal tabular-nums">' + r.id + '</td>' +
+          '<td class="py-3 px-3 text-charcoal">' + r.org + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.branch + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.dept + '</td>' +
+          '<td class="py-3 px-3 font-medium text-charcoal">' + r.resource + '</td>' +
+          '<td class="py-3 px-3 text-right font-mono tabular-nums text-charcoal">' + r.qty + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.period + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant">' + r.submitter + '</td>' +
+          '<td class="py-3 px-3 text-on-surface-variant tabular-nums">' + r.date + '</td>' +
+          '<td class="py-3 px-3">' + statusBadge(r.status) + '</td>' +
+          '<td class="py-3 pl-3 text-right"><button type="button" onclick="selectRecord(\'' + r.id + '\')" class="rounded-full bg-white border border-outline-variant px-3.5 py-1 font-label text-label-md text-charcoal hover:bg-pale-sage">View Details</button></td>' +
+        '</tr>';
+      }).join('');
+
+      document.getElementById('pagination-info').textContent = 'Showing ' + (start + 1) + '–' + (start + items.length) + ' of ' + total + ' demo records';
+      document.getElementById('page-indicator').textContent = 'Page ' + currentPage + ' of ' + totalPages;
+      document.getElementById('btn-prev').disabled = currentPage <= 1;
+      document.getElementById('btn-next').disabled = currentPage >= totalPages;
+    }
+
+    function selectRecord(id) {
+      selectedId = id;
+      var r = QUEUE_RECORDS.find(function (x) { return x.id === id; });
+      if (!r) return;
+      document.getElementById('detail-title').textContent = 'Record Details: ' + r.id;
+      document.getElementById('detail-subtitle').textContent = r.org + ' • ' + r.branch;
+      document.getElementById('detail-status-badge').outerHTML = statusBadge(r.status).replace('<span ', '<span id="detail-status-badge" ');
+      document.getElementById('d-resource').textContent = r.resource + ' — ' + r.qty;
+      document.getElementById('d-branch-dept').textContent = r.branch + ' / ' + r.dept;
+      document.getElementById('d-period').textContent = r.period + ' (' + r.periodRange + ')';
+      document.getElementById('d-submitter').textContent = r.submitter;
+      document.getElementById('d-date').textContent = r.date;
+      document.getElementById('d-emissions').textContent = r.emissions;
+
+      var list = document.getElementById('evidence-list');
+      if (r.docs.length === 0) {
+        list.innerHTML = '<p class="font-body text-body-sm text-on-surface-variant rounded-md bg-warm-ivory border border-outline-variant p-4">No supporting evidence documents uploaded yet (DRAFT).</p>';
+      } else {
+        list.innerHTML = r.docs.map(function (d) {
+          return '<div class="rounded-md bg-warm-ivory border border-outline-variant p-3.5 flex flex-wrap items-center justify-between gap-3">' +
+            '<div class="flex items-center gap-3 min-w-0">' +
+              '<span class="w-9 h-9 rounded-md bg-white border border-outline-variant text-forest-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span></span>' +
+              '<div class="min-w-0">' +
+                '<p class="font-mono text-mono-md text-charcoal">' + d.name + '</p>' +
+                '<p class="font-body text-body-sm text-on-surface-variant">' + d.type + ' • Uploaded ' + d.date + ' by ' + d.by + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" onclick="previewDoc(\'' + d.name + '\', \'' + d.type + '\')" class="rounded-full bg-white border border-outline-variant px-3 py-1 font-label text-label-md text-charcoal hover:bg-pale-sage">Preview</button>' +
+              '<button type="button" onclick="openToast(\'Downloading ' + d.name + '...\')" class="rounded-full bg-white border border-outline-variant px-3 py-1 font-label text-label-md text-charcoal hover:bg-pale-sage">Download</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+      renderTable();
+    }
+
+    function previewDoc(name, type) {
+      document.getElementById('doc-preview-name').textContent = name;
+      document.getElementById('doc-modal-meta').textContent = type + ' • Sample Evidence Preview';
+      document.getElementById('doc-modal').hidden = false;
+    }
+
+    function requestDecision(targetStatus) {
+      var comment = document.getElementById('auditor-comment').value.trim();
+      document.getElementById('err-comment').hidden = true;
+      document.getElementById('feedback-error').hidden = true;
+
+      if (targetStatus === 'REJECTED' && !comment) {
+        document.getElementById('err-comment').hidden = false;
+        document.getElementById('feedback-error').hidden = false;
+        openToast('Please enter a rejection reason.');
+        return;
+      }
+
+      pendingDecision = targetStatus;
+      var titleEl = document.getElementById('confirm-title');
+      var descEl = document.getElementById('confirm-desc');
+      var btnEl = document.getElementById('confirm-submit-btn');
+
+      if (targetStatus === 'VERIFIED') {
+        titleEl.textContent = 'Approve & Verify ' + selectedId + '?';
+        descEl.textContent = 'This marks the consumption record and its supporting evidence as VERIFIED in the UI prototype.';
+        btnEl.textContent = 'Approve / Verify';
+        btnEl.className = 'rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg hover:bg-secondary';
+      } else {
+        titleEl.textContent = 'Reject ' + selectedId + '?';
+        descEl.textContent = 'This returns the record as REJECTED with your feedback: "' + comment + '".';
+        btnEl.textContent = 'Confirm Reject';
+        btnEl.className = 'rounded-full bg-error text-white px-5 py-2 font-label text-label-lg';
+      }
+      document.getElementById('confirm-modal').hidden = false;
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirm-modal').hidden = true;
+      pendingDecision = null;
+    }
+
+    function confirmDecision() {
+      if (!pendingDecision) return;
+      var r = QUEUE_RECORDS.find(function (x) { return x.id === selectedId; });
+      if (r) r.status = pendingDecision;
+      var decisionLabel = pendingDecision === 'VERIFIED' ? 'VERIFIED' : 'REJECTED';
+      closeConfirm();
+      updateKPIs();
+      selectRecord(selectedId);
+      document.getElementById('feedback-success-title').textContent = selectedId + ' marked as ' + decisionLabel;
+      document.getElementById('feedback-success-desc').textContent = 'Prototype feedback: Verification status updated to ' + decisionLabel + '.';
+      document.getElementById('feedback-success').hidden = false;
+      document.getElementById('auditor-comment').value = '';
+      openToast(selectedId + ' updated to ' + decisionLabel + '.');
+    }
+
+    function syncHeaderSearch(val) {
+      document.getElementById('filter-search').value = val;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      var q = document.getElementById('filter-search').value.trim().toLowerCase();
+      var per = document.getElementById('filter-period').value;
+      var br = document.getElementById('filter-branch').value;
+      var st = document.getElementById('filter-status').value;
+      filteredRecords = QUEUE_RECORDS.filter(function (r) {
+        var matchQ = !q || (r.id + ' ' + r.org + ' ' + r.branch + ' ' + r.submitter + ' ' + r.resource).toLowerCase().indexOf(q) !== -1;
+        var matchP = !per || r.period === per;
+        var matchB = !br || r.branch === br;
+        var matchS = !st || r.status === st;
+        return matchQ && matchP && matchB && matchS;
+      });
+      currentPage = 1;
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('header-search').value = '';
+      document.getElementById('filter-period').value = '';
+      document.getElementById('filter-branch').value = '';
+      document.getElementById('filter-status').value = '';
+      filteredRecords = QUEUE_RECORDS.slice();
+      currentPage = 1;
+      setUIState('loaded');
+      renderTable();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function openToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function () { t.hidden = true; }, 3200);
+    }
+
+    function toggleSidebar(open) {
+      var s = document.getElementById('dashboard-sidebar');
+      var b = document.getElementById('sidebar-backdrop');
+      if (open) { s.classList.remove('-translate-x-full'); b.hidden = false; }
+      else { s.classList.add('-translate-x-full'); b.hidden = true; }
+    }
+
+    function setUIState(state) {
+      ['loaded', 'loading', 'empty', 'error'].forEach(function (st) {
+        document.getElementById('state-' + st).hidden = st !== state;
+      });
+    }
+
+    updateKPIs();
+    selectRecord('REC-2026-104');
+  </script>
+
+
+</body></html>

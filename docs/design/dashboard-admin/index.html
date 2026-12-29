@@ -1,0 +1,900 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Overview Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" hidden class="fixed inset-0 z-40 bg-charcoal/40 lg:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="dashboard-sidebar" aria-label="Dashboard Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-ivory border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Sidebar Brand Header -->
+        <div class="h-20 px-6 border-b border-outline-variant flex items-center justify-between gap-2">
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-forest-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Sidebar Links -->
+        <nav class="p-4 flex flex-col gap-1" aria-label="Main modules">
+          <a href="#overview" aria-current="page" class="flex items-center gap-3 rounded-md bg-forest-green text-white px-3.5 py-2.5 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+
+          <button type="button" onclick="selectModule(&#39;Carbon Accounting&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">co2</span>
+            <span>Carbon Accounting</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;Resource Management&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span>Resource Management</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;Evidence Verification&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Evidence Verification</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;ESG Reports&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>ESG Reports</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;Analytics&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span>Analytics</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Secondary Sidebar Links -->
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-1">
+        <button type="button" onclick="selectModule(&#39;Settings&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </button>
+
+        <button type="button" onclick="selectModule(&#39;Help &amp; Support&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </button>
+
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="bg-warm-ivory border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal hover:bg-pale-sage">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-md text-forest-green" data-design-text-token="headline-md">
+                  Welcome Back, Admin!
+                </h1>
+                <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">
+                  <span>Sample UI Data</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-body-sm text-on-surface-variant mt-0.5">
+                <span class="font-medium text-charcoal">Northwind Logistics Group</span>
+                <span aria-hidden="true">•</span>
+                <span>Monday, Dec 28, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Actions: Search, Notifications, User Profile -->
+          <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="dashboard-search" type="search" aria-label="Search branches, reports, or evidence" placeholder="Search branches, reports..." oninput="handleSearchFilter(this.value)" class="w-full h-10 rounded-full bg-white border border-outline-variant pl-9 pr-4 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+            </div>
+
+            <!-- Notifications Button + Popover -->
+            <div class="relative">
+              <button type="button" id="notif-btn" onclick="toggleMenu(&#39;notif-menu&#39;)" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-charcoal border border-outline-variant hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+                <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center tabular-nums">3</span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-white border border-outline-variant shadow-xl p-4 z-40 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-title text-title-md text-charcoal">Notifications</span>
+                  <span class="font-label text-label-md text-forest-green">3 unread</span>
+                </div>
+                <div class="flex flex-col gap-2.5 font-body text-body-sm">
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">Monthly emissions calculation completed</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 27, 2026 • Scope 1/2/3 updated</p>
+                  </div>
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">Rhine Cold Storage flagged for review</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 25, 2026 • Energy variance +4.1%</p>
+                  </div>
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">Q4 ESG report draft ready</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 24, 2026 • Structured around GHG Protocol</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Profile Avatar & Dropdown -->
+            <div class="relative">
+              <button type="button" id="profile-btn" onclick="toggleMenu(&#39;profile-menu&#39;)" aria-expanded="false" class="inline-flex items-center gap-2.5 rounded-full bg-white border border-outline-variant pl-1.5 pr-3 py-1 hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="w-8 h-8 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center shrink-0">AD</span>
+                <span class="hidden sm:inline font-label text-label-lg text-charcoal">Admin</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-2 w-56 rounded-lg bg-white border border-outline-variant shadow-xl p-2 z-40 flex flex-col gap-1">
+                <div class="px-3 py-2 border-b border-outline-variant">
+                  <p class="font-label text-label-lg text-charcoal">Elena Vance (Admin)</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Sustainability Lead</p>
+                </div>
+                <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-charcoal hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">home</span>
+                  <span>EcoLedger Home Page</span>
+                </a>
+                <a href="../ecoledger-pricing/EcoLedgerPricing.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-charcoal hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">workspace_premium</span>
+                  <span>Plan &amp; Billing</span>
+                </a>
+                <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-error hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Main Content -->
+      <main id="overview" class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Quick Actions Toolbar -->
+        <section aria-label="Quick Actions" class="bg-warm-ivory rounded-lg border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-title text-title-md text-charcoal">Sustainability Overview</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">4 active branches • Reporting period FY 2026 (Sample prototype figures)</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openToast(&#39;Add New Data modal ready — log electricity, fuel, or water records.&#39;)" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span data-design-text-token="label-lg">Add New Data</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openToast(&#39;Evidence upload dialog opened for Scope 1–3 supporting documents.&#39;)" class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary border border-primary px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg">Upload Evidence</span>
+            </button>
+
+            <button type="button" onclick="openToast(&#39;Generating ESG report structured around the GHG Protocol scopes...&#39;)" class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-primary border border-outline-variant px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              <span>Generate ESG Report</span>
+            </button>
+
+            <a href="#emissions-analytics" class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-charcoal border border-outline-variant px-4 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">analytics</span>
+              <span>View Analytics</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- KPI Summary Cards -->
+        <section aria-label="Key Sustainability Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- KPI 1: Total Carbon Emissions -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="font-label text-label-lg text-on-surface-variant">Total Carbon Emissions</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">1,248.6 <span class="font-body text-body-sm text-on-surface-variant font-normal">tCO₂e</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-6.4%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs previous month</span>
+            </div>
+          </article>
+
+          <!-- KPI 2: Energy Consumption -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Energy Consumption</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">412,850 <span class="font-body text-body-sm text-on-surface-variant font-normal">kWh</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-4.2%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs previous month</span>
+            </div>
+          </article>
+
+          <!-- KPI 3: Water Usage -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Water Usage</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">3,840 <span class="font-body text-body-sm text-on-surface-variant font-normal">m³</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-2.8%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs previous month</span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Waste Generated -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Waste Generated</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">18,420 <span class="font-body text-body-sm text-on-surface-variant font-normal">kg</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-warm-ivory border border-outline-variant text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete_sweep</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-accent/30 text-on-accent px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+                <span>+1.9%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs previous month</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Carbon Emissions Analytics + Emissions Breakdown -->
+        <section id="emissions-analytics" aria-label="Carbon Emissions Analytics and Scope Breakdown" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-stretch">
+
+          <!-- Carbon Emissions Line Chart (8 cols) -->
+          <article class="xl:col-span-8 bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Monthly Carbon Emissions</h2>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">Current year (2026) vs previous period (2025) in tCO₂e</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-4">
+                <div class="flex items-center gap-2 font-label text-label-md text-charcoal">
+                  <span class="w-3 h-3 rounded-full bg-forest-green"></span>
+                  <span>2026 Current</span>
+                </div>
+                <div class="flex items-center gap-2 font-label text-label-md text-on-surface-variant">
+                  <span class="w-3 h-3 rounded-full bg-sage-green"></span>
+                  <span>2025 Prior</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Tooltip Readout Bar -->
+            <div id="line-tooltip" class="rounded-md bg-warm-ivory border border-outline-variant px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">insights</span>
+                <span id="tt-month" class="font-label text-label-lg text-charcoal">December 2026</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 font-mono text-mono-md tabular-nums">
+                <span class="text-forest-green">2026: <strong id="tt-curr">92.4 tCO₂e</strong></span>
+                <span class="text-on-surface-variant">2025: <strong id="tt-prev">104.8 tCO₂e</strong></span>
+                <span id="tt-delta" class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5">-11.8%</span>
+              </div>
+            </div>
+
+            <!-- Responsive SVG Line Chart -->
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 720 260" class="w-full min-w-[540px] h-auto" role="img" aria-label="Line chart comparing monthly carbon emissions for 2026 and 2025">
+                <defs>
+                  <linearGradient id="carbonArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#344B40" stop-opacity="0.18"></stop>
+                    <stop offset="100%" stop-color="#344B40" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+
+                <!-- Horizontal Gridlines & Y Labels -->
+                <g stroke="#DCE5D8" stroke-width="1">
+                  <line x1="48" y1="24" x2="700" y2="24"></line>
+                  <line x1="48" y1="74" x2="700" y2="74"></line>
+                  <line x1="48" y1="124" x2="700" y2="124"></line>
+                  <line x1="48" y1="174" x2="700" y2="174"></line>
+                  <line x1="48" y1="224" x2="700" y2="224"></line>
+                </g>
+                <g fill="#5A665F" font-family="Inter, sans-serif" font-size="11" text-anchor="end">
+                  <text x="40" y="28">140</text>
+                  <text x="40" y="78">120</text>
+                  <text x="40" y="128">100</text>
+                  <text x="40" y="178">80</text>
+                  <text x="40" y="228">60</text>
+                </g>
+
+                <!-- 2025 Prior Period Dashed Line -->
+                <polyline fill="none" stroke="#91A58C" stroke-width="2.5" stroke-dasharray="6 5" points="76,78 132,86 188,92 244,104 300,98 356,88 412,76 468,84 524,96 580,106 636,108 692,112"></polyline>
+
+                <!-- 2026 Current Year Area + Solid Line -->
+                <polygon fill="url(#carbonArea)" points="76,94 132,102 188,112 244,122 300,118 356,110 412,100 468,114 524,126 580,134 636,138 692,143 692,224 76,224"></polygon>
+                <polyline fill="none" stroke="#344B40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="76,94 132,102 188,112 244,122 300,118 356,110 412,100 468,114 524,126 580,134 636,138 692,143"></polyline>
+
+                <!-- Interactive Month Points -->
+                <g id="carbon-points" font-family="Inter, sans-serif" font-size="11" fill="#5A665F" text-anchor="middle">
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;January&#39;, 112.0, 118.4)" onclick="showMonthData(&#39;January&#39;, 112.0, 118.4)">
+                    <circle cx="76" cy="94" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="76" y="244">Jan</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;February&#39;, 108.8, 115.2)" onclick="showMonthData(&#39;February&#39;, 108.8, 115.2)">
+                    <circle cx="132" cy="102" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="132" y="244">Feb</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;March&#39;, 104.8, 112.8)" onclick="showMonthData(&#39;March&#39;, 104.8, 112.8)">
+                    <circle cx="188" cy="112" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="188" y="244">Mar</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;April&#39;, 100.8, 108.0)" onclick="showMonthData(&#39;April&#39;, 100.8, 108.0)">
+                    <circle cx="244" cy="122" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="244" y="244">Apr</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;May&#39;, 102.4, 110.4)" onclick="showMonthData(&#39;May&#39;, 102.4, 110.4)">
+                    <circle cx="300" cy="118" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="300" y="244">May</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;June&#39;, 105.6, 114.4)" onclick="showMonthData(&#39;June&#39;, 105.6, 114.4)">
+                    <circle cx="356" cy="110" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="356" y="244">Jun</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;July&#39;, 109.6, 119.2)" onclick="showMonthData(&#39;July&#39;, 109.6, 119.2)">
+                    <circle cx="412" cy="100" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="412" y="244">Jul</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;August&#39;, 104.0, 116.0)" onclick="showMonthData(&#39;August&#39;, 104.0, 116.0)">
+                    <circle cx="468" cy="114" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="468" y="244">Aug</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;September&#39;, 99.2, 111.2)" onclick="showMonthData(&#39;September&#39;, 99.2, 111.2)">
+                    <circle cx="524" cy="126" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="524" y="244">Sep</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;October&#39;, 96.0, 107.2)" onclick="showMonthData(&#39;October&#39;, 96.0, 107.2)">
+                    <circle cx="580" cy="134" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="580" y="244">Oct</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;November&#39;, 94.4, 106.4)" onclick="showMonthData(&#39;November&#39;, 94.4, 106.4)">
+                    <circle cx="636" cy="138" r="5" fill="#FFFFFF" stroke="#344B40" stroke-width="2.5"></circle>
+                    <text x="636" y="244">Nov</text>
+                  </g>
+                  <g class="cursor-pointer" onmouseover="showMonthData(&#39;December&#39;, 92.4, 104.8)" onclick="showMonthData(&#39;December&#39;, 92.4, 104.8)">
+                    <circle cx="692" cy="143" r="6" fill="#344B40" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                    <text x="692" y="244" font-weight="600" fill="#344B40">Dec</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Emissions Breakdown Donut Chart (4 cols) -->
+          <article class="xl:col-span-4 bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal">Emissions Breakdown</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Structured around GHG Protocol scopes</p>
+            </div>
+
+            <!-- Donut SVG -->
+            <div class="flex items-center justify-center py-2">
+              <div class="relative w-48 h-48 flex items-center justify-center">
+                <svg viewBox="0 0 180 180" class="w-48 h-48 -rotate-90" role="img" aria-label="Donut chart showing Scope 1 23%, Scope 2 32%, and Scope 3 45%">
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#DCE5D8" stroke-width="22"></circle>
+                  <!-- Scope 1: 23% of circumference (414.69) = 95.38 -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#344B40" stroke-width="22" stroke-dasharray="95.38 414.69" stroke-dashoffset="0"></circle>
+                  <!-- Scope 2: 32% of 414.69 = 132.70 -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#91A58C" stroke-width="22" stroke-dasharray="132.70 414.69" stroke-dashoffset="-95.38"></circle>
+                  <!-- Scope 3: 45% of 414.69 = 186.61 -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#C3AD86" stroke-width="22" stroke-dasharray="186.61 414.69" stroke-dashoffset="-228.08"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-title-lg text-forest-green tabular-nums font-bold">1,248.6</span>
+                  <span class="font-label text-label-md text-on-surface-variant">Total tCO₂e</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scope Legend -->
+            <div class="flex flex-col gap-3 pt-2 border-t border-outline-variant">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-forest-green shrink-0"></span>
+                  <span class="font-body text-body-sm text-charcoal font-medium">Scope 1 Emissions</span>
+                </div>
+                <span class="font-mono text-mono-md text-charcoal tabular-nums">287.2 tCO₂e (23%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-sage-green shrink-0"></span>
+                  <span class="font-body text-body-sm text-charcoal font-medium">Scope 2 Emissions</span>
+                </div>
+                <span class="font-mono text-mono-md text-charcoal tabular-nums">399.5 tCO₂e (32%)</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-3 h-3 rounded-full bg-soft-sand shrink-0"></span>
+                  <span class="font-body text-body-sm text-charcoal font-medium">Scope 3 Emissions</span>
+                </div>
+                <span class="font-mono text-mono-md text-charcoal tabular-nums">561.9 tCO₂e (45%)</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Energy & Water Analytics -->
+        <section aria-label="Energy and Water Analytics" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+
+          <!-- Monthly Energy Consumption -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Monthly Energy Consumption</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Electricity &amp; facility power (kWh) • H2 2026</p>
+              </div>
+              <span class="rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-mono text-mono-md tabular-nums">
+                412,850 kWh
+              </span>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-44 pt-4">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">74k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-sage-green hover:bg-forest-green transition-colors duration-state-change" style="height: 78%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">71k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-sage-green hover:bg-forest-green transition-colors duration-state-change" style="height: 72%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">69k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-sage-green hover:bg-forest-green transition-colors duration-state-change" style="height: 68%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">68k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-sage-green hover:bg-forest-green transition-colors duration-state-change" style="height: 65%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">66k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-sage-green hover:bg-forest-green transition-colors duration-state-change" style="height: 60%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-forest-green font-semibold tabular-nums">64k</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-forest-green" style="height: 55%;"></div>
+                <span class="font-label text-label-md text-forest-green font-semibold">Dec</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Monthly Water Usage -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Monthly Water Usage</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Total municipal &amp; operations intake (m³) • H2 2026</p>
+              </div>
+              <span class="rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-mono text-mono-md tabular-nums">
+                3,840 m³
+              </span>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-44 pt-4">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">685</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-soft-sand hover:bg-forest-green transition-colors duration-state-change" style="height: 76%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">660</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-soft-sand hover:bg-forest-green transition-colors duration-state-change" style="height: 70%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">642</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-soft-sand hover:bg-forest-green transition-colors duration-state-change" style="height: 66%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">630</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-soft-sand hover:bg-forest-green transition-colors duration-state-change" style="height: 62%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-on-surface-variant tabular-nums">618</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-soft-sand hover:bg-forest-green transition-colors duration-state-change" style="height: 58%;"></div>
+                <span class="font-label text-label-md text-on-surface-variant">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <span class="font-mono text-label-md text-forest-green font-semibold tabular-nums">605</span>
+                <div class="w-full max-w-[40px] rounded-t-md bg-forest-green" style="height: 53%;"></div>
+                <span class="font-label text-label-md text-forest-green font-semibold">Dec</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Facility Performance Table + Recent Activity -->
+        <section aria-label="Facility Performance and Recent Activity" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-stretch">
+
+          <!-- Facility Performance Table (7 cols) -->
+          <article class="xl:col-span-7 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Facility Performance</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Branch emissions and electricity usage against annual carbon targets</p>
+              </div>
+              <span class="font-label text-label-md text-forest-green">4 Branches Active</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table id="facility-table" class="w-full text-left border-collapse min-w-[540px]">
+                <thead>
+                  <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                    <th class="py-3 pr-4">Facility Name</th>
+                    <th class="py-3 px-4">Location</th>
+                    <th class="py-3 px-4">Carbon Emissions</th>
+                    <th class="py-3 px-4">Energy Usage</th>
+                    <th class="py-3 pl-4">Performance Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr class="hover:bg-warm-ivory transition-colors duration-state-change">
+                    <td class="py-3.5 pr-4 font-medium text-charcoal">Northwind Central Hub</td>
+                    <td class="py-3.5 px-4 text-on-surface-variant">Gothenburg, SE</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">462.4 tCO₂e</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">154,200 kWh</td>
+                    <td class="py-3.5 pl-4">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">On Target</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-warm-ivory transition-colors duration-state-change">
+                    <td class="py-3.5 pr-4 font-medium text-charcoal">Midlands Distribution</td>
+                    <td class="py-3.5 px-4 text-on-surface-variant">Birmingham, UK</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">318.9 tCO₂e</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">108,450 kWh</td>
+                    <td class="py-3.5 pl-4">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">On Target</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-warm-ivory transition-colors duration-state-change">
+                    <td class="py-3.5 pr-4 font-medium text-charcoal">Rhine Cold Storage</td>
+                    <td class="py-3.5 px-4 text-on-surface-variant">Rotterdam, NL</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">294.1 tCO₂e</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">96,800 kWh</td>
+                    <td class="py-3.5 pl-4">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Review Needed</span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-warm-ivory transition-colors duration-state-change">
+                    <td class="py-3.5 pr-4 font-medium text-charcoal">Iberia Assembly Annex</td>
+                    <td class="py-3.5 px-4 text-on-surface-variant">Valencia, ES</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">173.2 tCO₂e</td>
+                    <td class="py-3.5 px-4 font-mono text-mono-md text-charcoal tabular-nums">53,400 kWh</td>
+                    <td class="py-3.5 pl-4">
+                      <span class="inline-flex items-center gap-1 rounded-full bg-accent/30 text-on-accent px-2.5 py-0.5 font-label text-label-md">Needs Attention</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Recent Activity (5 cols) -->
+          <article class="xl:col-span-5 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Recent Activity</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Latest consumption logs, calculations, and audit submissions</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              <div class="rounded-md bg-warm-ivory border border-outline-variant p-3.5 flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-sm font-medium text-charcoal">New electricity consumption data uploaded.</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Dec 28, 2026 • Consumption Tracking</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md shrink-0">Completed</span>
+              </div>
+
+              <div class="rounded-md bg-warm-ivory border border-outline-variant p-3.5 flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">calculate</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-sm font-medium text-charcoal">Monthly emissions calculation completed.</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Dec 27, 2026 • Scope 1/2/3 Calculator</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md shrink-0">Completed</span>
+              </div>
+
+              <div class="rounded-md bg-warm-ivory border border-outline-variant p-3.5 flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-sm font-medium text-charcoal">ESG report generated.</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Dec 24, 2026 • ESG Reports</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md shrink-0">Ready</span>
+              </div>
+
+              <div class="rounded-md bg-warm-ivory border border-outline-variant p-3.5 flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-accent/30 text-on-accent flex items-center justify-center shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+                  </span>
+                  <div>
+                    <p class="font-body text-body-sm font-medium text-charcoal">Evidence document submitted for verification.</p>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-0.5 text-pretty">Dec 22, 2026 • Evidence &amp; Audit</p>
+                  </div>
+                </div>
+                <span class="rounded-full bg-accent/30 text-on-accent px-2.5 py-0.5 font-label text-label-md shrink-0">In Review</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    function openToast(msg) {
+      var toast = document.getElementById('toast');
+      var text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        toast.hidden = true;
+      }, 3200);
+    }
+
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById('dashboard-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+    }
+
+    function toggleMenu(menuId) {
+      var menus = ['notif-menu', 'profile-menu'];
+      menus.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (id === menuId) {
+          el.hidden = !el.hidden;
+        } else {
+          el.hidden = true;
+        }
+      });
+    }
+
+    function selectModule(name) {
+      toggleSidebar(false);
+      openToast(name + ' module will connect to its dedicated page.');
+    }
+
+    function showMonthData(month, curr, prev) {
+      var delta = (((curr - prev) / prev) * 100).toFixed(1);
+      document.getElementById('tt-month').textContent = month + ' 2026';
+      document.getElementById('tt-curr').textContent = curr.toFixed(1) + ' tCO₂e';
+      document.getElementById('tt-prev').textContent = prev.toFixed(1) + ' tCO₂e';
+      document.getElementById('tt-delta').textContent = (delta > 0 ? '+' : '') + delta + '%';
+    }
+
+    function handleSearchFilter(query) {
+      var q = query.trim().toLowerCase();
+      var rows = document.querySelectorAll('#facility-table tbody tr');
+      rows.forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        row.hidden = q.length > 0 && text.indexOf(q) === -1;
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#notif-btn') && !e.target.closest('#notif-menu')) {
+        document.getElementById('notif-menu').hidden = true;
+      }
+      if (!e.target.closest('#profile-btn') && !e.target.closest('#profile-menu')) {
+        document.getElementById('profile-menu').hidden = true;
+      }
+    });
+  </script>
+
+
+</body></html>
