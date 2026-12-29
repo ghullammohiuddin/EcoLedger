@@ -147,7 +147,7 @@ Official ESG reports and target progress calculations use **`VERIFIED` records o
 - `GET/POST/PATCH/DELETE /targets`
 
 ### Public Site, Reports & Optional AI (Role D)
-- `POST /inquiries` — Public business inquiry / assessment form (rate-limited)
+- `POST /inquiries` — Public business inquiry / assessment form (rate-limited). Body: `{name, email, company?, phone?, type, message, details?}` where `type` ∈ {BUSINESS_INQUIRY, CONTACT, SUSTAINABILITY_ASSESSMENT}
 - `GET /public/reports` — Published environmental ESG reports (no auth)
 - `GET/POST /reports` — Generate and list organization ESG reports (`VERIFIED` data only)
 - `GET /reports/:id/export?format=pdf|csv` — Export ESG report
