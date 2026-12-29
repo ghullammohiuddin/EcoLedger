@@ -29,6 +29,12 @@ enum OrgStatus {
   SUSPENDED
 }
 
+enum InquiryType {
+  BUSINESS_INQUIRY
+  CONTACT
+  SUSTAINABILITY_ASSESSMENT
+}
+
 enum ResourceType {
   ELECTRICITY
   FUEL
@@ -365,13 +371,17 @@ model Report {
 }
 
 model Inquiry {
-  id        String   @id() @default(uuid())
+  id        String      @id() @default(uuid())
   name      String
   email     String
   company   String?
+  phone     String?
+  type      InquiryType @default(CONTACT)
   message   String
-  createdAt DateTime @default(now())
+  details   Json?
+  createdAt DateTime    @default(now())
 
+  @@index([type])
   @@map("inquiries")
 }
 
