@@ -1,0 +1,6 @@
+resourceType,unit,kgCO2ePerUnit,scope,sourceLabel,validFrom
+ELECTRICITY,kWh,0.45,SCOPE_2,Sample (demo data) - grid electricity average,2026-01-01
+FUEL,liters,2.68,SCOPE_1,Sample (demo data) - diesel fuel,2026-01-01
+WATER,cubic meters,0.35,SCOPE_3,Sample (demo data) - water supply and treatment,2026-01-01
+TRAVEL,kilometers,0.18,SCOPE_3,Sample (demo data) - business travel average,2026-01-01
+PURCHASED_GOODS,USD,0.50,SCOPE_3,Sample (demo data) - simplified spend-based factor,2026-01-01
