@@ -13,6 +13,7 @@ import { branchesRouter } from './modules/branches/branches.routes';
 import auditRouter from './modules/audit/audit.routes';
 import notificationsRouter from './modules/notifications/notifications.routes';
 import usersRouter from './modules/users/users.routes';
+import organizationsRouter from './modules/organizations/organizations.routes';
 
 export const app = express();
 
@@ -41,6 +42,7 @@ apiRouter.use('/branches', branchesRouter);
 apiRouter.use('/audit-logs', auditRouter);
 apiRouter.use('/notifications', notificationsRouter);
 apiRouter.use('/users', usersRouter);
+apiRouter.use('/organizations', organizationsRouter);
 
 app.use('/api/v1', apiRouter);
 
