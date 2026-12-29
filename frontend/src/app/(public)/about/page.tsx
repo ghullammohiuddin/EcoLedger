@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: 'About Us — EcoLedger',
   description:
     'Learn how EcoLedger helps multi-branch organizations measure, verify, and report environmental impact around the GHG Protocol scopes.',
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About Us — EcoLedger',
+    description:
+      'Learn how EcoLedger helps multi-branch organizations measure, verify, and report environmental impact around the GHG Protocol scopes.',
+    url: '/about',
+  },
 };
 
 const CORE_PILLARS = [

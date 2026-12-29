@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: 'Sustainability Assessment — EcoLedger',
   description:
     'Evaluate your organization’s environmental tracking maturity and ESG reporting readiness across energy, fuel, water, and suppliers.',
+  alternates: { canonical: '/assessment' },
+  openGraph: {
+    title: 'Sustainability Assessment — EcoLedger',
+    description:
+      'Evaluate your organization’s environmental tracking maturity and ESG reporting readiness across energy, fuel, water, and suppliers.',
+    url: '/assessment',
+  },
 };
 
 export default function AssessmentPage() {

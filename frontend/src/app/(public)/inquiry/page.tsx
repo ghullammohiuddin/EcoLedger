@@ -6,6 +6,13 @@ export const metadata: Metadata = {
   title: 'Business Inquiry — EcoLedger',
   description:
     'Request an EcoLedger demo or discuss multi-branch carbon accounting, supplier assessments, and ESG reporting for your organization.',
+  alternates: { canonical: '/inquiry' },
+  openGraph: {
+    title: 'Business Inquiry — EcoLedger',
+    description:
+      'Request an EcoLedger demo or discuss multi-branch carbon accounting, supplier assessments, and ESG reporting for your organization.',
+    url: '/inquiry',
+  },
 };
 
 export default function InquiryPage() {

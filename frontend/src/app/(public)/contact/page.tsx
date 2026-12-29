@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: 'Contact Us — EcoLedger',
   description:
     'Contact the EcoLedger team with questions about carbon accounting, ESG reporting, or platform onboarding.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact Us — EcoLedger',
+    description:
+      'Contact the EcoLedger team with questions about carbon accounting, ESG reporting, or platform onboarding.',
+    url: '/contact',
+  },
 };
 
 const CONTACT_CHANNELS = [
