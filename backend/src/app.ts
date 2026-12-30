@@ -18,6 +18,7 @@ import auditRouter from './modules/audit/audit.routes';
 import notificationsRouter from './modules/notifications/notifications.routes';
 import usersRouter from './modules/users/users.routes';
 import organizationsRouter from './modules/organizations/organizations.routes';
+import { evidenceRouter } from './modules/evidence/evidence.routes';
 import { verificationRouter } from './modules/verification/verification.routes';
 
 export const app = express();
@@ -47,6 +48,7 @@ apiRouter.use('/branches', branchesRouter);
 apiRouter.use('/departments', departmentsRouter);
 apiRouter.use('/emission-factors', emissionFactorsRouter);
 apiRouter.use('/consumption-records', consumptionRouter);
+apiRouter.use('/consumption-records', evidenceRouter);
 apiRouter.use('/emissions', emissionsRouter);
 apiRouter.use('/audit-logs', auditRouter);
 apiRouter.use('/notifications', notificationsRouter);
