@@ -11,6 +11,7 @@ const PUBLIC_NAV_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Reports', href: '/reports' },
+  { label: 'Initiatives', href: '/initiatives' },
   { label: 'Assessment', href: '/assessment' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -146,6 +147,12 @@ export function PublicFooter() {
               className="font-body text-body-sm text-pale-sage hover:text-white"
             >
               Services
+            </Link>
+            <Link
+              href="/initiatives"
+              className="font-body text-body-sm text-pale-sage hover:text-white"
+            >
+              Initiatives & Targets
             </Link>
             <Link
               href="/reports"
