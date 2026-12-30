@@ -55,6 +55,11 @@ export async function apiFetch<T>(
     credentials: 'include',
   });
 
+  // 204 No Content: the backend returns this for delete/void responses.
+  if (response.status === 204) {
+    return { success: true, data: undefined } as unknown as ApiSuccess<T>;
+  }
+
   const payload = (await response.json().catch(() => null)) as
     | ApiSuccess<T>
     | ApiFailure
