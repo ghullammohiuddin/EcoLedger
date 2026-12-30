@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Brand Header -->
+  <header class="bg-warm-ivory border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+      <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-forest-green text-white flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../ecoledger-home/EcoLedgerHome.html" class="hidden sm:inline-flex items-center justify-center h-10 gap-1.5 rounded-full px-4 font-label text-label-lg text-on-surface-variant hover:text-forest-green hover:bg-pale-sage transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Home</span>
+        </a>
+        <!-- COMPONENT: button-secondary -->
+        <a href="../ecoledger-register/EcoLedgerRegister.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-10 gap-2 rounded-full bg-surface-container-low text-primary border border-primary px-5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span data-design-text-token="label-lg">Create Account</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Auth Workspace -->
+  <main class="flex-1 flex items-center py-10 lg:py-16">
+    <div class="w-full max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left Brand & Environmental Context Panel -->
+        <aside class="lg:col-span-5 rounded-xl bg-forest-green text-white p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-lg">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 rounded-full bg-secondary text-pale-sage px-3 py-1 font-label text-label-md border border-sage-green">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">eco</span>
+                <span>CARBON &amp; ESG WORKSPACE</span>
+              </span>
+              <span class="font-mono text-label-md text-pale-sage">FY 2026</span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-white text-balance" data-design-text-token="headline-lg">
+                Make Sustainability Measurable.
+              </h2>
+              <p class="font-body text-body-md text-pale-sage mt-2 text-pretty" data-design-text-token="body-md">
+                Access your branches, consumption records, Scope 1/2/3 carbon calculator, supplier assessments, and ESG reports structured around the GHG Protocol scopes.
+              </p>
+            </div>
+
+            <div class="rounded-lg overflow-hidden border border-secondary bg-secondary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGqFhPN6g3F-DixBxwBA1f-L8wHTUjJ_eM2jTRx-189DLYWOQbSjZDUzgNvuepgbjD5uTV0sskNyTu_b07VfvK1XDtty2Aq9gVzfKW_engl7joPR4rC1gKfLDCEY_feD0PjbYPDOaeJFjBwd-13uBh8jsk-FyB7Jd1tFxjqDxoSe4WvecXkY0tPqIGJSRJUGZ8dcvF5eJGNnPF9Ef6Mt6nw4dCgfcNu_dj6SyVOXUhVnafmUpwGTS1SFJtYHRT" alt="EcoLedger environmental intelligence illustration" class="w-full h-48 object-cover">
+            </div>
+          </div>
+
+          <!-- Compact Ledger Snapshot -->
+          <div class="flex flex-col gap-3">
+            <div class="rounded-lg bg-secondary border border-sage-green p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-pale-sage">Illustrative Organization Snapshot</span>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-label-md tabular-nums">-24.8% YoY</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-md bg-forest-green p-3 border border-secondary">
+                  <div class="font-label text-label-md text-pale-sage">Tracked Emissions</div>
+                  <div class="font-mono text-title-lg text-white tabular-nums mt-0.5">14,820 tCO₂e</div>
+                </div>
+                <div class="rounded-md bg-forest-green p-3 border border-secondary">
+                  <div class="font-label text-label-md text-pale-sage">Target Progress</div>
+                  <div class="font-mono text-title-lg text-white tabular-nums mt-0.5">84% On Track</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-1 font-label text-label-md text-pale-sage">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-title-md text-sage-green" aria-hidden="true">apartment</span>
+                Branches &amp; Consumption
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-title-md text-sage-green" aria-hidden="true">fact_check</span>
+                Evidence &amp; Audit
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Sign In Form Card -->
+        <section aria-labelledby="login-heading" class="lg:col-span-7 rounded-xl bg-white border border-outline-variant p-6 sm:p-10 shadow-lg flex flex-col justify-center">
+          <div class="max-w-lg w-full mx-auto flex flex-col gap-6">
+            <div>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock_open</span>
+                <span data-design-text-token="label-md">WORKSPACE SIGN IN</span>
+              </span>
+
+              <h1 id="login-heading" class="font-display text-display-lg-mobile md:text-display-lg text-forest-green mt-3 text-balance" data-design-text-token="display-lg">
+                Welcome Back
+              </h1>
+              <p class="font-body text-body-md text-on-surface-variant mt-1.5 text-pretty" data-design-text-token="body-md">
+                Sign in with your organization credentials to manage carbon accounting and ESG reporting.
+              </p>
+            </div>
+
+            <!-- SSO Alternatives -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" onclick="openToast(&#39;Redirecting to Google Workspace single sign-on...&#39;)" class="inline-flex items-center justify-center h-11 gap-2 rounded-md bg-warm-ivory border border-outline-variant px-4 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">passkey</span>
+                <span>Google Workspace</span>
+              </button>
+              <button type="button" onclick="openToast(&#39;Redirecting to Microsoft Entra ID single sign-on...&#39;)" class="inline-flex items-center justify-center h-11 gap-2 rounded-md bg-warm-ivory border border-outline-variant px-4 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">corporate_fare</span>
+                <span>Microsoft Entra ID</span>
+              </button>
+            </div>
+
+            <div class="relative flex items-center py-1">
+              <div class="flex-grow border-t border-outline-variant"></div>
+              <span class="shrink mx-3 font-label text-label-md text-on-surface-variant uppercase">or sign in with email</span>
+              <div class="flex-grow border-t border-outline-variant"></div>
+            </div>
+
+            <!-- Email + Password Form -->
+            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="flex flex-col gap-5" novalidate>
+              <div class="flex flex-col gap-1.5">
+                <label for="login-email" class="font-label text-label-lg text-charcoal">
+                  Business Email
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                  <input id="login-email" name="email" type="email" required autocomplete="email" oninput="clearFieldError(&#39;login-email&#39;, &#39;login-email-error&#39;)" placeholder="elena.vance@northwind-ops.com" class="w-full h-12 rounded-md bg-warm-ivory border border-outline-variant pl-11 pr-4 font-body text-body-md text-charcoal placeholder:text-on-surface-variant focus:bg-white focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+                </div>
+                <p id="login-email-error" hidden class="font-body text-body-sm text-error"></p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="login-password" class="font-label text-label-lg text-charcoal">
+                    Password
+                  </label>
+                  <button type="button" onclick="openResetModal()" class="font-label text-label-md text-forest-green hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                    Forgot Password?
+                  </button>
+                </div>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                  <input id="login-password" name="password" type="password" required autocomplete="current-password" oninput="clearFieldError(&#39;login-password&#39;, &#39;login-password-error&#39;)" placeholder="Enter your password" class="w-full h-12 rounded-md bg-warm-ivory border border-outline-variant pl-11 pr-12 font-body text-body-md text-charcoal placeholder:text-on-surface-variant focus:bg-white focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+                  <button type="button" onclick="togglePassword(&#39;login-password&#39;, &#39;login-pw-icon&#39;)" aria-label="Toggle password visibility" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm flex items-center justify-center text-on-surface-variant hover:text-forest-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span id="login-pw-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+                <p id="login-password-error" hidden class="font-body text-body-sm text-error"></p>
+              </div>
+
+              <div class="flex items-center justify-between gap-4">
+                <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                  <input id="login-remember" type="checkbox" checked class="w-4 h-4 rounded-sm border-outline text-forest-green focus:ring-forest-green">
+                  <span class="font-body text-body-sm text-on-surface-variant">Remember Me</span>
+                </label>
+              </div>
+
+              <!-- Feedback Banner (hidden by default) -->
+              <div id="login-feedback" role="alert" hidden class="rounded-md bg-primary-container border border-sage-green px-4 py-3 flex items-center gap-2.5 text-on-primary-container">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">check_circle</span>
+                <span id="login-feedback-text" class="font-body text-body-sm font-medium"></span>
+              </div>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center h-12 gap-2 rounded-full bg-primary text-on-primary px-6 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                <span data-design-text-token="label-lg">Sign In</span>
+              </button>
+            </form>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="font-body text-body-md text-on-surface-variant">
+                Don&#39;t have an account?
+              </span>
+              <a href="../ecoledger-register/EcoLedgerRegister.html" class="inline-flex items-center gap-1 font-label text-label-lg text-forest-green hover:underline">
+                <span>Create Account</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Connected Footer -->
+  <footer class="bg-warm-ivory border-t border-outline-variant py-6">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-body-sm text-on-surface-variant">
+      <span>© 2026 EcoLedger Technologies. Structured around the GHG Protocol scopes.</span>
+      <div class="flex items-center gap-5">
+        <a href="../ecoledger-home/EcoLedgerHome.html" class="hover:text-forest-green">Back to Home</a>
+        <a href="../ecoledger-home/EcoLedgerHome.html#about" class="hover:text-forest-green">Methodology</a>
+        <a href="../ecoledger-home/EcoLedgerHome.html#esg-reporting" class="hover:text-forest-green">ESG Reports</a>
+        <a href="../ecoledger-pricing/EcoLedgerPricing.html" class="hover:text-forest-green">Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Forgot Password Modal -->
+  <div id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" hidden class="fixed inset-0 z-50 bg-charcoal/40 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-white border border-outline-variant p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="reset-title" class="font-headline text-headline-md text-forest-green">Reset your password</h2>
+        <button type="button" onclick="closeResetModal()" aria-label="Close reset dialog" class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-variant">Enter your work email and we will send instructions to reset your EcoLedger password.</p>
+      <input id="reset-email" type="email" placeholder="name@company.com" class="w-full h-11 rounded-md bg-warm-ivory border border-outline-variant px-3.5 font-body text-body-md text-charcoal focus:bg-white focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeResetModal()" class="h-10 rounded-full px-4 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage">Cancel</button>
+        <button type="button" onclick="sendResetLink()" class="h-10 rounded-full bg-primary text-on-primary px-5 font-label text-label-lg hover:bg-secondary">Send Reset Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    function openToast(msg) {
+      var toast = document.getElementById('toast');
+      var text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.hidden = false;
+      setTimeout(function () {
+        toast.hidden = true;
+      }, 3200);
+    }
+
+    function togglePassword(inputId, iconId) {
+      var input = document.getElementById(inputId);
+      var icon = document.getElementById(iconId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showFieldError(inputId, errorId, message) {
+      var input = document.getElementById(inputId);
+      var err = document.getElementById(errorId);
+      input.classList.add('border-error');
+      input.setAttribute('aria-invalid', 'true');
+      err.textContent = message;
+      err.hidden = false;
+    }
+
+    function clearFieldError(inputId, errorId) {
+      var input = document.getElementById(inputId);
+      var err = document.getElementById(errorId);
+      input.classList.remove('border-error');
+      input.removeAttribute('aria-invalid');
+      err.hidden = true;
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').hidden = false;
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').hidden = true;
+    }
+
+    function sendResetLink() {
+      var email = document.getElementById('reset-email').value.trim();
+      closeResetModal();
+      openToast(email ? 'Password reset link sent to ' + email + '.' : 'Password reset link sent if an account matches.');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      var emailInput = document.getElementById('login-email');
+      var pwInput = document.getElementById('login-password');
+      var email = emailInput.value.trim();
+      var password = pwInput.value;
+      var feedback = document.getElementById('login-feedback');
+      var feedbackText = document.getElementById('login-feedback-text');
+      var valid = true;
+
+      clearFieldError('login-email', 'login-email-error');
+      clearFieldError('login-password', 'login-password-error');
+      feedback.hidden = true;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('login-email', 'login-email-error', 'Enter a valid email address.');
+        valid = false;
+      }
+      if (!password || password.length < 8) {
+        showFieldError('login-password', 'login-password-error', 'Password must be at least 8 characters.');
+        valid = false;
+      }
+      if (!valid) return;
+
+      feedbackText.textContent = 'Credentials verified for ' + email + '. Opening your EcoLedger workspace...';
+      feedback.hidden = false;
+      openToast('Signed in to EcoLedger Workspace.');
+    }
+  </script>
+
+
+
+</body></html>

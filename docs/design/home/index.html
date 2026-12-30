@@ -1,0 +1,845 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Sustainability Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-warm-ivory text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-warm-ivory border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+      <a href="EcoLedgerLanding.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-10 h-10 rounded-md bg-forest-green text-white flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6">
+        <a href="EcoLedgerLanding.html" aria-current="page" class="font-label text-label-lg text-forest-green font-semibold whitespace-nowrap">Home</a>
+        <a href="../ecoledger-about/EcoLedgerAbout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">About Us</a>
+        <a href="../ecoledger-services/EcoLedgerServices.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">Services</a>
+        <a href="../ecoledger-reports-listing/EcoLedgerReportsListing.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">Sustainability Reports</a>
+        <a href="../ecoledger-contact/EcoLedgerContact.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">Contact Us</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="hidden sm:inline-flex items-center justify-center rounded-full px-4 py-2 font-label text-label-lg text-primary hover:bg-pale-sage transition-colors duration-state-change whitespace-nowrap">
+          Sign In
+        </a>
+        <a href="../ecoledger-register/EcoLedgerRegister.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 whitespace-nowrap">
+          <span>Get Started</span>
+        </a>
+        <button type="button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-white text-charcoal hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-warm-ivory border-t border-outline-variant px-gutter-md py-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-3">
+        <a href="EcoLedgerLanding.html" aria-current="page" class="font-label text-label-lg text-forest-green font-semibold py-1.5">Home</a>
+        <a href="../ecoledger-about/EcoLedgerAbout.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1.5">About Us</a>
+        <a href="../ecoledger-services/EcoLedgerServices.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1.5">Services</a>
+        <a href="../ecoledger-reports-listing/EcoLedgerReportsListing.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1.5">Sustainability Reports</a>
+        <a href="../ecoledger-contact/EcoLedgerContact.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1.5">Contact Us</a>
+        <div class="pt-2 border-t border-outline-variant flex items-center gap-3">
+          <a href="../ecoledger-login/EcoLedgerLogin.html" class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-white px-4 py-2 font-label text-label-lg text-primary">Sign In</a>
+          <a href="../ecoledger-register/EcoLedgerRegister.html" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="bg-warm-ivory pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-3.5 py-1.5 font-label text-label-md border border-sage-green">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+              <span>Enterprise Sustainability Intelligence</span>
+            </span>
+            <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">
+              GHG Protocol Aligned
+            </span>
+          </div>
+
+          <h1 class="font-display text-display-xl-mobile md:text-display-xl text-charcoal text-balance">
+            Measure Your Impact. Build a Sustainable Future.
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            EcoLedger unifies multi-branch resource consumption tracking, Scope 1, 2, and 3 carbon accounting, evidence-backed audit verification, and ESG reporting into one structured platform.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../ecoledger-register/EcoLedgerRegister.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3.5 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+              <span>Get Started</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#core-services" class="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-outline-variant px-6 py-3.5 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Explore Platform</span>
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-6 text-on-surface-variant font-body text-body-sm">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span>Verified-only official ESG totals</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">check_circle</span>
+              <span>Multi-branch &amp; supplier workflows</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-xl bg-white border border-outline-variant p-3 shadow-md">
+            <div class="relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDc-UnaWx7vc4TnE9v0XNV1ShNM6CEJ87Y6UvP5jIob0y4MZgP0fHCasWBIJV1Y85usc71FdNgRVIOlhxeKu9KQApSkLoirRxxwKuhNN8UpAEW1y9LImj3OeIVfYk7_sELybt5Q-tnXxZfvGviQbLey8mDdQu9BbsSZSYBGx5zeeJQk13jVc4GIKiuvqCgRqtAQhBjBIxsjZk1FJQOouplJmjHXOHiW04up_2RMNhBhqyJFyjqlZ6KrHlnM7EiM" alt="Botanical earth sustainability visual representing verified environmental intelligence" class="w-full h-80 lg:h-[420px] object-cover rounded-lg">
+              <div class="mt-3 rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-primary uppercase tracking-wider">Illustrative Platform Snapshot</span>
+                  <p class="font-headline text-title-md text-charcoal">Q4 Verified Emissions Ledger</p>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div>
+                    <span class="block font-body text-body-sm text-on-surface-variant">Verified Records</span>
+                    <span class="font-mono font-semibold text-title-md text-forest-green tabular-nums">98.4%</span>
+                  </div>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified_user</span>
+                    <span>Audit Ready</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Statistics -->
+    <section class="bg-pale-sage py-14 lg:py-16 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Illustrative Demo Metrics</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1">Measurable Environmental Performance</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-outline-variant px-3.5 py-1.5 font-label text-label-md text-on-surface-variant">
+            <span class="material-symbols-outlined text-body-sm text-primary" aria-hidden="true">info</span>
+            <span>Sample / Illustrative Data</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Verified Emissions Tracked</span>
+              <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">co2</span>
+              </span>
+            </div>
+            <p class="font-mono text-display-lg-mobile md:text-display-lg font-semibold text-charcoal tabular-nums">142,800</p>
+            <p class="font-body text-body-sm text-success">tCO2e across Scope 1, 2 &amp; 3 (Demo)</p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Connected Branches</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+              </span>
+            </div>
+            <p class="font-mono text-display-lg-mobile md:text-display-lg font-semibold text-charcoal tabular-nums">38</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Facilities logging utility &amp; fuel records</p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Evidence Verification Rate</span>
+              <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+              </span>
+            </div>
+            <p class="font-mono text-display-lg-mobile md:text-display-lg font-semibold text-charcoal tabular-nums">98.4%</p>
+            <p class="font-body text-body-sm text-success">Auditor-approved utility &amp; invoice proof</p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant">Assessed Suppliers</span>
+              <span class="w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">handshake</span>
+              </span>
+            </div>
+            <p class="font-mono text-display-lg-mobile md:text-display-lg font-semibold text-charcoal tabular-nums">124</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Active Scope 3 supply chain disclosures</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About EcoLedger -->
+    <section class="bg-warm-ivory py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="rounded-xl bg-white border border-outline-variant p-3 shadow-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeJT0MGGNQWIxR4yjBCRWHa5phOKgZqRXSS-rFhaK7z8eW4H1_-USQent0M1_zOSPnvLqhyZAiZ88sLRYrbaguOhVWCAVP4-ED8UVYSWz96zG43urvzH-4WPOOtbDjoQuYJD6xWd7Bnio-AcrZH4y47Mw93fzozZuMWEjPrm-HGf4pT8sSBTLvJlyc0ohvzzYEQOq4345zTdNSraiOM5lQSbUmv_zL-ESSq-O5EpSeGzqaqzQEAFF3Xyhk3DQ1CCQ0J7no-g" alt="EcoLedger interconnected sustainability ecosystem illustration" class="w-full h-80 lg:h-96 object-cover rounded-lg">
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">About EcoLedger</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal text-balance">
+            Built for Verifiable Environmental Accountability
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Many organizations struggle with fragmented spreadsheets, unverified utility estimates, and disconnected supplier data. EcoLedger replaces manual guesswork with a single source of truth.
+          </p>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Every consumption entry carries supporting documentation and passes through a structured audit trail (`DRAFT`, `SUBMITTED`, `VERIFIED`, `REJECTED`), ensuring only verified records contribute to your official ESG disclosures.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="../ecoledger-about/EcoLedgerAbout.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span>Learn More</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="../ecoledger-assessment/EcoLedgerAssessment.html" class="inline-flex items-center justify-center rounded-full bg-white border border-outline-variant px-6 py-3 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">
+              Take Sustainability Assessment
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Core Services -->
+    <section id="core-services" class="bg-pale-sage py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Our Core Services</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1 text-balance">
+              Four Pillars of Enterprise Sustainability Management
+            </h2>
+          </div>
+          <a href="../ecoledger-services/EcoLedgerServices.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-forest-green hover:text-secondary shrink-0">
+            <span>View All Services</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Service 1 -->
+          <article class="bg-white rounded-lg border border-outline-variant p-7 flex flex-col justify-between gap-5 shadow-sm h-full">
+            <div class="flex flex-col gap-3">
+              <span class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-charcoal">Resource Tracking</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Log electricity, fuel, water, business travel, and purchased goods by branch and department with structured reporting periods and unit validation.
+              </p>
+            </div>
+            <a href="../ecoledger-consumption-records/EcoLedgerConsumptionRecords.html" class="pt-4 border-t border-outline-variant flex items-center justify-between font-label text-label-md text-forest-green hover:text-secondary">
+              <span>Explore Records</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="bg-white rounded-lg border border-outline-variant p-7 flex flex-col justify-between gap-5 shadow-sm h-full">
+            <div class="flex flex-col gap-3">
+              <span class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-charcoal">Carbon Footprint Calculation</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Convert verified activity records into Scope 1, Scope 2, and Scope 3 emissions using transparent GHG Protocol emission factors.
+              </p>
+            </div>
+            <a href="../ecoledger-carbon/EcoLedgerCarbon.html" class="pt-4 border-t border-outline-variant flex items-center justify-between font-label text-label-md text-forest-green hover:text-secondary">
+              <span>Carbon Calculator</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="bg-white rounded-lg border border-outline-variant p-7 flex flex-col justify-between gap-5 shadow-sm h-full">
+            <div class="flex flex-col gap-3">
+              <span class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-charcoal">Supplier Sustainability</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Collaborate with vendors through dedicated supplier workspaces to collect Scope 3 emissions disclosures and sustainability assessments.
+              </p>
+            </div>
+            <a href="../ecoledger-role-supplier/EcoLedgerRoleSupplier.html" class="pt-4 border-t border-outline-variant flex items-center justify-between font-label text-label-md text-forest-green hover:text-secondary">
+              <span>Supplier Portal</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+
+          <!-- Service 4 -->
+          <article class="bg-white rounded-lg border border-outline-variant p-7 flex flex-col justify-between gap-5 shadow-sm h-full">
+            <div class="flex flex-col gap-3">
+              <span class="w-12 h-12 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">summarize</span>
+              </span>
+              <h3 class="font-headline text-title-lg text-charcoal">ESG Reporting</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Generate audit-ready sustainability reports backed exclusively by verified records, with branch breakdowns and executive summaries.
+              </p>
+            </div>
+            <a href="../ecoledger-reports-listing/EcoLedgerReportsListing.html" class="pt-4 border-t border-outline-variant flex items-center justify-between font-label text-label-md text-forest-green hover:text-secondary">
+              <span>View Reports</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="bg-warm-ivory py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="max-w-2xl mb-12">
+          <span class="font-label text-label-md text-primary uppercase tracking-wider">How It Works</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1 text-balance">
+            From Raw Utility Bills to Verified ESG Disclosures
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-title-lg font-semibold text-primary">01</span>
+              <span class="w-10 h-10 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-title-lg text-charcoal">Measure</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Department managers log electricity, fuel, water, and travel consumption alongside supporting invoice evidence.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-title-lg font-semibold text-primary">02</span>
+              <span class="w-10 h-10 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-title-lg text-charcoal">Monitor</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Track Scope 1, 2, and 3 emissions across branches and compare performance against carbon reduction targets.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-title-lg font-semibold text-primary">03</span>
+              <span class="w-10 h-10 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-title-lg text-charcoal">Verify</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Internal and external auditors review submitted evidence, approving valid records and flagging discrepancies.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-title-lg font-semibold text-primary">04</span>
+              <span class="w-10 h-10 rounded-full bg-pale-sage text-forest-green flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+              </span>
+            </div>
+            <h3 class="font-headline text-title-lg text-charcoal">Report</h3>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Publish transparent ESG reports compiled strictly from verified records, ready for stakeholders and regulators.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sustainability Impact & Initiatives -->
+    <section class="bg-pale-sage py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Sustainability Impact</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1 text-balance">
+              Targeted Carbon Reductions &amp; Active Initiatives
+            </h2>
+          </div>
+          <a href="../ecoledger-initiatives/EcoLedgerInitiatives.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-forest-green hover:text-secondary shrink-0">
+            <span>Explore Initiatives &amp; Targets</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">On Track (Demo)</span>
+                <span class="font-mono text-title-md font-semibold text-forest-green tabular-nums">74%</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-charcoal mt-1">Scope 2 Renewable Grid Shift</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Transitioning regional office branches to certified renewable electricity contracts to cut Scope 2 market-based emissions.
+              </p>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+              <div class="h-full bg-forest-green rounded-full" style="width: 74%"></div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">In Progress (Demo)</span>
+                <span class="font-mono text-title-md font-semibold text-forest-green tabular-nums">62%</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-charcoal mt-1">Fleet &amp; Fuel Efficiency Program</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Reducing Scope 1 diesel and fleet fuel consumption through route consolidation and branch electrification milestones.
+              </p>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+              <div class="h-full bg-forest-green rounded-full" style="width: 62%"></div>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-lg border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">Active (Demo)</span>
+                <span class="font-mono text-title-md font-semibold text-forest-green tabular-nums">81%</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-charcoal mt-1">Supplier Scope 3 Engagement</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Onboarding tier-1 suppliers onto standardized environmental assessments to replace spend estimates with primary data.
+              </p>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+              <div class="h-full bg-forest-green rounded-full" style="width: 81%"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics Preview -->
+    <section class="bg-warm-ivory py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="font-label text-label-md text-primary uppercase tracking-wider">Analytics Preview (Illustrative Demo Data)</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal mt-1 text-balance">
+              Clear Visibility Into Emissions &amp; Resource Trends
+            </h2>
+          </div>
+          <a href="../ecoledger-sustainability-analytics/EcoLedgerSustainabilityAnalytics.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-outline-variant px-5 py-2.5 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change shrink-0">
+            <span>Open Analytics Preview</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Monthly Emissions Chart Preview -->
+          <article class="lg:col-span-7 bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg text-charcoal">Monthly Verified Emissions (tCO2e)</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">Illustrative Scope 1, 2 &amp; 3 trend across 6 months</p>
+              </div>
+              <div class="flex items-center gap-4 font-label text-label-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-forest-green"></span>Scope 1 &amp; 2</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sage-green"></span>Scope 3</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 gap-3 items-end h-52 pt-4 border-b border-outline-variant pb-3">
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 45%"></div>
+                  <div class="bg-forest-green w-full" style="height: 40%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Jul</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 42%"></div>
+                  <div class="bg-forest-green w-full" style="height: 38%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Aug</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 38%"></div>
+                  <div class="bg-forest-green w-full" style="height: 36%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Sep</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 35%"></div>
+                  <div class="bg-forest-green w-full" style="height: 34%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Oct</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 32%"></div>
+                  <div class="bg-forest-green w-full" style="height: 30%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Nov</span>
+              </div>
+              <div class="flex flex-col items-center gap-2 h-full justify-end">
+                <div class="w-full max-w-10 flex flex-col justify-end h-40 rounded-t-md overflow-hidden">
+                  <div class="bg-sage-green w-full" style="height: 28%"></div>
+                  <div class="bg-forest-green w-full" style="height: 27%"></div>
+                </div>
+                <span class="font-mono text-body-sm text-on-surface-variant">Dec</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 text-body-sm">
+              <span class="text-on-surface-variant">6-month verified reduction trend (Demo)</span>
+              <span class="font-mono font-semibold text-success tabular-nums">-18.6% vs. baseline</span>
+            </div>
+          </article>
+
+          <!-- Resource Consumption Breakdown -->
+          <article class="lg:col-span-5 bg-white rounded-xl border border-outline-variant p-6 shadow-sm flex flex-col justify-between gap-6">
+            <div>
+              <h3 class="font-headline text-title-lg text-charcoal">Resource Consumption Mix</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Illustrative verified utility totals across branches</p>
+            </div>
+
+            <div class="flex flex-col gap-5">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="inline-flex items-center gap-2 font-label text-label-md text-charcoal">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">bolt</span>
+                    <span>Electricity</span>
+                  </span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">1,240,500 kWh</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+                  <div class="h-full bg-forest-green rounded-full" style="width: 72%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="inline-flex items-center gap-2 font-label text-label-md text-charcoal">
+                    <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">local_gas_station</span>
+                    <span>Fuel &amp; Fleet</span>
+                  </span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">84,200 L</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 48%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="inline-flex items-center gap-2 font-label text-label-md text-charcoal">
+                    <span class="material-symbols-outlined text-title-md text-sage-green" aria-hidden="true">water_drop</span>
+                    <span>Water Usage</span>
+                  </span>
+                  <span class="font-mono text-body-sm font-semibold text-charcoal tabular-nums">312,000 m³</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-pale-sage overflow-hidden">
+                  <div class="h-full bg-sage-green rounded-full" style="width: 36%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-outline-variant flex items-center justify-between font-body text-body-sm text-on-surface-variant">
+              <span>Only verified records included</span>
+              <span class="font-mono text-forest-green font-medium">GHG Protocol</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Sustainability Report -->
+    <section class="bg-pale-sage py-16 lg:py-24 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="bg-white rounded-xl border border-outline-variant p-8 lg:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">workspace_premium</span>
+                <span>Featured Sustainability Report</span>
+              </span>
+              <span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md">
+                Sample / Illustrative ESG Report
+              </span>
+            </div>
+
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-charcoal text-balance">
+              FY 2025 Annual Corporate ESG &amp; GHG Emissions Report
+            </h2>
+
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Illustrative organization report for <strong class="text-charcoal font-medium">Verdant Logistics Group (Sample Org)</strong> covering 12 regional branches. Figures reflect verified utility invoices, fuel logs, and supplier disclosures.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="../ecoledger-report-details/EcoLedgerReportDetails.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span>View Report</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../ecoledger-reports-listing/EcoLedgerReportsListing.html" class="inline-flex items-center justify-center rounded-full bg-warm-ivory border border-outline-variant px-5 py-3 font-label text-label-lg text-charcoal hover:bg-pale-sage transition-colors duration-state-change">
+                Browse All Sample Reports
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-warm-ivory rounded-xl border border-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+              <span class="font-label text-label-md text-on-surface-variant">Verified Summary (Demo)</span>
+              <span class="font-mono text-label-md text-success font-semibold">100% Verified</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+              <div class="bg-white rounded-lg border border-outline-variant p-3">
+                <span class="block font-label text-label-md text-on-surface-variant">Scope 1</span>
+                <span class="font-mono text-title-md font-semibold text-charcoal tabular-nums">1,420</span>
+                <span class="block font-body text-body-sm text-on-surface-variant">tCO2e</span>
+              </div>
+              <div class="bg-white rounded-lg border border-outline-variant p-3">
+                <span class="block font-label text-label-md text-on-surface-variant">Scope 2</span>
+                <span class="font-mono text-title-md font-semibold text-charcoal tabular-nums">2,890</span>
+                <span class="block font-body text-body-sm text-on-surface-variant">tCO2e</span>
+              </div>
+              <div class="bg-white rounded-lg border border-outline-variant p-3">
+                <span class="block font-label text-label-md text-on-surface-variant">Scope 3</span>
+                <span class="font-mono text-title-md font-semibold text-charcoal tabular-nums">6,140</span>
+                <span class="block font-body text-body-sm text-on-surface-variant">tCO2e</span>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              Reporting Period: Jan 1, 2025 – Dec 31, 2025 · Illustrative demo dataset.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="bg-warm-ivory py-16 lg:py-20">
+      <div class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin">
+        <div class="rounded-xl bg-forest-green text-white p-8 lg:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md">
+          <div class="max-w-xl">
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-white text-balance">
+              Ready to Turn Environmental Data Into Verified Action?
+            </h2>
+            <p class="font-body text-body-lg text-pale-sage mt-2 text-pretty">
+              Explore EcoLedger&#39;s sustainability workflows or request a tailored walkthrough for your organization&#39;s branches and suppliers.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="../ecoledger-register/EcoLedgerRegister.html" class="rounded-full bg-white text-forest-green px-6 py-3 font-label text-label-lg hover:bg-pale-sage transition-colors duration-state-change">
+              Get Started
+            </a>
+            <a href="../ecoledger-inquiry/EcoLedgerInquiry.html" class="rounded-full border border-sage-green text-white px-6 py-3 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              Business Inquiry
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complete Footer -->
+  <footer class="bg-forest-green text-white py-14 border-t border-secondary">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-10 border-b border-secondary">
+        <div class="md:col-span-4 flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-md bg-pale-sage text-forest-green flex items-center justify-center font-mono font-semibold">EL</span>
+            <span class="font-headline text-headline-md text-white">EcoLedger</span>
+          </div>
+          <p class="font-body text-body-md text-pale-sage max-w-sm">
+            Environmental intelligence and verifiable ESG accounting software for multi-branch organizations and supply chains.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Navigation</h4>
+          <a href="EcoLedgerLanding.html" class="font-body text-body-sm text-pale-sage hover:text-white">Home</a>
+          <a href="../ecoledger-about/EcoLedgerAbout.html" class="font-body text-body-sm text-pale-sage hover:text-white">About Us</a>
+          <a href="../ecoledger-services/EcoLedgerServices.html" class="font-body text-body-sm text-pale-sage hover:text-white">Services</a>
+          <a href="../ecoledger-reports-listing/EcoLedgerReportsListing.html" class="font-body text-body-sm text-pale-sage hover:text-white">Sustainability Reports</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Services</h4>
+          <a href="../ecoledger-consumption-records/EcoLedgerConsumptionRecords.html" class="font-body text-body-sm text-pale-sage hover:text-white">Resource Tracking</a>
+          <a href="../ecoledger-carbon/EcoLedgerCarbon.html" class="font-body text-body-sm text-pale-sage hover:text-white">Carbon Footprint Calculation</a>
+          <a href="../ecoledger-role-supplier/EcoLedgerRoleSupplier.html" class="font-body text-body-sm text-pale-sage hover:text-white">Supplier Sustainability</a>
+          <a href="../ecoledger-esg-report/EcoLedgerEsgReport.html" class="font-body text-body-sm text-pale-sage hover:text-white">ESG Reporting</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-2">
+          <h4 class="font-label text-label-lg text-white">Contact (Placeholder)</h4>
+          <span class="font-body text-body-sm text-pale-sage">hello@ecoledger.example</span>
+          <span class="font-body text-body-sm text-pale-sage">+1 (555) 014-8920</span>
+          <span class="font-body text-body-sm text-pale-sage">100 Greenway Plaza, Suite 400</span>
+          <a href="../ecoledger-contact/EcoLedgerContact.html" class="font-body text-body-sm text-white underline underline-offset-4 hover:text-pale-sage mt-1">Contact Us</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-pale-sage">
+        <span>© 2026 EcoLedger Technologies. Structured around GHG Protocol scopes.</span>
+        <span class="font-mono">UI Prototype · Illustrative Demo Data</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          menu.hidden = expanded;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

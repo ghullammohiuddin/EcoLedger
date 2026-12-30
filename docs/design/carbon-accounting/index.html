@@ -1,0 +1,1318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Carbon Accounting</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" hidden class="fixed inset-0 z-40 bg-charcoal/40 lg:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="dashboard-sidebar" aria-label="Dashboard Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-ivory border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Sidebar Brand Header -->
+        <div class="h-20 px-6 border-b border-outline-variant flex items-center justify-between gap-2">
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-forest-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Sidebar Links -->
+        <nav class="p-4 flex flex-col gap-1" aria-label="Main modules">
+          <a href="../ecoledger-dashboard/EcoLedgerDashboard.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+
+          <a href="#carbon-accounting" aria-current="page" class="flex items-center gap-3 rounded-md bg-forest-green text-white px-3.5 py-2.5 font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">co2</span>
+            <span data-design-text-token="label-lg">Carbon Accounting</span>
+          </a>
+
+          <button type="button" onclick="selectModule(&#39;Resource Management&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+            <span>Resource Management</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;Evidence Verification&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span>Evidence Verification</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;ESG Reports&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+            <span>ESG Reports</span>
+          </button>
+
+          <button type="button" onclick="selectModule(&#39;Analytics&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span>Analytics</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Secondary Sidebar Links -->
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-1">
+        <button type="button" onclick="selectModule(&#39;Settings&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </button>
+
+        <button type="button" onclick="selectModule(&#39;Help &amp; Support&#39;)" class="w-full text-left flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </button>
+
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="bg-warm-ivory border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" aria-label="Open navigation menu" class="lg:hidden w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal hover:bg-pale-sage">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="font-headline text-headline-md text-forest-green" data-design-text-token="headline-md">
+                  Carbon Accounting
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">
+                  <span>Sample UI Data</span>
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-body-sm text-on-surface-variant mt-0.5">
+                <span class="font-medium text-charcoal">Northwind Logistics Group</span>
+                <span aria-hidden="true">•</span>
+                <span>Structured around GHG Protocol scopes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Actions: Notifications & Profile -->
+          <div class="flex items-center gap-3">
+            <!-- Notifications Button + Popover -->
+            <div class="relative">
+              <button type="button" id="notif-btn" onclick="toggleMenu(&#39;notif-menu&#39;)" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-white text-charcoal border border-outline-variant hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+                <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center tabular-nums">3</span>
+              </button>
+
+              <div id="notif-menu" hidden class="absolute right-0 mt-2 w-80 rounded-lg bg-white border border-outline-variant shadow-xl p-4 z-40 flex flex-col gap-3">
+                <div class="flex items-center justify-between border-b border-outline-variant pb-2">
+                  <span class="font-title text-title-md text-charcoal">Notifications</span>
+                  <span class="font-label text-label-md text-forest-green">3 unread</span>
+                </div>
+                <div class="flex flex-col gap-2.5 font-body text-body-sm">
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">Scope 1–3 calculation updated</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 27, 2026 • Illustrative factors applied</p>
+                  </div>
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">1 Scope 3 record pending review</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 22, 2026 • Freight &amp; distribution</p>
+                  </div>
+                  <div class="p-2.5 rounded-md bg-warm-ivory">
+                    <p class="text-charcoal font-medium">Q4 ESG export ready</p>
+                    <p class="text-on-surface-variant mt-0.5">Dec 20, 2026 • ESG Reports</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Profile Avatar & Dropdown -->
+            <div class="relative">
+              <button type="button" id="profile-btn" onclick="toggleMenu(&#39;profile-menu&#39;)" aria-expanded="false" class="inline-flex items-center gap-2.5 rounded-full bg-white border border-outline-variant pl-1.5 pr-3 py-1 hover:bg-pale-sage transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="w-8 h-8 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center shrink-0">AD</span>
+                <span class="hidden sm:inline font-label text-label-lg text-charcoal">Admin</span>
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <div id="profile-menu" hidden class="absolute right-0 mt-2 w-56 rounded-lg bg-white border border-outline-variant shadow-xl p-2 z-40 flex flex-col gap-1">
+                <div class="px-3 py-2 border-b border-outline-variant">
+                  <p class="font-label text-label-lg text-charcoal">Elena Vance (Admin)</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">Sustainability Lead</p>
+                </div>
+                <a href="../ecoledger-dashboard/EcoLedgerDashboard.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-charcoal hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">dashboard</span>
+                  <span>Overview Dashboard</span>
+                </a>
+                <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-charcoal hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">home</span>
+                  <span>EcoLedger Home Page</span>
+                </a>
+                <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-2.5 rounded-md px-3 py-2 font-body text-body-sm text-error hover:bg-pale-sage">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                  <span>Sign Out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Carbon Accounting Content -->
+      <main id="carbon-accounting" class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- 2. PAGE HEADER + FILTERS + ACTIONS -->
+        <section aria-label="Carbon Accounting Controls" class="bg-warm-ivory rounded-lg border border-outline-variant p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+          <div class="max-w-2xl">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-forest-green text-balance">
+              Carbon Accounting
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1 text-pretty">
+              Monitor, calculate, and manage your organization&#39;s carbon emissions across all three scopes.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="period-select" onchange="openToast(&#39;Reporting period switched to &#39; + this.value)" aria-label="Reporting Period" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-label text-label-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+              <option value="FY 2026 (Jan–Dec)">FY 2026 (Jan–Dec)</option>
+              <option value="Q4 2026">Q4 2026</option>
+              <option value="Q3 2026">Q3 2026</option>
+              <option value="FY 2025">FY 2025</option>
+            </select>
+
+            <select id="facility-select" onchange="openToast(&#39;Filtered emissions by: &#39; + this.value)" aria-label="Facility selection" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-label text-label-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+              <option value="All Facilities (4)">All Facilities (4)</option>
+              <option value="Northwind Central Hub">Northwind Central Hub</option>
+              <option value="Midlands Distribution">Midlands Distribution</option>
+              <option value="Rhine Cold Storage">Rhine Cold Storage</option>
+              <option value="Iberia Assembly Annex">Iberia Assembly Annex</option>
+            </select>
+
+            <button type="button" onclick="openToast(&#39;Exporting Scope 1–3 sample ledger to CSV...&#39;)" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-white text-primary border border-primary px-4 font-label text-label-lg transition-colors duration-state-change hover:bg-pale-sage focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span>Export Data</span>
+            </button>
+
+            <a href="#scope-workspace" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-primary text-on-primary px-5 font-label text-label-lg transition-colors duration-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span>Add Emission Data</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. EMISSIONS SUMMARY CARDS -->
+        <section aria-label="Emissions Summary KPIs" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Total Emissions -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Total Emissions</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">1,248.6 <span class="font-body text-body-sm text-on-surface-variant font-normal">tCO₂e</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">eco</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-6.4%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs 1,334.0 tCO₂e prior</span>
+            </div>
+          </article>
+
+          <!-- Scope 1 Emissions -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Scope 1 Emissions</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">287.2 <span class="font-body text-body-sm text-on-surface-variant font-normal">tCO₂e</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_shipping</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-4.8%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs 301.7 tCO₂e prior</span>
+            </div>
+          </article>
+
+          <!-- Scope 2 Emissions -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Scope 2 Emissions</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">399.5 <span class="font-body text-body-sm text-on-surface-variant font-normal">tCO₂e</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-8.1%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs 434.7 tCO₂e prior</span>
+            </div>
+          </article>
+
+          <!-- Scope 3 Emissions -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 hover:border-sage-green transition-colors duration-card-hover h-full">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface-variant">Scope 3 Emissions</p>
+                <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">561.9 <span class="font-body text-body-sm text-on-surface-variant font-normal">tCO₂e</span></p>
+              </div>
+              <span class="w-11 h-11 rounded-md bg-warm-ivory border border-outline-variant text-forest-green flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-outline-variant">
+              <span class="inline-flex items-center gap-1 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-md tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_down</span>
+                <span>-5.9%</span>
+              </span>
+              <span class="font-body text-body-sm text-on-surface-variant">vs 597.6 tCO₂e prior</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4, 5, 6 & 9. SCOPE TABS + DATA ENTRY + LIVE CALCULATION PANEL -->
+        <section id="scope-workspace" aria-label="Scope 1, 2, and 3 Accounting Workspace" class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-6">
+          <!-- Scope Tabs Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-variant pb-4">
+            <div role="tablist" aria-label="GHG Protocol Scopes" class="flex flex-wrap items-center gap-2">
+              <button type="button" role="tab" id="tab-btn-1" aria-selected="true" onclick="switchScopeTab(1)" class="rounded-full bg-forest-green text-white px-5 py-2 font-label text-label-lg transition-colors duration-state-change">
+                Scope 1 — Direct Emissions
+              </button>
+              <button type="button" role="tab" id="tab-btn-2" aria-selected="false" onclick="switchScopeTab(2)" class="rounded-full bg-warm-ivory text-on-surface-variant border border-outline-variant px-5 py-2 font-label text-label-lg hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+                Scope 2 — Indirect Energy
+              </button>
+              <button type="button" role="tab" id="tab-btn-3" aria-selected="false" onclick="switchScopeTab(3)" class="rounded-full bg-warm-ivory text-on-surface-variant border border-outline-variant px-5 py-2 font-label text-label-lg hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+                Scope 3 — Value Chain
+              </button>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-variant">Illustrative emission factors • Prototype calculator</span>
+          </div>
+
+          <!-- Grid: Active Scope Form & Table (7 cols) + Emission Calculation Panel (5 cols) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- Left 7 cols: Tab Panels -->
+            <div class="xl:col-span-7 flex flex-col gap-6">
+
+              <!-- SCOPE 1 PANEL -->
+              <div id="scope-panel-1" role="tabpanel" aria-labelledby="tab-btn-1" class="flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-md text-charcoal">Scope 1 — Direct Emissions</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Direct emissions from sources owned or controlled by the organization.</p>
+                </div>
+
+                <!-- Scope 1 Categories -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">directions_car</span>
+                    <span class="font-label text-label-md text-charcoal">Company Vehicles</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">124.8 tCO₂e</span>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">local_fire_department</span>
+                    <span class="font-label text-label-md text-charcoal">Fuel Combustion</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">98.4 tCO₂e</span>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">electrical_services</span>
+                    <span class="font-label text-label-md text-charcoal">Generators</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">41.2 tCO₂e</span>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">ac_unit</span>
+                    <span class="font-label text-label-md text-charcoal">Refrigerant Leakage</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">22.8 tCO₂e</span>
+                  </div>
+                </div>
+
+                <!-- Scope 1 Entry Form -->
+                <form id="scope1-form" onsubmit="handleScope1Submit(event)" class="rounded-lg bg-warm-ivory border border-outline-variant p-5 grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                  <div class="flex flex-col gap-1">
+                    <label for="s1-source" class="font-label text-label-md text-charcoal">Emission Source</label>
+                    <input id="s1-source" type="text" required placeholder="e.g. Delivery Fleet Vans" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                    <p id="s1-source-err" hidden class="font-body text-body-sm text-error"></p>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s1-activity" class="font-label text-label-md text-charcoal">Activity Type</label>
+                    <select id="s1-activity" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Company Vehicles">Company Vehicles</option>
+                      <option value="Fuel Combustion">Fuel Combustion</option>
+                      <option value="Generators">Generators</option>
+                      <option value="Refrigerant Leakage">Refrigerant Leakage</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s1-fuel" class="font-label text-label-md text-charcoal">Fuel Type</label>
+                    <select id="s1-fuel" onchange="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Diesel" data-factor="2.68">Diesel (2.68 kgCO₂e/L)</option>
+                      <option value="Petrol" data-factor="2.31">Petrol (2.31 kgCO₂e/L)</option>
+                      <option value="Natural Gas" data-factor="2.02">Natural Gas (2.02 kgCO₂e/m³)</option>
+                      <option value="R-410A Refrigerant" data-factor="2088">R-410A Refrigerant (2,088 kgCO₂e/kg)</option>
+                    </select>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="flex flex-col gap-1">
+                      <label for="s1-amount" class="font-label text-label-md text-charcoal">Consumption Amount</label>
+                      <input id="s1-amount" type="number" min="1" step="any" value="1250" oninput="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-mono text-mono-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <p id="s1-amount-err" hidden class="font-body text-body-sm text-error"></p>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <label for="s1-unit" class="font-label text-label-md text-charcoal">Unit</label>
+                      <select id="s1-unit" onchange="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                        <option value="Liters">Liters</option>
+                        <option value="m³">m³</option>
+                        <option value="kg">kg</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s1-date" class="font-label text-label-md text-charcoal">Reporting Date</label>
+                    <input id="s1-date" type="date" value="2026-12-28" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s1-facility" class="font-label text-label-md text-charcoal">Facility</label>
+                    <select id="s1-facility" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Northwind Central Hub">Northwind Central Hub</option>
+                      <option value="Midlands Distribution">Midlands Distribution</option>
+                      <option value="Rhine Cold Storage">Rhine Cold Storage</option>
+                      <option value="Iberia Assembly Annex">Iberia Assembly Annex</option>
+                    </select>
+                  </div>
+
+                  <div class="sm:col-span-2 flex items-center justify-end pt-1">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-primary text-on-primary px-6 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                      <span>Save Data</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Previously Entered Scope 1 Records -->
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse min-w-[480px]">
+                    <thead>
+                      <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                        <th class="py-2.5 pr-3">Emission Source</th>
+                        <th class="py-2.5 px-3">Category</th>
+                        <th class="py-2.5 px-3">Consumption</th>
+                        <th class="py-2.5 pl-3">Emissions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="scope1-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium text-charcoal">Gothenburg Fleet Vans</td>
+                        <td class="py-2.5 px-3 text-on-surface-variant">Company Vehicles</td>
+                        <td class="py-2.5 px-3 font-mono tabular-nums">14,200 Liters</td>
+                        <td class="py-2.5 pl-3 font-mono text-forest-green tabular-nums">38.06 tCO₂e</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium text-charcoal">Central Boiler Unit A</td>
+                        <td class="py-2.5 px-3 text-on-surface-variant">Fuel Combustion</td>
+                        <td class="py-2.5 px-3 font-mono tabular-nums">18,500 m³</td>
+                        <td class="py-2.5 pl-3 font-mono text-forest-green tabular-nums">37.37 tCO₂e</td>
+                      </tr>
+                      <tr>
+                        <td class="py-2.5 pr-3 font-medium text-charcoal">Rhine Backup Generator</td>
+                        <td class="py-2.5 px-3 text-on-surface-variant">Generators</td>
+                        <td class="py-2.5 px-3 font-mono tabular-nums">3,100 Liters</td>
+                        <td class="py-2.5 pl-3 font-mono text-forest-green tabular-nums">8.31 tCO₂e</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- SCOPE 2 PANEL -->
+              <div id="scope-panel-2" role="tabpanel" aria-labelledby="tab-btn-2" hidden class="flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-md text-charcoal">Scope 2 — Indirect Energy Emissions</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Purchased electricity, heating, and cooling consumed across facilities.</p>
+                </div>
+
+                <!-- Scope 2 Categories -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">bolt</span>
+                    <span class="font-label text-label-md text-charcoal">Purchased Electricity</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">312.4 tCO₂e</span>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">thermostat</span>
+                    <span class="font-label text-label-md text-charcoal">Purchased Heating</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">58.9 tCO₂e</span>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3 flex flex-col gap-1">
+                    <span class="material-symbols-outlined text-title-md text-forest-green" aria-hidden="true">severe_cold</span>
+                    <span class="font-label text-label-md text-charcoal">Purchased Cooling</span>
+                    <span class="font-mono text-body-sm text-on-surface-variant tabular-nums">28.2 tCO₂e</span>
+                  </div>
+                </div>
+
+                <!-- Scope 2 Entry Form -->
+                <form id="scope2-form" onsubmit="handleScope2Submit(event)" class="rounded-lg bg-warm-ivory border border-outline-variant p-5 grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-facility" class="font-label text-label-md text-charcoal">Facility</label>
+                    <select id="s2-facility" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Northwind Central Hub">Northwind Central Hub</option>
+                      <option value="Midlands Distribution">Midlands Distribution</option>
+                      <option value="Rhine Cold Storage">Rhine Cold Storage</option>
+                      <option value="Iberia Assembly Annex">Iberia Assembly Annex</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-source" class="font-label text-label-md text-charcoal">Energy Source</label>
+                    <select id="s2-source" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Purchased Electricity">Purchased Electricity</option>
+                      <option value="Purchased Heating">Purchased Heating</option>
+                      <option value="Purchased Cooling">Purchased Cooling</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-kwh" class="font-label text-label-md text-charcoal">Electricity Consumption (kWh)</label>
+                    <input id="s2-kwh" type="number" min="1" value="64200" oninput="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-mono text-mono-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-provider" class="font-label text-label-md text-charcoal">Energy Provider</label>
+                    <input id="s2-provider" type="text" value="Nordic Grid Utilities" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-month" class="font-label text-label-md text-charcoal">Reporting Month</label>
+                    <input id="s2-month" type="month" value="2026-12" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s2-factor" class="font-label text-label-md text-charcoal">Emission Factor (kgCO₂e/kWh)</label>
+                    <input id="s2-factor" type="number" step="0.001" value="0.214" oninput="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-mono text-mono-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="sm:col-span-2 flex items-center justify-end pt-1">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-primary text-on-primary px-6 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                      <span>Save Data</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Scope 2 Electricity Consumption & Emissions Chart -->
+                <div class="rounded-lg bg-warm-ivory border border-outline-variant p-4">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-label text-label-lg text-charcoal">Electricity Consumption &amp; Emissions (H2 2026)</span>
+                    <span class="font-mono text-label-md text-forest-green">kWh vs tCO₂e</span>
+                  </div>
+                  <div class="grid grid-cols-6 gap-3 items-end h-32">
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-sage-green" style="height: 82%;"></div>
+                      <span class="font-label text-label-md text-on-surface-variant">Jul</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-sage-green" style="height: 76%;"></div>
+                      <span class="font-label text-label-md text-on-surface-variant">Aug</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-sage-green" style="height: 70%;"></div>
+                      <span class="font-label text-label-md text-on-surface-variant">Sep</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-sage-green" style="height: 66%;"></div>
+                      <span class="font-label text-label-md text-on-surface-variant">Oct</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-sage-green" style="height: 60%;"></div>
+                      <span class="font-label text-label-md text-on-surface-variant">Nov</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1 h-full justify-end">
+                      <div class="w-full max-w-[32px] rounded-t-sm bg-forest-green" style="height: 55%;"></div>
+                      <span class="font-label text-label-md text-forest-green font-semibold">Dec</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SCOPE 3 PANEL -->
+              <div id="scope-panel-3" role="tabpanel" aria-labelledby="tab-btn-3" hidden class="flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-md text-charcoal">Scope 3 — Value Chain Emissions</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Upstream and downstream indirect emissions across suppliers and operations.</p>
+                </div>
+
+                <!-- Scope 3 Categories -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Purchased Goods &amp; Services</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">196.4 tCO₂e</p>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Business Travel</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">64.2 tCO₂e</p>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Employee Commuting</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">52.8 tCO₂e</p>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Transportation &amp; Distribution</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">148.5 tCO₂e</p>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Waste Generated in Operations</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">41.0 tCO₂e</p>
+                  </div>
+                  <div class="rounded-md bg-warm-ivory border border-outline-variant p-3">
+                    <p class="font-label text-label-md text-charcoal">Use of Sold Products</p>
+                    <p class="font-mono text-body-sm text-forest-green tabular-nums mt-1">59.0 tCO₂e</p>
+                  </div>
+                </div>
+
+                <!-- Scope 3 Entry Form -->
+                <form id="scope3-form" onsubmit="handleScope3Submit(event)" class="rounded-lg bg-warm-ivory border border-outline-variant p-5 grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                  <div class="flex flex-col gap-1">
+                    <label for="s3-cat" class="font-label text-label-md text-charcoal">Emission Category</label>
+                    <select id="s3-cat" onchange="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                      <option value="Purchased Goods &amp; Services" data-factor="0.42">Purchased Goods &amp; Services</option>
+                      <option value="Business Travel" data-factor="0.18">Business Travel</option>
+                      <option value="Employee Commuting" data-factor="0.14">Employee Commuting</option>
+                      <option value="Transportation &amp; Distribution" data-factor="0.11">Transportation &amp; Distribution</option>
+                      <option value="Waste Generated in Operations" data-factor="0.48">Waste Generated in Operations</option>
+                      <option value="Use of Sold Products" data-factor="0.35">Use of Sold Products</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s3-supplier" class="font-label text-label-md text-charcoal">Supplier / Activity Name</label>
+                    <input id="s3-supplier" type="text" required placeholder="e.g. Baltic Freight Carriers" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <label for="s3-data" class="font-label text-label-md text-charcoal">Activity Data</label>
+                    <input id="s3-data" type="number" min="1" value="42000" oninput="updateCalculationPreview()" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-mono text-mono-md text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="flex flex-col gap-1">
+                      <label for="s3-unit" class="font-label text-label-md text-charcoal">Unit</label>
+                      <select id="s3-unit" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                        <option value="t·km">t·km</option>
+                        <option value="passenger·km">passenger·km</option>
+                        <option value="kg">kg</option>
+                        <option value="USD">USD</option>
+                      </select>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <label for="s3-period" class="font-label text-label-md text-charcoal">Reporting Period</label>
+                      <input id="s3-period" type="text" value="Q4 2026" class="h-10 rounded-md bg-white border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:ring-2 focus:ring-primary-container focus:outline-none">
+                    </div>
+                  </div>
+
+                  <div class="sm:col-span-2 flex items-center justify-end pt-1">
+                    <button type="submit" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-primary text-on-primary px-6 font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                      <span>Save Record</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Scope 3 Category Breakdown Chart -->
+                <div class="rounded-lg bg-warm-ivory border border-outline-variant p-4 flex flex-col gap-2.5">
+                  <span class="font-label text-label-lg text-charcoal">Scope 3 Category Breakdown</span>
+                  <div class="flex flex-col gap-2 font-body text-body-sm">
+                    <div class="flex items-center gap-3">
+                      <span class="w-44 text-on-surface-variant shrink-0">Purchased Goods</span>
+                      <div class="flex-1 h-2.5 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-forest-green rounded-full" style="width: 78%;"></div></div>
+                      <span class="font-mono text-mono-md text-charcoal tabular-nums w-20 text-right">35.0%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-44 text-on-surface-variant shrink-0">Transport &amp; Dist.</span>
+                      <div class="flex-1 h-2.5 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-sage-green rounded-full" style="width: 60%;"></div></div>
+                      <span class="font-mono text-mono-md text-charcoal tabular-nums w-20 text-right">26.4%</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="w-44 text-on-surface-variant shrink-0">Other Categories</span>
+                      <div class="flex-1 h-2.5 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-soft-sand rounded-full" style="width: 82%;"></div></div>
+                      <span class="font-mono text-mono-md text-charcoal tabular-nums w-20 text-right">38.6%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 cols: 9. EMISSION CALCULATION PANEL -->
+            <aside aria-label="Emission Calculation Panel" class="xl:col-span-5 rounded-xl bg-forest-green text-white p-6 flex flex-col gap-5">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="font-label text-label-md text-pale-sage uppercase tracking-wider">Calculation Engine</span>
+                  <h3 class="font-headline text-headline-md text-white mt-1">Emission Calculation Panel</h3>
+                </div>
+                <span class="w-10 h-10 rounded-md bg-white/10 text-pale-sage flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+                </span>
+              </div>
+
+              <!-- Formula Box -->
+              <div class="rounded-lg bg-white/10 border border-white/15 p-4 text-center">
+                <p class="font-label text-label-md text-pale-sage">GHG Protocol Activity Formula</p>
+                <p class="font-headline text-title-lg text-white mt-1">Emissions = Activity Data × Emission Factor</p>
+              </div>
+
+              <!-- Live Breakdown Rows -->
+              <div class="flex flex-col gap-3 font-body text-body-sm">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                  <span class="text-pale-sage">Activity Data</span>
+                  <span id="calc-activity" class="font-mono text-mono-md text-white tabular-nums">1,250 Liters</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                  <span class="text-pale-sage">Emission Factor (Illustrative)</span>
+                  <span id="calc-factor" class="font-mono text-mono-md text-white tabular-nums">2.68 kgCO₂e / unit</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15">
+                  <span class="text-pale-sage">Unit Conversion</span>
+                  <span class="font-mono text-mono-md text-pale-sage tabular-nums">÷ 1,000 (kg → tCO₂e)</span>
+                </div>
+              </div>
+
+              <!-- Calculated Result -->
+              <div class="rounded-lg bg-warm-ivory text-charcoal p-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-md text-on-surface-variant">Calculated Emissions</p>
+                  <p id="calc-result-kg" class="font-body text-body-sm text-on-surface-variant mt-0.5 tabular-nums">3,350.0 kgCO₂e</p>
+                </div>
+                <div class="text-right">
+                  <p id="calc-result-t" class="font-mono text-mono-lg text-forest-green tabular-nums">3.350 <span class="font-body text-body-sm font-normal">tCO₂e</span></p>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-pale-sage text-pretty">
+                Values update live as you edit Activity Data or Fuel/Energy selection. Emission factors shown are illustrative prototype values.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 7. EMISSIONS ANALYTICS (4 Charts Grid) -->
+        <section aria-label="Emissions Analytics" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+
+          <!-- Chart 1: Monthly Emissions Trend Line Chart -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Monthly Emissions Trend</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">2026 monthly total tCO₂e</p>
+              </div>
+              <span class="font-mono text-mono-md text-forest-green tabular-nums">-6.4% YoY</span>
+            </div>
+            <svg viewBox="0 0 500 170" class="w-full h-auto" role="img" aria-label="Monthly emissions trend line chart">
+              <g stroke="#DCE5D8" stroke-width="1">
+                <line x1="32" y1="20" x2="480" y2="20"></line>
+                <line x1="32" y1="60" x2="480" y2="60"></line>
+                <line x1="32" y1="100" x2="480" y2="100"></line>
+                <line x1="32" y1="140" x2="480" y2="140"></line>
+              </g>
+              <polyline fill="none" stroke="#91A58C" stroke-width="2" stroke-dasharray="5 4" points="48,48 128,54 208,62 288,52 368,66 448,74"></polyline>
+              <polyline fill="none" stroke="#344B40" stroke-width="3" stroke-linecap="round" points="48,66 128,74 208,82 288,78 368,94 448,104"></polyline>
+              <g fill="#5A665F" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">
+                <text x="48" y="160">Jul</text>
+                <text x="128" y="160">Aug</text>
+                <text x="208" y="160">Sep</text>
+                <text x="288" y="160">Oct</text>
+                <text x="368" y="160">Nov</text>
+                <text x="448" y="160">Dec</text>
+              </g>
+            </svg>
+          </article>
+
+          <!-- Chart 2: Scope 1 vs Scope 2 vs Scope 3 Comparison -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Scope 1 vs Scope 2 vs Scope 3</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Quarterly comparison (tCO₂e)</p>
+              </div>
+              <div class="flex items-center gap-3 font-label text-label-md">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-forest-green"></span>S1</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sage-green"></span>S2</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-soft-sand"></span>S3</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-4 items-end h-36 pt-2">
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="flex items-end gap-1 h-28">
+                  <div class="w-3.5 rounded-t-sm bg-forest-green" style="height: 48%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-sage-green" style="height: 68%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-soft-sand" style="height: 92%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Q1</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="flex items-end gap-1 h-28">
+                  <div class="w-3.5 rounded-t-sm bg-forest-green" style="height: 44%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-sage-green" style="height: 64%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-soft-sand" style="height: 86%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Q2</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="flex items-end gap-1 h-28">
+                  <div class="w-3.5 rounded-t-sm bg-forest-green" style="height: 42%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-sage-green" style="height: 58%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-soft-sand" style="height: 80%;"></div>
+                </div>
+                <span class="font-label text-label-md text-on-surface-variant">Q3</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                <div class="flex items-end gap-1 h-28">
+                  <div class="w-3.5 rounded-t-sm bg-forest-green" style="height: 38%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-sage-green" style="height: 52%;"></div>
+                  <div class="w-3.5 rounded-t-sm bg-soft-sand" style="height: 74%;"></div>
+                </div>
+                <span class="font-label text-label-md text-forest-green font-semibold">Q4</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart 3: Emissions by Facility Bar Chart -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal">Emissions by Facility</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Branch contribution to total tCO₂e</p>
+            </div>
+            <div class="flex flex-col gap-3.5">
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-body text-body-sm"><span class="text-charcoal font-medium">Northwind Central Hub</span><span class="font-mono tabular-nums text-forest-green">462.4 tCO₂e</span></div>
+                <div class="h-3 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-forest-green rounded-full" style="width: 82%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-body text-body-sm"><span class="text-charcoal font-medium">Midlands Distribution</span><span class="font-mono tabular-nums text-forest-green">318.9 tCO₂e</span></div>
+                <div class="h-3 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-sage-green rounded-full" style="width: 58%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-body text-body-sm"><span class="text-charcoal font-medium">Rhine Cold Storage</span><span class="font-mono tabular-nums text-forest-green">294.1 tCO₂e</span></div>
+                <div class="h-3 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-sage-green rounded-full" style="width: 52%;"></div></div>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="flex justify-between font-body text-body-sm"><span class="text-charcoal font-medium">Iberia Assembly Annex</span><span class="font-mono tabular-nums text-forest-green">173.2 tCO₂e</span></div>
+                <div class="h-3 rounded-full bg-pale-sage overflow-hidden"><div class="h-full bg-soft-sand rounded-full" style="width: 31%;"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart 4: Total Emissions Breakdown Donut Chart -->
+          <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal">Total Emissions Breakdown</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Share across Scope 1, Scope 2, and Scope 3</p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+              <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 180 180" class="w-36 h-36 -rotate-90" role="img" aria-label="Donut chart of Scope 1, 2, and 3 shares">
+                  <circle cx="90" cy="90" r="64" fill="none" stroke="#DCE5D8" stroke-width="22"></circle>
+                  <circle cx="90" cy="90" r="64" fill="none" stroke="#344B40" stroke-width="22" stroke-dasharray="92.5 402.1" stroke-dashoffset="0"></circle>
+                  <circle cx="90" cy="90" r="64" fill="none" stroke="#91A58C" stroke-width="22" stroke-dasharray="128.7 402.1" stroke-dashoffset="-92.5"></circle>
+                  <circle cx="90" cy="90" r="64" fill="none" stroke="#C3AD86" stroke-width="22" stroke-dasharray="180.9 402.1" stroke-dashoffset="-221.2"></circle>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-mono text-title-md text-forest-green tabular-nums font-bold">1,248.6</span>
+                  <span class="font-label text-label-md text-on-surface-variant">tCO₂e</span>
+                </div>
+              </div>
+              <div class="flex-1 w-full flex flex-col gap-2.5 font-body text-body-sm">
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-forest-green"></span>Scope 1</span><span class="font-mono tabular-nums">23% (287.2)</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sage-green"></span>Scope 2</span><span class="font-mono tabular-nums">32% (399.5)</span></div>
+                <div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-soft-sand"></span>Scope 3</span><span class="font-mono tabular-nums">45% (561.9)</span></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 8. EMISSION RECORDS TABLE -->
+        <section aria-label="Emission Records Ledger" class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-charcoal">Emission Records</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Search, filter, and inspect logged emission entries across all scopes</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="relative w-full sm:w-56">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="record-search" type="search" placeholder="Search source or ID..." oninput="filterRecords()" class="w-full h-10 rounded-full bg-warm-ivory border border-outline-variant pl-9 pr-4 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:bg-white focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+
+              <select id="filter-scope" onchange="filterRecords()" aria-label="Filter by Scope" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-label text-label-md text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="ALL">All Scopes</option>
+                <option value="Scope 1">Scope 1</option>
+                <option value="Scope 2">Scope 2</option>
+                <option value="Scope 3">Scope 3</option>
+              </select>
+
+              <select id="filter-status" onchange="filterRecords()" aria-label="Filter by Verification Status" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-label text-label-md text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="ALL">All Statuses</option>
+                <option value="Verified">Verified</option>
+                <option value="In Review">In Review</option>
+                <option value="Draft">Draft</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table id="records-table" class="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                  <th class="py-3 pr-4">Record ID</th>
+                  <th class="py-3 px-4">Emission Source</th>
+                  <th class="py-3 px-4">Scope</th>
+                  <th class="py-3 px-4">Activity Data</th>
+                  <th class="py-3 px-4">Emissions (tCO₂e)</th>
+                  <th class="py-3 px-4">Reporting Date</th>
+                  <th class="py-3 px-4">Verification Status</th>
+                  <th class="py-3 pl-4">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="records-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                <tr data-scope="Scope 1" data-status="Verified" class="hover:bg-warm-ivory transition-colors duration-state-change">
+                  <td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">REC-2026-041</td>
+                  <td class="py-3.5 px-4 font-medium text-charcoal">Gothenburg Fleet Vans</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Scope 1</td>
+                  <td class="py-3.5 px-4 font-mono tabular-nums">14,200 Liters</td>
+                  <td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">38.06</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 28, 2026</td>
+                  <td class="py-3.5 px-4"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Verified</span></td>
+                  <td class="py-3.5 pl-4">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openToast(&#39;Viewing record REC-2026-041&#39;)" class="font-label text-label-md text-forest-green hover:underline">View</button>
+                      <button type="button" onclick="openToast(&#39;Editing record REC-2026-041&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-forest-green">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-scope="Scope 2" data-status="Verified" class="hover:bg-warm-ivory transition-colors duration-state-change">
+                  <td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">REC-2026-040</td>
+                  <td class="py-3.5 px-4 font-medium text-charcoal">Central Hub Grid Electricity</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Scope 2</td>
+                  <td class="py-3.5 px-4 font-mono tabular-nums">154,200 kWh</td>
+                  <td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">33.00</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 26, 2026</td>
+                  <td class="py-3.5 px-4"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Verified</span></td>
+                  <td class="py-3.5 pl-4">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openToast(&#39;Viewing record REC-2026-040&#39;)" class="font-label text-label-md text-forest-green hover:underline">View</button>
+                      <button type="button" onclick="openToast(&#39;Editing record REC-2026-040&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-forest-green">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-scope="Scope 3" data-status="In Review" class="hover:bg-warm-ivory transition-colors duration-state-change">
+                  <td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">REC-2026-039</td>
+                  <td class="py-3.5 px-4 font-medium text-charcoal">Baltic Freight Carriers</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Scope 3</td>
+                  <td class="py-3.5 px-4 font-mono tabular-nums">420,000 t·km</td>
+                  <td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">46.20</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 22, 2026</td>
+                  <td class="py-3.5 px-4"><span class="rounded-full bg-accent/30 text-on-accent px-2.5 py-0.5 font-label text-label-md">In Review</span></td>
+                  <td class="py-3.5 pl-4">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openToast(&#39;Viewing record REC-2026-039&#39;)" class="font-label text-label-md text-forest-green hover:underline">View</button>
+                      <button type="button" onclick="openToast(&#39;Editing record REC-2026-039&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-forest-green">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-scope="Scope 1" data-status="Verified" class="hover:bg-warm-ivory transition-colors duration-state-change">
+                  <td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">REC-2026-038</td>
+                  <td class="py-3.5 px-4 font-medium text-charcoal">Central Boiler Unit A</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Scope 1</td>
+                  <td class="py-3.5 px-4 font-mono tabular-nums">18,500 m³</td>
+                  <td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">37.37</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 19, 2026</td>
+                  <td class="py-3.5 px-4"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Verified</span></td>
+                  <td class="py-3.5 pl-4">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openToast(&#39;Viewing record REC-2026-038&#39;)" class="font-label text-label-md text-forest-green hover:underline">View</button>
+                      <button type="button" onclick="openToast(&#39;Editing record REC-2026-038&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-forest-green">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr data-scope="Scope 3" data-status="Draft" class="hover:bg-warm-ivory transition-colors duration-state-change">
+                  <td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">REC-2026-037</td>
+                  <td class="py-3.5 px-4 font-medium text-charcoal">Regional Rail Commuting</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Scope 3</td>
+                  <td class="py-3.5 px-4 font-mono tabular-nums">85,000 passenger·km</td>
+                  <td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">11.90</td>
+                  <td class="py-3.5 px-4 text-on-surface-variant">Dec 15, 2026</td>
+                  <td class="py-3.5 px-4"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Draft</span></td>
+                  <td class="py-3.5 pl-4">
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openToast(&#39;Viewing record REC-2026-037&#39;)" class="font-label text-label-md text-forest-green hover:underline">View</button>
+                      <button type="button" onclick="openToast(&#39;Editing record REC-2026-037&#39;)" class="font-label text-label-md text-on-surface-variant hover:text-forest-green">Edit</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-outline-variant">
+            <span id="records-count" class="font-body text-body-sm text-on-surface-variant">Showing 5 sample records</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openToast(&#39;Already on page 1&#39;)" class="h-9 rounded-full bg-warm-ivory border border-outline-variant px-4 font-label text-label-md text-on-surface-variant hover:bg-pale-sage">Previous</button>
+              <span class="h-9 px-3.5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">1</span>
+              <button type="button" onclick="openToast(&#39;Page 2 of sample records&#39;)" class="h-9 rounded-full bg-warm-ivory border border-outline-variant px-4 font-label text-label-md text-charcoal hover:bg-pale-sage">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    var activeScope = 1;
+
+    function openToast(msg) {
+      var toast = document.getElementById('toast');
+      var text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        toast.hidden = true;
+      }, 3200);
+    }
+
+    function toggleSidebar(open) {
+      var sidebar = document.getElementById('dashboard-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+    }
+
+    function toggleMenu(menuId) {
+      ['notif-menu', 'profile-menu'].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.hidden = id === menuId ? !el.hidden : true;
+      });
+    }
+
+    function selectModule(name) {
+      toggleSidebar(false);
+      openToast(name + ' module will connect to its dedicated page.');
+    }
+
+    function switchScopeTab(scopeNum) {
+      activeScope = scopeNum;
+      [1, 2, 3].forEach(function (n) {
+        var btn = document.getElementById('tab-btn-' + n);
+        var panel = document.getElementById('scope-panel-' + n);
+        if (n === scopeNum) {
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'rounded-full bg-forest-green text-white px-5 py-2 font-label text-label-lg transition-colors duration-state-change';
+          panel.hidden = false;
+        } else {
+          btn.setAttribute('aria-selected', 'false');
+          btn.className = 'rounded-full bg-warm-ivory text-on-surface-variant border border-outline-variant px-5 py-2 font-label text-label-lg hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change';
+          panel.hidden = true;
+        }
+      });
+      updateCalculationPreview();
+    }
+
+    function updateCalculationPreview() {
+      var amount = 0;
+      var unit = 'units';
+      var factor = 0;
+
+      if (activeScope === 1) {
+        amount = parseFloat(document.getElementById('s1-amount').value) || 0;
+        unit = document.getElementById('s1-unit').value;
+        var fuelSel = document.getElementById('s1-fuel');
+        factor = parseFloat(fuelSel.options[fuelSel.selectedIndex].getAttribute('data-factor')) || 0;
+      } else if (activeScope === 2) {
+        amount = parseFloat(document.getElementById('s2-kwh').value) || 0;
+        unit = 'kWh';
+        factor = parseFloat(document.getElementById('s2-factor').value) || 0;
+      } else {
+        amount = parseFloat(document.getElementById('s3-data').value) || 0;
+        unit = document.getElementById('s3-unit').value;
+        var catSel = document.getElementById('s3-cat');
+        factor = parseFloat(catSel.options[catSel.selectedIndex].getAttribute('data-factor')) || 0;
+      }
+
+      var kg = amount * factor;
+      var tonnes = kg / 1000;
+      document.getElementById('calc-activity').textContent = amount.toLocaleString() + ' ' + unit;
+      document.getElementById('calc-factor').textContent = factor + ' kgCO₂e / unit';
+      document.getElementById('calc-result-kg').textContent = kg.toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' kgCO₂e';
+      document.getElementById('calc-result-t').innerHTML = tonnes.toFixed(3) + ' <span class="font-body text-body-sm font-normal">tCO₂e</span>';
+    }
+
+    function appendRecordRow(source, scope, activityStr, tonnesStr) {
+      var tbody = document.getElementById('records-tbody');
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-scope', scope);
+      tr.setAttribute('data-status', 'Draft');
+      tr.className = 'hover:bg-warm-ivory transition-colors duration-state-change';
+      var id = 'REC-2026-0' + (42 + tbody.children.length);
+      tr.innerHTML =
+        '<td class="py-3.5 pr-4 font-mono text-mono-md text-charcoal">' + id + '</td>' +
+        '<td class="py-3.5 px-4 font-medium text-charcoal">' + source + '</td>' +
+        '<td class="py-3.5 px-4 text-on-surface-variant">' + scope + '</td>' +
+        '<td class="py-3.5 px-4 font-mono tabular-nums">' + activityStr + '</td>' +
+        '<td class="py-3.5 px-4 font-mono text-forest-green tabular-nums font-semibold">' + tonnesStr + '</td>' +
+        '<td class="py-3.5 px-4 text-on-surface-variant">Dec 28, 2026</td>' +
+        '<td class="py-3.5 px-4"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Draft</span></td>' +
+        '<td class="py-3.5 pl-4"><span class="font-label text-label-md text-forest-green">Added</span></td>';
+      tbody.insertBefore(tr, tbody.firstChild);
+    }
+
+    function handleScope1Submit(e) {
+      e.preventDefault();
+      var src = document.getElementById('s1-source');
+      var amt = document.getElementById('s1-amount');
+      var srcErr = document.getElementById('s1-source-err');
+      var amtErr = document.getElementById('s1-amount-err');
+      srcErr.hidden = true;
+      amtErr.hidden = true;
+
+      if (!src.value.trim()) {
+        srcErr.textContent = 'Enter an emission source.';
+        srcErr.hidden = false;
+        return;
+      }
+      if (!amt.value || parseFloat(amt.value) <= 0) {
+        amtErr.textContent = 'Enter a positive consumption amount.';
+        amtErr.hidden = false;
+        return;
+      }
+
+      var fuelSel = document.getElementById('s1-fuel');
+      var factor = parseFloat(fuelSel.options[fuelSel.selectedIndex].getAttribute('data-factor')) || 2.68;
+      var tonnes = ((parseFloat(amt.value) * factor) / 1000).toFixed(2);
+      var unit = document.getElementById('s1-unit').value;
+      appendRecordRow(src.value.trim(), 'Scope 1', amt.value + ' ' + unit, tonnes);
+      openToast('Scope 1 entry saved (' + tonnes + ' tCO₂e).');
+      src.value = '';
+    }
+
+    function handleScope2Submit(e) {
+      e.preventDefault();
+      var fac = document.getElementById('s2-facility').value;
+      var kwh = parseFloat(document.getElementById('s2-kwh').value) || 0;
+      var factor = parseFloat(document.getElementById('s2-factor').value) || 0.214;
+      if (kwh <= 0) {
+        openToast('Enter a valid electricity consumption in kWh.');
+        return;
+      }
+      var tonnes = ((kwh * factor) / 1000).toFixed(2);
+      appendRecordRow(fac + ' Electricity', 'Scope 2', kwh.toLocaleString() + ' kWh', tonnes);
+      openToast('Scope 2 entry saved (' + tonnes + ' tCO₂e).');
+    }
+
+    function handleScope3Submit(e) {
+      e.preventDefault();
+      var sup = document.getElementById('s3-supplier').value.trim();
+      var data = parseFloat(document.getElementById('s3-data').value) || 0;
+      if (!sup || data <= 0) {
+        openToast('Enter a supplier/activity name and positive activity data.');
+        return;
+      }
+      var catSel = document.getElementById('s3-cat');
+      var factor = parseFloat(catSel.options[catSel.selectedIndex].getAttribute('data-factor')) || 0.18;
+      var unit = document.getElementById('s3-unit').value;
+      var tonnes = ((data * factor) / 1000).toFixed(2);
+      appendRecordRow(sup, 'Scope 3', data.toLocaleString() + ' ' + unit, tonnes);
+      openToast('Scope 3 record saved (' + tonnes + ' tCO₂e).');
+    }
+
+    function filterRecords() {
+      var q = document.getElementById('record-search').value.trim().toLowerCase();
+      var scope = document.getElementById('filter-scope').value;
+      var status = document.getElementById('filter-status').value;
+      var rows = document.querySelectorAll('#records-tbody tr');
+      var visible = 0;
+
+      rows.forEach(function (row) {
+        var text = row.textContent.toLowerCase();
+        var rScope = row.getAttribute('data-scope');
+        var rStatus = row.getAttribute('data-status');
+        var match = (!q || text.indexOf(q) !== -1) && (scope === 'ALL' || rScope === scope) && (status === 'ALL' || rStatus === status);
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      document.getElementById('records-count').textContent = 'Showing ' + visible + ' sample records';
+    }
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#notif-btn') && !e.target.closest('#notif-menu')) {
+        document.getElementById('notif-menu').hidden = true;
+      }
+      if (!e.target.closest('#profile-btn') && !e.target.closest('#profile-menu')) {
+        document.getElementById('profile-menu').hidden = true;
+      }
+    });
+  </script>
+
+
+</body></html>

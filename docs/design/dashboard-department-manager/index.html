@@ -1,0 +1,406 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLedger — Department Manager Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pale-sage': '#DCE5D8',
+        'forest-green': '#344B40',
+        'sage-green': '#91A58C',
+        'white': '#FFFFFF',
+        'charcoal': '#303A35',
+        'muted-grey': '#69766E',
+        'warm-ivory': '#F5F4EE',
+        'soft-sand': '#C3AD86',
+        'primary': '#344B40',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CEE9DA',
+        'on-primary-container': '#082016',
+        'secondary': '#4C6458',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#DBE5DD',
+        'on-secondary-container': '#151D19',
+        'accent': '#C3AD86',
+        'on-accent': '#1B1C1B',
+        'surface': '#F5F4EE',
+        'on-surface': '#303A35',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#DCE5D8',
+        'surface-container-high': '#CED9CA',
+        'on-surface-variant': '#5A665F',
+        'outline': '#727974',
+        'outline-variant': '#C2C8C3',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6D32',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-hover': '200ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-pale-sage text-charcoal font-body antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" hidden class="fixed inset-0 z-40 bg-charcoal/40 lg:hidden"></div>
+
+    <!-- Role-Specific Sidebar: Department Manager -->
+    <aside id="dashboard-sidebar" aria-label="Department Manager Navigation" class="fixed inset-y-0 left-0 z-50 w-64 bg-warm-ivory border-r border-outline-variant flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-20 px-6 border-b border-outline-variant flex items-center justify-between gap-2">
+          <a href="../ecoledger-home/EcoLedgerHome.html" class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-md bg-forest-green text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 6.5 4 11C4 16.5 12 21 12 21C12 21 20 16.5 20 11C20 6.5 16.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+                <path d="M12 7V16M12 12L15.5 9.5M12 14L8.5 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-md text-charcoal tracking-tight" data-design-text-token="headline-md">EcoLedger</span>
+          </a>
+          <button type="button" onclick="toggleSidebar(false)" aria-label="Close navigation" class="lg:hidden w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-pale-sage">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="px-4 pt-4 pb-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-forest-green text-white px-3 py-1 font-label text-label-md">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">workspaces</span>
+            <span>Department Manager</span>
+          </span>
+        </div>
+
+        <nav class="p-4 pt-2 flex flex-col gap-1" aria-label="Department Manager modules">
+          <a href="#dept-overview" aria-current="page" class="flex items-center gap-3 rounded-md bg-forest-green text-white px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span>Department Overview</span>
+          </a>
+          <a href="#add-record" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span>Add Consumption Record</span>
+          </a>
+          <a href="#recent-records" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span>Consumption Records</span>
+          </a>
+          <a href="#submission-status" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-forest-green transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_turned_in</span>
+            <span>Submission Status</span>
+          </a>
+        </nav>
+
+        <!-- Role Switcher Links -->
+        <div class="px-4 py-3 border-t border-outline-variant">
+          <p class="font-label text-label-md text-on-surface-variant uppercase px-2 mb-2">Switch Role View</p>
+          <div class="flex flex-col gap-1 font-body text-body-sm">
+            <a href="../ecoledger-role-platform-admin/EcoLedgerRolePlatformAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">1. Platform Admin</a>
+            <a href="../ecoledger-role-org-admin/EcoLedgerRoleOrgAdmin.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">2. Organization Admin</a>
+            <a href="../ecoledger-role-sustainability/EcoLedgerRoleSustainability.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">3. Sustainability Manager</a>
+            <a href="../ecoledger-role-department/EcoLedgerRoleDepartment.html" class="rounded-md px-2.5 py-1.5 bg-primary-container text-on-primary-container font-medium">4. Department Manager</a>
+            <a href="../ecoledger-role-supplier/EcoLedgerRoleSupplier.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">5. Supplier</a>
+            <a href="../ecoledger-role-auditor/EcoLedgerRoleAuditor.html" class="rounded-md px-2.5 py-1.5 text-on-surface-variant hover:bg-pale-sage hover:text-forest-green">6. Auditor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-1">
+        <a href="../ecoledger-login/EcoLedgerLogin.html" class="flex items-center gap-3 rounded-md px-3.5 py-2.5 font-label text-label-lg text-on-surface-variant hover:bg-pale-sage hover:text-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-warm-ivory border-b border-outline-variant px-gutter-md lg:px-gutter-xl py-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" aria-label="Open menu" class="lg:hidden w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-md text-forest-green" data-design-text-token="headline-md">Welcome Back, Department Manager!</h1>
+                <span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Sample UI Data</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Logistics &amp; Fleet Operations • Northwind Central Hub</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 flex-wrap sm:flex-nowrap">
+            <div class="relative w-full sm:w-56">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search consumption records" placeholder="Search records..." oninput="filterRows(this.value)" class="w-full h-10 rounded-full bg-white border border-outline-variant pl-9 pr-4 font-body text-body-sm text-charcoal placeholder:text-on-surface-variant focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <button type="button" onclick="openToast(&#39;1 monthly water submission due Dec 31&#39;)" aria-label="Notifications" class="relative w-10 h-10 rounded-full bg-white border border-outline-variant flex items-center justify-center text-charcoal hover:bg-pale-sage">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">1</span>
+            </button>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white border border-outline-variant pl-1.5 pr-3 py-1">
+              <span class="w-8 h-8 rounded-full bg-forest-green text-white font-label text-label-md flex items-center justify-center">DM</span>
+              <span class="hidden sm:inline font-label text-label-lg text-charcoal">Dept. Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl pb-24 flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+        <!-- State Switcher -->
+        <div class="bg-warm-ivory rounded-lg border border-outline-variant px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <span class="font-body text-body-sm text-on-surface-variant">Preview Dashboard UI States:</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-forest-green text-white px-3.5 py-1 font-label text-label-md">Loaded</button>
+            <button type="button" onclick="setUIState(&#39;loading&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Loading</button>
+            <button type="button" onclick="setUIState(&#39;empty&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Empty</button>
+            <button type="button" onclick="setUIState(&#39;error&#39;)" class="rounded-full bg-white border border-outline-variant text-charcoal px-3.5 py-1 font-label text-label-md hover:bg-pale-sage">Error</button>
+          </div>
+        </div>
+
+        <section id="state-loading" hidden class="bg-white rounded-lg border border-outline-variant p-8 flex flex-col gap-4 animate-pulse">
+          <div class="h-6 w-48 rounded-md bg-pale-sage"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4"><div class="h-28 rounded-lg bg-pale-sage"></div><div class="h-28 rounded-lg bg-pale-sage"></div><div class="h-28 rounded-lg bg-pale-sage"></div><div class="h-28 rounded-lg bg-pale-sage"></div></div>
+        </section>
+
+        <section id="state-empty" hidden class="bg-white rounded-lg border border-outline-variant p-12 text-center flex flex-col items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span></span>
+          <h2 class="font-headline text-headline-md text-charcoal">No consumption records logged</h2>
+          <p class="font-body text-body-md text-on-surface-variant max-w-md">Record your department&#39;s monthly electricity, fuel, or water usage to submit for verification.</p>
+          <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="mt-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg">Restore Sample Data</button>
+        </section>
+
+        <section id="state-error" hidden class="bg-white rounded-lg border border-error p-8 flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-headline-md text-error" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-headline text-title-lg text-charcoal">Unable to load department logs</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Could not fetch recent electricity, fuel, and water entries.</p>
+            </div>
+          </div>
+          <button type="button" onclick="setUIState(&#39;loaded&#39;)" class="rounded-full bg-primary text-on-primary px-5 py-2 font-label text-label-lg">Retry</button>
+        </section>
+
+        <div id="state-loaded" class="flex flex-col gap-gutter-lg">
+          <!-- KPI Cards -->
+          <section id="dept-overview" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Electricity Consumption</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">64,200 <span class="font-body text-body-sm font-normal text-on-surface-variant">kWh</span></p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">bolt</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Dec 2026 • -4.1% vs Nov</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Fuel Consumption</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">4,850 <span class="font-body text-body-sm font-normal text-on-surface-variant">Liters</span></p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_gas_station</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Fleet diesel • Dec 2026</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Water Consumption</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1 text-balance">605 <span class="font-body text-body-sm font-normal text-on-surface-variant">m³</span></p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">Municipal meter • Dec 2026</p>
+            </article>
+
+            <article class="bg-white rounded-lg border border-outline-variant p-6 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface-variant">Submission Status</p>
+                  <p class="font-mono text-mono-lg text-forest-green tabular-nums mt-1">4 / 5</p>
+                </div>
+                <span class="w-11 h-11 rounded-md bg-warm-ivory border border-outline-variant text-forest-green flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment_turned_in</span></span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant pt-3 border-t border-outline-variant">1 pending Dec water log</p>
+            </article>
+          </section>
+
+          <!-- Add Consumption Record Form + Recent Consumption Records Table -->
+          <section id="add-record" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-md items-start">
+            <article class="xl:col-span-5 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Add Consumption Record</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Log electricity, fuel, or water usage for your department</p>
+              </div>
+              <form onsubmit="addDeptRecord(event)" class="flex flex-col gap-3.5">
+                <div class="flex flex-col gap-1">
+                  <label for="dept-type" class="font-label text-label-md text-charcoal">Resource Type</label>
+                  <select id="dept-type" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <option value="Electricity">Electricity (kWh)</option>
+                    <option value="Fuel">Fuel (Liters)</option>
+                    <option value="Water">Water (m³)</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="dept-amt" class="font-label text-label-md text-charcoal">Consumption Amount</label>
+                  <input id="dept-amt" type="number" min="1" required placeholder="e.g. 1250" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-mono text-mono-md text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="dept-date" class="font-label text-label-md text-charcoal">Reporting Date</label>
+                  <input id="dept-date" type="date" value="2026-12-28" class="h-10 rounded-md bg-warm-ivory border border-outline-variant px-3 font-body text-body-sm text-charcoal focus:border-forest-green focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <button type="submit" class="mt-2 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">Submit Record</button>
+              </form>
+            </article>
+
+            <article id="recent-records" class="xl:col-span-7 bg-white rounded-lg border border-outline-variant p-6 flex flex-col gap-4">
+              <div>
+                <h2 class="font-headline text-headline-md text-charcoal">Recent Consumption Records</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Latest departmental submissions and verification status</p>
+              </div>
+              <div id="submission-status" class="overflow-x-auto">
+                <table id="role-table" class="w-full text-left border-collapse min-w-[480px]">
+                  <thead>
+                    <tr class="border-b border-outline-variant font-label text-label-md text-on-surface-variant">
+                      <th class="py-2.5 pr-3">Resource</th>
+                      <th class="py-2.5 px-3">Amount</th>
+                      <th class="py-2.5 px-3">Date</th>
+                      <th class="py-2.5 pl-3">Submission Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dept-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                    <tr><td class="py-3 pr-3 font-medium text-charcoal">Electricity</td><td class="py-3 px-3 font-mono tabular-nums">64,200 kWh</td><td class="py-3 px-3 text-on-surface-variant">Dec 28, 2026</td><td class="py-3 pl-3"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md">Verified</span></td></tr>
+                    <tr><td class="py-3 pr-3 font-medium text-charcoal">Fuel</td><td class="py-3 px-3 font-mono tabular-nums">4,850 Liters</td><td class="py-3 px-3 text-on-surface-variant">Dec 26, 2026</td><td class="py-3 pl-3"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Submitted</span></td></tr>
+                    <tr><td class="py-3 pr-3 font-medium text-charcoal">Water</td><td class="py-3 px-3 font-mono tabular-nums">605 m³</td><td class="py-3 px-3 text-on-surface-variant">Dec 22, 2026</td><td class="py-3 pl-3"><span class="rounded-full bg-accent/30 text-on-accent px-2.5 py-0.5 font-label text-label-md">Pending Review</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" hidden class="fixed bottom-6 right-6 z-50 rounded-lg bg-forest-green text-white px-5 py-3.5 shadow-xl border border-sage-green flex items-center gap-3">
+    <span class="material-symbols-outlined text-pale-sage" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg"></span>
+  </div>
+
+  <script>
+    function openToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._tt);
+      window._tt = setTimeout(function () { t.hidden = true; }, 3000);
+    }
+    function toggleSidebar(open) {
+      var s = document.getElementById('dashboard-sidebar');
+      var b = document.getElementById('sidebar-backdrop');
+      if (open) { s.classList.remove('-translate-x-full'); b.hidden = false; }
+      else { s.classList.add('-translate-x-full'); b.hidden = true; }
+    }
+    function setUIState(state) {
+      ['loaded', 'loading', 'empty', 'error'].forEach(function (st) {
+        document.getElementById('state-' + st).hidden = st !== state;
+      });
+    }
+    function filterRows(q) {
+      var term = q.trim().toLowerCase();
+      document.querySelectorAll('#role-table tbody tr').forEach(function (tr) {
+        tr.hidden = term && tr.textContent.toLowerCase().indexOf(term) === -1;
+      });
+    }
+    function addDeptRecord(e) {
+      e.preventDefault();
+      var type = document.getElementById('dept-type').value;
+      var amt = document.getElementById('dept-amt').value;
+      var unit = type === 'Electricity' ? 'kWh' : (type === 'Fuel' ? 'Liters' : 'm³');
+      var tbody = document.getElementById('dept-tbody');
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="py-3 pr-3 font-medium text-charcoal">' + type + '</td><td class="py-3 px-3 font-mono tabular-nums">' + Number(amt).toLocaleString() + ' ' + unit + '</td><td class="py-3 px-3 text-on-surface-variant">Dec 28, 2026</td><td class="py-3 pl-3"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md">Submitted</span></td>';
+      tbody.insertBefore(tr, tbody.firstChild);
+      document.getElementById('dept-amt').value = '';
+      openToast(type + ' consumption record submitted.');
+    }
+  </script>
+
+
+</body></html>
