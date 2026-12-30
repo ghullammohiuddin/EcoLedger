@@ -20,6 +20,7 @@ import usersRouter from './modules/users/users.routes';
 import organizationsRouter from './modules/organizations/organizations.routes';
 import { evidenceRouter } from './modules/evidence/evidence.routes';
 import { verificationRouter } from './modules/verification/verification.routes';
+import inquiriesRouter from './modules/inquiries/inquiries.routes';
 
 export const app = express();
 
@@ -55,6 +56,7 @@ apiRouter.use('/notifications', notificationsRouter);
 apiRouter.use('/users', usersRouter);
 apiRouter.use('/organizations', organizationsRouter);
 apiRouter.use('/verification', verificationRouter);
+apiRouter.use('/inquiries', inquiriesRouter);
 
 app.use('/api/v1', apiRouter);
 
