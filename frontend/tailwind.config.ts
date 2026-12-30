@@ -69,12 +69,12 @@ const config: Config = {
         'page-margin': '32px',
       },
       fontFamily: {
-        display: ['var(--font-manrope)', 'sans-serif'],
-        headline: ['var(--font-manrope)', 'sans-serif'],
-        title: ['var(--font-manrope)', 'sans-serif'],
-        body: ['var(--font-inter)', 'sans-serif'],
-        label: ['var(--font-inter)', 'sans-serif'],
-        metric: ['var(--font-inter)', 'monospace'],
+        display: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        headline: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        title: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        label: ['ui-sans-serif', 'system-ui', 'sans-serif'],
+        metric: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
         'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
