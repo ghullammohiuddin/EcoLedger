@@ -21,6 +21,7 @@ import organizationsRouter from './modules/organizations/organizations.routes';
 import { evidenceRouter } from './modules/evidence/evidence.routes';
 import { verificationRouter } from './modules/verification/verification.routes';
 import inquiriesRouter from './modules/inquiries/inquiries.routes';
+import publicReportsRouter from './modules/reports/reports.routes';
 
 export const app = express();
 
@@ -57,6 +58,7 @@ apiRouter.use('/users', usersRouter);
 apiRouter.use('/organizations', organizationsRouter);
 apiRouter.use('/verification', verificationRouter);
 apiRouter.use('/inquiries', inquiriesRouter);
+apiRouter.use('/public/reports', publicReportsRouter);
 
 app.use('/api/v1', apiRouter);
 

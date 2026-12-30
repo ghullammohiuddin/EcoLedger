@@ -22,10 +22,24 @@ const manrope = localFont({
   display: 'swap',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ?? 'https://ecoledger.example';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'EcoLedger — Make Sustainability Measurable',
   description:
     'Unify carbon accounting, energy and water monitoring, and audit-ready ESG reporting inside one transparent environmental ledger.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'EcoLedger',
+    title: 'EcoLedger — Make Sustainability Measurable',
+    description:
+      'Unify carbon accounting, energy and water monitoring, and audit-ready ESG reporting inside one transparent environmental ledger.',
+    url: '/',
+  },
 };
 
 export default function RootLayout({
