@@ -121,6 +121,7 @@ describe('Consumption Records API (/api/v1/consumption-records)', () => {
       organizationId: ORG_A_ID,
       branchId: BRANCH_ID,
     });
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([]);
     prismaMock.emissionFactor.findFirst
       .mockResolvedValueOnce(null) // no org override
       .mockResolvedValueOnce(ELEC_FACTOR); // global default
@@ -163,6 +164,196 @@ describe('Consumption Records API (/api/v1/consumption-records)', () => {
         }),
       })
     );
+  });
+
+  it('rejects a new record whose period overlaps an existing record (409 CONFLICT)', async () => {
+    prismaMock.branch.findFirst.mockResolvedValue({ id: BRANCH_ID, organizationId: ORG_A_ID });
+    prismaMock.department.findFirst.mockResolvedValue({
+      id: DEPT_A_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+    });
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([
+      {
+        id: 'rec-overlap',
+        organizationId: ORG_A_ID,
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        status: 'DRAFT',
+        periodStart: new Date('2026-04-15'),
+        periodEnd: new Date('2026-04-20'),
+      },
+    ]);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/consumption-records')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        quantity: 100,
+        unit: 'kWh',
+        periodStart: '2026-04-01',
+        periodEnd: '2026-04-30',
+      });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('CONFLICT');
+  });
+
+  it('allows adjacent periods (existing record starts after the new period ends)', async () => {
+    prismaMock.branch.findFirst.mockResolvedValue({ id: BRANCH_ID, organizationId: ORG_A_ID });
+    prismaMock.department.findFirst.mockResolvedValue({
+      id: DEPT_A_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+    });
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([
+      {
+        id: 'rec-next',
+        organizationId: ORG_A_ID,
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        status: 'DRAFT',
+        periodStart: new Date('2026-05-01'),
+        periodEnd: new Date('2026-05-31'),
+      },
+    ]);
+    prismaMock.emissionFactor.findFirst
+      .mockResolvedValueOnce(null) // no org override
+      .mockResolvedValueOnce(ELEC_FACTOR); // global default
+    prismaMock.consumptionRecord.create.mockResolvedValue({
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      quantity: '100',
+      unit: 'kWh',
+      status: 'DRAFT',
+    });
+    prismaMock.emissionRecord.create.mockResolvedValue({
+      id: 'em-1',
+      consumptionRecordId: REC_ID,
+      kgCO2e: '45',
+      scope: 'SCOPE_2',
+    });
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/consumption-records')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        quantity: 100,
+        unit: 'kWh',
+        periodStart: '2026-04-01',
+        periodEnd: '2026-04-30',
+      });
+
+    expect(res.status).toBe(201);
+  });
+
+  it('ignores REJECTED records when checking for period overlaps', async () => {
+    prismaMock.branch.findFirst.mockResolvedValue({ id: BRANCH_ID, organizationId: ORG_A_ID });
+    prismaMock.department.findFirst.mockResolvedValue({
+      id: DEPT_A_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+    });
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([
+      {
+        id: 'rec-rejected',
+        organizationId: ORG_A_ID,
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        status: 'REJECTED',
+        periodStart: new Date('2026-04-10'),
+        periodEnd: new Date('2026-04-20'),
+      },
+    ]);
+    prismaMock.emissionFactor.findFirst
+      .mockResolvedValueOnce(null) // no org override
+      .mockResolvedValueOnce(ELEC_FACTOR); // global default
+    prismaMock.consumptionRecord.create.mockResolvedValue({
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      quantity: '100',
+      unit: 'kWh',
+      status: 'DRAFT',
+    });
+    prismaMock.emissionRecord.create.mockResolvedValue({
+      id: 'em-1',
+      consumptionRecordId: REC_ID,
+      kgCO2e: '45',
+      scope: 'SCOPE_2',
+    });
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/consumption-records')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        branchId: BRANCH_ID,
+        departmentId: DEPT_A_ID,
+        resourceType: 'ELECTRICITY',
+        quantity: 100,
+        unit: 'kWh',
+        periodStart: '2026-04-01',
+        periodEnd: '2026-04-30',
+      });
+
+    expect(res.status).toBe(201);
+    expect(prismaMock.consumptionRecord.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          status: { not: 'REJECTED' },
+        }),
+      })
+    );
+  });
+
+  it('allows editing a record without conflicting with itself', async () => {
+    const existingRecord = {
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      quantity: '500',
+      unit: 'kWh',
+      status: 'DRAFT',
+      periodStart: new Date('2026-04-01'),
+      periodEnd: new Date('2026-04-30'),
+    };
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue(existingRecord);
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([existingRecord]);
+    prismaMock.emissionFactor.findFirst
+      .mockResolvedValueOnce(null) // no org override
+      .mockResolvedValueOnce(ELEC_FACTOR); // global default
+    prismaMock.consumptionRecord.update.mockResolvedValue({
+      ...existingRecord,
+      quantity: '600',
+    });
+    prismaMock.emissionRecord.upsert.mockResolvedValue({});
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/consumption-records/${REC_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ quantity: 600 });
+
+    expect(res.status).toBe(200);
   });
 
   it('rejects editing a VERIFIED consumption record with 409', async () => {

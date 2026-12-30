@@ -1,4 +1,4 @@
-import { ConsumptionStatus, Prisma } from '@prisma/client';
+import { ConsumptionStatus, Prisma, ResourceType } from '@prisma/client';
 import { AppError } from '../../lib/app-error';
 import { notify } from '../../lib/notify';
 import { prisma } from '../../lib/prisma';
@@ -15,6 +15,57 @@ interface CallerContext {
   id: string;
   role: Role;
   organizationId: string;
+}
+
+function periodsOverlap(
+  startA: Date,
+  endA: Date,
+  startB: Date,
+  endB: Date
+): boolean {
+  return startA <= endB && endA >= startB;
+}
+
+interface PeriodOverlapCheckInput {
+  organizationId: string;
+  branchId: string | null;
+  departmentId: string | null;
+  resourceType: ResourceType;
+  periodStart: Date;
+  periodEnd: Date;
+  ignoreRecordId?: string;
+}
+
+/**
+ * Rejects the operation when an existing (non-REJECTED) record for the same
+ * organization, branch, department and resource type overlaps
+ * [periodStart, periodEnd]. The record with id `ignoreRecordId`
+ * (used when editing) is ignored, as are REJECTED records.
+ */
+async function assertNoPeriodOverlap(input: PeriodOverlapCheckInput) {
+  const candidates = await prisma.consumptionRecord.findMany({
+    where: {
+      organizationId: input.organizationId,
+      resourceType: input.resourceType,
+      status: { not: ConsumptionStatus.REJECTED },
+    },
+  });
+
+  for (const existing of candidates) {
+    if (existing.status === ConsumptionStatus.REJECTED) continue;
+    if (input.ignoreRecordId && existing.id === input.ignoreRecordId) continue;
+    if (existing.branchId !== input.branchId) continue;
+    if (existing.departmentId !== input.departmentId) continue;
+    if (
+      periodsOverlap(input.periodStart, input.periodEnd, existing.periodStart, existing.periodEnd)
+    ) {
+      throw new AppError(
+        'CONFLICT',
+        'Consumption period overlaps an existing record for the same branch, department and resource type',
+        409
+      );
+    }
+  }
 }
 
 async function getDeptManagerDepartment(caller: CallerContext): Promise<{
@@ -165,6 +216,15 @@ export async function createConsumptionRecord(
     }
   }
 
+  await assertNoPeriodOverlap({
+    organizationId: caller.organizationId,
+    branchId,
+    departmentId,
+    resourceType: input.resourceType,
+    periodStart: input.periodStart,
+    periodEnd: input.periodEnd,
+  });
+
   const factor = await resolveActiveFactor(caller.organizationId, input.resourceType);
   const calculation = calculateEmissions(input.quantity, input.unit, {
     id: factor.id,
@@ -237,6 +297,20 @@ export async function updateConsumptionRecord(
       400
     );
   }
+
+  const nextBranchId = input.branchId !== undefined ? input.branchId : existing.branchId;
+  const nextDepartmentId =
+    input.departmentId !== undefined ? input.departmentId : existing.departmentId;
+
+  await assertNoPeriodOverlap({
+    organizationId: caller.organizationId,
+    branchId: nextBranchId,
+    departmentId: nextDepartmentId,
+    resourceType: nextResourceType,
+    periodStart: nextPeriodStart,
+    periodEnd: nextPeriodEnd,
+    ignoreRecordId: id,
+  });
 
   const factor = await resolveActiveFactor(caller.organizationId, nextResourceType);
   const calculation = calculateEmissions(nextQuantity, nextUnit, {
