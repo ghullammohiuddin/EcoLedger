@@ -3,19 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { navItemsForRole, type DashboardRole } from '@/lib/dashboard-nav';
 
-const NAVIGATION_ITEMS = [
-  { label: 'Dashboard', short: 'D', href: '/' },
-  { label: 'Branches', short: 'B', href: '/dashboard/branches' },
-  { label: 'Departments', short: 'Dp', href: '/dashboard/departments' },
-  { label: 'Consumption', short: 'C', href: '/dashboard/consumption' },
-  { label: 'Emissions', short: 'E', href: '/dashboard/emissions' },
-  { label: 'Reports', short: 'R', href: '/dashboard/reports' },
-];
+type SidebarProps = {
+  role?: DashboardRole;
+};
 
-export function Sidebar() {
+export function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const items = navItemsForRole(role);
 
   return (
     <aside
@@ -49,11 +46,9 @@ export function Sidebar() {
       </div>
 
       <nav className="flex flex-1 flex-col gap-1" aria-label="Sidebar navigation">
-        {NAVIGATION_ITEMS.map((item) => {
+        {items.map((item) => {
           const isActive =
-            item.href === '/'
-              ? pathname === '/'
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
             <Link
@@ -66,7 +61,7 @@ export function Sidebar() {
                   : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
               } ${isCollapsed ? 'justify-center' : ''}`}
             >
-              {isCollapsed ? item.short : item.label}
+              {isCollapsed ? item.label.charAt(0) : item.label}
             </Link>
           );
         })}
