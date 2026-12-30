@@ -53,6 +53,7 @@ apiRouter.use('/audit-logs', auditRouter);
 apiRouter.use('/notifications', notificationsRouter);
 apiRouter.use('/users', usersRouter);
 apiRouter.use('/organizations', organizationsRouter);
+apiRouter.use('/verification', verificationRouter);
 
 app.use('/api/v1', apiRouter);
 
