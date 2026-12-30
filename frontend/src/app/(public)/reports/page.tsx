@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: 'Sustainability Reports — EcoLedger',
   description:
     'Browse published environmental and ESG sustainability reports built from verified EcoLedger data.',
+  alternates: { canonical: '/reports' },
+  openGraph: {
+    title: 'Sustainability Reports — EcoLedger',
+    description:
+      'Browse published environmental and ESG sustainability reports built from verified EcoLedger data.',
+    url: '/reports',
+  },
 };
 
 export default function ReportsPage() {

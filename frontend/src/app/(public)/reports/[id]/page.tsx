@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: 'Sustainability Report Details — EcoLedger',
   description:
     'Inspect a published EcoLedger environmental ESG report with Scope 1, 2, and 3 verified snapshot metrics.',
+  openGraph: {
+    title: 'Sustainability Report Details — EcoLedger',
+    description:
+      'Inspect a published EcoLedger environmental ESG report with Scope 1, 2, and 3 verified snapshot metrics.',
+  },
 };
 
 export default async function ReportDetailPage({

@@ -7,6 +7,13 @@ export const metadata: Metadata = {
   title: 'Services — EcoLedger',
   description:
     'Explore EcoLedger environmental accounting services: carbon tracking, multi-branch resource monitoring, supplier assessments, auditor verification, and ESG reporting.',
+  alternates: { canonical: '/services' },
+  openGraph: {
+    title: 'Services — EcoLedger',
+    description:
+      'Explore EcoLedger environmental accounting services: carbon tracking, multi-branch resource monitoring, supplier assessments, auditor verification, and ESG reporting.',
+    url: '/services',
+  },
 };
 
 const SERVICES = [
