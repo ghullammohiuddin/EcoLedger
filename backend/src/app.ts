@@ -23,6 +23,7 @@ import { verificationRouter } from './modules/verification/verification.routes';
 import { targetsRouter } from './modules/targets/targets.routes';
 import inquiriesRouter from './modules/inquiries/inquiries.routes';
 import publicReportsRouter from './modules/reports/reports.routes';
+import invitesRouter from './modules/invites/invites.routes';
 
 export const app = express();
 
@@ -61,6 +62,7 @@ apiRouter.use('/verification', verificationRouter);
 apiRouter.use('/targets', targetsRouter);
 apiRouter.use('/inquiries', inquiriesRouter);
 apiRouter.use('/public/reports', publicReportsRouter);
+apiRouter.use('/invites', invitesRouter);
 
 app.use('/api/v1', apiRouter);
 
