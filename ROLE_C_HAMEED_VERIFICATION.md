@@ -40,7 +40,7 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 - [ ] **Verification history:** a timeline per record (who, when, decision, comment)
 - [ ] **Supplier assessment flow:** supplier completes and submits; Sustainability Manager reviews and sees the score; supplier rating shown on the supplier page
 - [ ] **Environmental targets:** create a target (for example "reduce total emissions by 10% against the baseline year by a deadline"), progress calculated from Role B's `emissions/summary` using verified data, status shown as on track, at risk or off track. Keep it to one metric (total emissions)
-- [ ] **Audit log viewer** UI using Role A's `GET /audit-logs` (filters by user, action, date)
+- [x] **Audit log viewer** UI using Role A's `GET /audit-logs` (filters by user, action, date)
 
 ### Phase 3 to 4 (Days 14 to 20)
 - [ ] Bug fixes and tests for the approval workflow and the scoring rule
