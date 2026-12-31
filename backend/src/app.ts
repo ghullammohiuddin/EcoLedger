@@ -1,4 +1,4 @@
-﻿import cookieParser from 'cookie-parser';
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { Router } from 'express';
 import helmet from 'helmet';
@@ -24,6 +24,7 @@ import { targetsRouter } from './modules/targets/targets.routes';
 import inquiriesRouter from './modules/inquiries/inquiries.routes';
 import publicReportsRouter from './modules/reports/reports.routes';
 import invitesRouter from './modules/invites/invites.routes';
+import suppliersRouter from './modules/suppliers/suppliers.routes';
 
 export const app = express();
 
@@ -63,6 +64,7 @@ apiRouter.use('/targets', targetsRouter);
 apiRouter.use('/inquiries', inquiriesRouter);
 apiRouter.use('/public/reports', publicReportsRouter);
 apiRouter.use('/invites', invitesRouter);
+apiRouter.use('/suppliers', suppliersRouter);
 
 app.use('/api/v1', apiRouter);
 

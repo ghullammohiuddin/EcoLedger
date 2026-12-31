@@ -33,7 +33,7 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 ### Phase 1 (Days 4 to 8, Dec 28 to Jan 1)
 - [x] **Evidence upload:** attach files to a consumption record (allowed types and size limits validated, stored in the free-tier storage service, metadata in the database), list and delete
 - [x] **Assessment template:** one fixed seeded questionnaire of 5 to 8 questions with a single total score (seed: `backend/prisma/seed/assessment-template.ts`, 6 questions)
-- [ ] **Supplier management:** Organization Admin adds a supplier and sends an invite (use Role A's invite flow)
+- [x] **Supplier management:** Organization Admin adds a supplier and sends an invite (use Role A's invite flow)
 
 ### Phase 2 (Days 9 to 13, Jan 2 to 6)
 - [ ] **Auditor queue:** list of `SUBMITTED` consumption records with their evidence; approve or reject with a required comment on rejection. Status becomes `VERIFIED` or `REJECTED`. Notify the person who entered the record.
