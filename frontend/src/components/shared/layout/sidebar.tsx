@@ -2,20 +2,85 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { apiFetch } from '@/lib/api';
 
-const NAVIGATION_ITEMS = [
-  { label: 'Dashboard', short: 'D', href: '/' },
-  { label: 'Branches', short: 'B', href: '/dashboard/branches' },
-  { label: 'Departments', short: 'Dp', href: '/dashboard/departments' },
-  { label: 'Consumption', short: 'C', href: '/dashboard/consumption' },
-  { label: 'Emissions', short: 'E', href: '/dashboard/emissions' },
-  { label: 'Reports', short: 'R', href: '/dashboard/reports' },
+type Role =
+  | 'PLATFORM_ADMIN'
+  | 'ORG_ADMIN'
+  | 'SUSTAINABILITY_MANAGER'
+  | 'DEPT_MANAGER'
+  | 'SUPPLIER'
+  | 'AUDITOR';
+
+interface NavItem {
+  label: string;
+  short: string;
+  href: string;
+  roles: Role[];
+}
+
+const ALL_ROLES: Role[] = [
+  'PLATFORM_ADMIN',
+  'ORG_ADMIN',
+  'SUSTAINABILITY_MANAGER',
+  'DEPT_MANAGER',
+  'SUPPLIER',
+  'AUDITOR',
+];
+
+// Roles allowed to view branches and departments (see permissions table in PROJECT_CONTEXT.md).
+const VIEW_ROLES: Role[] = ['ORG_ADMIN', 'SUSTAINABILITY_MANAGER', 'DEPT_MANAGER', 'AUDITOR'];
+
+// Roles allowed to manage emission factors (global defaults / overrides).
+const FACTOR_MANAGE_ROLES: Role[] = [
+  'PLATFORM_ADMIN',
+  'ORG_ADMIN',
+  'SUSTAINABILITY_MANAGER',
+  'DEPT_MANAGER',
+  'AUDITOR',
+];
+
+const NAVIGATION_ITEMS: NavItem[] = [
+  { label: 'Dashboard', short: 'D', href: '/', roles: ALL_ROLES },
+  { label: 'Branches', short: 'B', href: '/dashboard/branches', roles: VIEW_ROLES },
+  { label: 'Departments', short: 'Dp', href: '/dashboard/departments', roles: VIEW_ROLES },
+  { label: 'Consumption', short: 'C', href: '/dashboard/consumption', roles: VIEW_ROLES },
+  { label: 'Calculator', short: 'Cal', href: '/dashboard/calculator', roles: ALL_ROLES },
+  { label: 'Emission Factors', short: 'EF', href: '/dashboard/emission-factors', roles: FACTOR_MANAGE_ROLES },
 ];
 
 export function Sidebar() {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [userRole, setUserRole] = useState<Role | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadUser() {
+      try {
+        const payload = await apiFetch<{
+          id: string;
+          email: string;
+          role: Role;
+          organizationId: string | null;
+        }>('/auth/me');
+        if (!cancelled) setUserRole(payload.data.role);
+      } catch {
+        // Leave userRole null; no links are shown until the role is known.
+      }
+    }
+
+    loadUser();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const visibleItems = userRole
+    ? NAVIGATION_ITEMS.filter((item) => item.roles.includes(userRole))
+    : [];
 
   return (
     <aside
@@ -49,7 +114,7 @@ export function Sidebar() {
       </div>
 
       <nav className="flex flex-1 flex-col gap-1" aria-label="Sidebar navigation">
-        {NAVIGATION_ITEMS.map((item) => {
+        {visibleItems.map((item) => {
           const isActive =
             item.href === '/'
               ? pathname === '/'
