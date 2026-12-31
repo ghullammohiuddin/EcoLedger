@@ -356,6 +356,97 @@ describe('Consumption Records API (/api/v1/consumption-records)', () => {
     expect(res.status).toBe(200);
   });
 
+  it('rejects an edit whose new period overlaps a different record (409 CONFLICT)', async () => {
+    const existingRecord = {
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      quantity: '500',
+      unit: 'kWh',
+      status: 'DRAFT',
+      periodStart: new Date('2026-04-01'),
+      periodEnd: new Date('2026-04-30'),
+    };
+    const otherRecord = {
+      id: 'rec-other',
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      status: 'DRAFT',
+      periodStart: new Date('2026-04-15'),
+      periodEnd: new Date('2026-04-20'),
+    };
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue(existingRecord);
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([existingRecord, otherRecord]);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/consumption-records/${REC_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ periodStart: '2026-04-15', periodEnd: '2026-04-20' });
+
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe('CONFLICT');
+  });
+
+  it('returns 422 FACTOR_NOT_FOUND when an update changes the resource type to one without a factor', async () => {
+    const existingRecord = {
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      branchId: BRANCH_ID,
+      departmentId: DEPT_A_ID,
+      resourceType: 'ELECTRICITY',
+      quantity: '500',
+      unit: 'kWh',
+      status: 'DRAFT',
+      periodStart: new Date('2026-04-01'),
+      periodEnd: new Date('2026-04-30'),
+    };
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue(existingRecord);
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([]);
+    prismaMock.emissionFactor.findFirst.mockResolvedValue(null);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/consumption-records/${REC_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ resourceType: 'WATER' });
+
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe('FACTOR_NOT_FOUND');
+    expect(res.body.error.message).toBe(
+      'No active emission factor for WATER. Ask a Sustainability Manager to add one.'
+    );
+  });
+
+  it('returns 422 FACTOR_NOT_FOUND when submitting a record whose resource type has no factor', async () => {
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue({
+      id: REC_ID,
+      organizationId: ORG_A_ID,
+      status: 'DRAFT',
+      resourceType: 'WATER',
+      quantity: '100',
+      unit: 'cubic meters',
+      periodStart: new Date('2026-04-01'),
+      periodEnd: new Date('2026-04-30'),
+    });
+    prismaMock.emissionFactor.findFirst.mockResolvedValue(null);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post(`/api/v1/consumption-records/${REC_ID}/submit`)
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe('FACTOR_NOT_FOUND');
+    expect(res.body.error.message).toBe(
+      'No active emission factor for WATER. Ask a Sustainability Manager to add one.'
+    );
+  });
+
   it('returns 422 FACTOR_NOT_FOUND when no emission factor exists for the resource type', async () => {
     prismaMock.consumptionRecord.findMany.mockResolvedValue([]);
     prismaMock.emissionFactor.findFirst.mockResolvedValue(null);
