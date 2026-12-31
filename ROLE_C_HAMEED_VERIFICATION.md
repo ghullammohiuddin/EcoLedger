@@ -31,15 +31,15 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 - [ ] With the lead: PR template, issue labels, branch protection and CODEOWNERS checked. During the starter task, help teammates with clone, branch and pull request.
 
 ### Phase 1 (Days 4 to 8, Dec 28 to Jan 1)
-- [ ] **Evidence upload:** attach files to a consumption record (allowed types and size limits validated, stored in the free-tier storage service, metadata in the database), list and delete
-- [ ] **Assessment template:** one fixed seeded questionnaire of 5 to 8 questions with a single total score
+- [x] **Evidence upload:** attach files to a consumption record (allowed types and size limits validated, stored in the free-tier storage service, metadata in the database), list and delete
+- [x] **Assessment template:** one fixed seeded questionnaire of 5 to 8 questions with a single total score (seed: `backend/prisma/seed/assessment-template.ts`, 6 questions)
 - [ ] **Supplier management:** Organization Admin adds a supplier and sends an invite (use Role A's invite flow)
 
 ### Phase 2 (Days 9 to 13, Jan 2 to 6)
 - [ ] **Auditor queue:** list of `SUBMITTED` consumption records with their evidence; approve or reject with a required comment on rejection. Status becomes `VERIFIED` or `REJECTED`. Notify the person who entered the record.
 - [ ] **Verification history:** a timeline per record (who, when, decision, comment)
 - [ ] **Supplier assessment flow:** supplier completes and submits; Sustainability Manager reviews and sees the score; supplier rating shown on the supplier page
-- [ ] **Environmental targets:** create a target (for example "reduce total emissions by 10% against the baseline year by a deadline"), progress calculated from Role B's `emissions/summary` using verified data, status shown as on track, at risk or off track. Keep it to one metric (total emissions)
+- [x] **Environmental targets:** create a target (for example "reduce total emissions by 10% against the baseline year by a deadline"), progress calculated from Role B's `emissions/summary` using verified data, status shown as on track, at risk or off track. Keep it to one metric (total emissions)
 - [ ] **Audit log viewer** UI using Role A's `GET /audit-logs` (filters by user, action, date)
 
 ### Phase 3 to 4 (Days 14 to 20)
