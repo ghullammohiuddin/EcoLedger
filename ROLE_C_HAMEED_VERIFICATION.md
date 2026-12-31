@@ -31,8 +31,8 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 - [ ] With the lead: PR template, issue labels, branch protection and CODEOWNERS checked. During the starter task, help teammates with clone, branch and pull request.
 
 ### Phase 1 (Days 4 to 8, Dec 28 to Jan 1)
-- [ ] **Evidence upload:** attach files to a consumption record (allowed types and size limits validated, stored in the free-tier storage service, metadata in the database), list and delete
-- [ ] **Assessment template:** one fixed seeded questionnaire of 5 to 8 questions with a single total score
+- [x] **Evidence upload:** attach files to a consumption record (allowed types and size limits validated, stored in the free-tier storage service, metadata in the database), list and delete
+- [x] **Assessment template:** one fixed seeded questionnaire of 5 to 8 questions with a single total score (seed: `backend/prisma/seed/assessment-template.ts`, 6 questions)
 - [ ] **Supplier management:** Organization Admin adds a supplier and sends an invite (use Role A's invite flow)
 
 ### Phase 2 (Days 9 to 13, Jan 2 to 6)
