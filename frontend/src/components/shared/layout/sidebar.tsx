@@ -12,6 +12,7 @@ type SidebarProps = {
 export function Sidebar({ role }: SidebarProps) {
   const pathname = usePathname();
   const [isCollapsed, setIsCollapsed] = useState(false);
+
   const items = navItemsForRole(role);
 
   return (
