@@ -19,28 +19,28 @@ dashboards, reports) builds on.
 ## Deliverables
 
 ### Phase 0 (Days 1 to 3)
-- [ ] Take over the Branch module from Role A after the example is done; study its structure and ask your assistant to explain it
-- [ ] Complete the starter task (clone, run, small change, pull request)
-- [ ] **Data prep (no code needed):** put a spreadsheet in `docs/demo-data/` with 6 to 12 months of sample consumption for 3 branches and a sample emission-factor table (clearly labelled demo values). This becomes the seed script.
-- [ ] **Calculator test cases on paper:** a table in `docs/calculator-test-cases.md` (input, factor, expected result) covering each scope, unit conversions and invalid input
+- [x] Take over the Branch module from Role A after the example is done; study its structure and ask your assistant to explain it
+- [x] Complete the starter task (clone, run, small change, pull request)
+- [x] **Data prep (no code needed):** put a spreadsheet in `docs/demo-data/` with 6 to 12 months of sample consumption for 3 branches and a sample emission-factor table (clearly labelled demo values). This becomes the seed script.
+- [x] **Calculator test cases on paper:** a table in `docs/calculator-test-cases.md` (input, factor, expected result) covering each scope, unit conversions and invalid input
 
 ### Phase 1 (Days 4 to 8, Dec 28 to Jan 1)
-- [ ] **Demo seed script by Day 5:** 6 to 12 months of realistic consumption data across 3 branches and several departments, plus sample emission factors. Role D needs this to build charts.
-- [ ] Branches and departments: create, edit, list, delete (Organization Admin)
-- [ ] Emission factors: list, create, edit (Sustainability Manager, Organization Admin), with scope, unit and a source label. Seed global sample defaults labelled "Sample (demo data)".
-- [ ] **Calculator engine** (pure functions, no database inside): `calculateEmissions(quantity, unit, factor)`, unit conversion, scope assignment. Rules: electricity purchased = Scope 2; fuel burned in company vehicles or generators = Scope 1; business travel and purchased goods and services = Scope 3 (simplified).
-- [ ] Unit tests for the calculator: each scope, unit conversion, zero and negative input rejected, factor snapshot preserved
+- [x] **Demo seed script by Day 5:** 6 to 12 months of realistic consumption data across 3 branches and several departments, plus sample emission factors. Role D needs this to build charts.
+- [x] Branches and departments: create, edit, list, delete (Organization Admin)
+- [x] Emission factors: list, create, edit (Sustainability Manager, Organization Admin), with scope, unit and a source label. Seed global sample defaults labelled "Sample (demo data)".
+- [x] **Calculator engine** (pure functions, no database inside): `calculateEmissions(quantity, unit, factor)`, unit conversion, scope assignment. Rules: electricity purchased = Scope 2; fuel burned in company vehicles or generators = Scope 1; business travel and purchased goods and services = Scope 3 (simplified).
+- [x] Unit tests for the calculator: each scope, unit conversion, zero and negative input rejected, factor snapshot preserved
 
 ### Phase 2 (Days 9 to 13, Jan 2 to 6)
-- [ ] Consumption records: entry form, list with filters (branch, department, resource, period), edit while `DRAFT`, submit for verification (status `SUBMITTED`)
-- [ ] When a record is saved or submitted, create or update its `EmissionRecord` with the factor snapshot
-- [ ] Carbon footprint calculator page: a "what if" screen where anyone with access enters usage and sees emissions without saving
-- [ ] Emissions summary endpoint for others to use (see below)
-- [ ] Notify the auditor group when a record is submitted (use Role A's `notify()`)
+- [x] Consumption records: entry form, list with filters (branch, department, resource, period), edit while `DRAFT`, submit for verification (status `SUBMITTED`)
+- [x] When a record is saved or submitted, create or update its `EmissionRecord` with the factor snapshot
+- [x] Carbon footprint calculator page: a "what if" screen where anyone with access enters usage and sees emissions without saving
+- [x] Emissions summary endpoint for others to use (see below)
+- [x] Notify the auditor group when a record is submitted (use Role A's `notify()`)
 
 ### Phase 3 to 4 (Days 14 to 20)
-- [ ] Bug fixes, edge cases (overlapping periods, missing factors), more tests
-- [ ] Help Role D with analytics queries and the report content
+- [x] Bug fixes, edge cases (overlapping periods, missing factors), more tests
+- [x] Help Role D with analytics queries and the report content
 - [ ] Screenshots and description of your modules for the report
 
 ## API you provide (draft, prefix `/api/v1`)

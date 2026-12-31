@@ -34,3 +34,21 @@ Short record of confirmed architecture and scope decisions. Add a new entry when
 - **Date:** 2026-12-25
 - **Context:** No Figma files; Role D uses Google Stitch for early screens.
 - **Decision:** Exported Stitch HTML/CSS goes under `docs/design/<screen-name>/` as reference only. App UI is built with the shared Tailwind theme and shadcn/ui components.
+
+## D-007: Overlapping consumption periods are rejected
+- **Date:** 2026-12-30
+- **Context:** Same organization + branch + department + resource type must not have two records whose periods overlap (newStart <= existingEnd and newEnd >= existingStart). Adjacent periods are allowed.
+- **Decision:** Reject create/update with HTTP 409, error code `CONFLICT`. `REJECTED` records and the record being edited are ignored.
+- **Reason:** Keeps one period per branch/department/resource so emissions stay unambiguous.
+
+## D-008: Missing emission factor fails fast with HTTP 422
+- **Date:** 2026-12-30
+- **Context:** When no active emission factor exists for a consumption record's resource type, record creation/update/submit fails.
+- **Decision:** HTTP 422, error code `FACTOR_NOT_FOUND`, message `No active emission factor for <resource>. Ask a Sustainability Manager to add one.`
+- **Reason:** "Not found" (404) wrongly suggested a missing record; 422 signals invalid configuration of the calculation inputs.
+
+## D-009: Consumption route stays `/api/v1/consumption-records`
+- **Date:** 2026-12-30
+- **Context:** `docs/CONTRACT.md` drafts `/consumption`, but the implemented route (backend mount + frontend calls) is `/api/v1/consumption-records`, and `PROJECT_CONTEXT.md` conventions name module files `consumption-records`.
+- **Decision:** Keep `/api/v1/consumption-records`.
+- **Reason:** Matches the conventions and existing code; `docs/CONTRACT.md` should be aligned by the lead.
