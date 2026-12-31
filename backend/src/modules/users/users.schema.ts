@@ -16,6 +16,7 @@ export const updateUserSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(120).optional(),
   role: z.nativeEnum(Role).optional(),
   isActive: z.boolean().optional(),
+  branchId: z.string().uuid('branchId must be a valid UUID').optional(),
 });
 
 export type ListUsersQuery = z.infer<typeof listUsersQuerySchema>;

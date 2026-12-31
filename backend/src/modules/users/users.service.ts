@@ -20,6 +20,16 @@ function handlePrismaError(error: unknown): never {
   throw error;
 }
 
+async function assertBranchBelongsToOrg(organizationId: string, branchId: string) {
+  const branch = await prisma.branch.findFirst({
+    where: { id: branchId, organizationId },
+  });
+  if (!branch) {
+    throw new AppError('BRANCH_NOT_FOUND_IN_ORG', 'Branch not found in your organization', 404);
+  }
+  return branch;
+}
+
 /**
  * Builds the where clause for listing users, scoped by organizationId
  * unless the caller is a Platform Admin.
@@ -115,6 +125,17 @@ export async function updateUser(
 ) {
   await getUserById(organizationId, callerRole, id);
 
+  if (input.branchId !== undefined) {
+    if (!organizationId) {
+      throw new AppError(
+        'RBAC_TENANT_ISOLATION',
+        'Tenant isolation: organizationId required from token',
+        403
+      );
+    }
+    await assertBranchBelongsToOrg(organizationId, input.branchId);
+  }
+
   try {
     return await prisma.user.update({
       where: { id },
@@ -122,6 +143,7 @@ export async function updateUser(
         ...(input.name !== undefined ? { name: input.name } : {}),
         ...(input.role !== undefined ? { role: input.role } : {}),
         ...(input.isActive !== undefined ? { isActive: input.isActive } : {}),
+        ...(input.branchId !== undefined ? { branchId: input.branchId } : {}),
       },
     });
   } catch (error) {

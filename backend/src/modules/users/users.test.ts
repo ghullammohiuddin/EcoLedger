@@ -10,6 +10,9 @@ const prismaMock = vi.hoisted(() => ({
     findFirst: vi.fn(),
     update: vi.fn(),
   },
+  branch: {
+    findFirst: vi.fn(),
+  },
   auditLog: {
     create: vi.fn().mockResolvedValue({}),
   },
@@ -21,6 +24,7 @@ vi.mock('../../lib/prisma', () => ({
 
 const ORG_A_ID = '11111111-1111-4111-8111-111111111111';
 const USER_ID = '33333333-3333-4333-8333-333333333333';
+const BRANCH_ID = '44444444-4444-4444-8444-444444444444';
 
 function tokenFor(role: Role, organizationId?: string) {
   return signAccessToken({
@@ -269,5 +273,74 @@ describe('Users API (/api/v1/users)', () => {
         take: 20,
       })
     );
+  });
+
+  it('assigns a branch belonging to the caller organization', async () => {
+    const existing = {
+      id: USER_ID,
+      organizationId: ORG_A_ID,
+      name: 'Sara',
+      role: 'ORG_ADMIN',
+      isActive: true,
+      branchId: null,
+    };
+    const updated = { ...existing, branchId: BRANCH_ID };
+    prismaMock.user.findFirst.mockResolvedValue(existing);
+    prismaMock.branch.findFirst.mockResolvedValue({
+      id: BRANCH_ID,
+      organizationId: ORG_A_ID,
+      name: 'HQ',
+    });
+    prismaMock.user.update.mockResolvedValue(updated);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/users/${USER_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ branchId: BRANCH_ID });
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.branchId).toBe(BRANCH_ID);
+    expect(prismaMock.branch.findFirst).toHaveBeenCalledWith({
+      where: { id: BRANCH_ID, organizationId: ORG_A_ID },
+    });
+    expect(prismaMock.user.update).toHaveBeenCalledWith({
+      where: { id: USER_ID },
+      data: { branchId: BRANCH_ID },
+    });
+  });
+
+  it('returns 404 when assigning a branch from another organization', async () => {
+    const existing = {
+      id: USER_ID,
+      organizationId: ORG_A_ID,
+      name: 'Sara',
+      role: 'ORG_ADMIN',
+      isActive: true,
+      branchId: null,
+    };
+    prismaMock.user.findFirst.mockResolvedValue(existing);
+    prismaMock.branch.findFirst.mockResolvedValue(null);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/users/${USER_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ branchId: BRANCH_ID });
+
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('BRANCH_NOT_FOUND_IN_ORG');
+    expect(prismaMock.user.update).not.toHaveBeenCalled();
+  });
+
+  it('rejects an invalid branchId with 400', async () => {
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .patch(`/api/v1/users/${USER_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ branchId: 'not-a-uuid' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
   });
 });
