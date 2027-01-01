@@ -302,4 +302,22 @@ describe('Auth email flow (/api/v1/auth)', () => {
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
   });
+
+  it('rejects login for an unverified user with 403 EMAIL_NOT_VERIFIED', async () => {
+    const password = 'StrongPass1!';
+    const passwordHash = await bcrypt.hash(password, 10);
+    prismaMock.user.findUnique.mockResolvedValue({
+      id: USER_ID,
+      email: 'unverified@green.test',
+      passwordHash,
+      emailVerified: false,
+    });
+
+    const res = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'unverified@green.test', password });
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('EMAIL_NOT_VERIFIED');
+  });
 });

@@ -40,6 +40,16 @@ export async function login(email: string, password: string): Promise<LoginResul
     throw new AppError('AUTH_INVALID_CREDENTIALS', 'Invalid email or password', 401);
   }
 
+  // Block login until the email is verified (registration sends a
+  // verification email; the verify-email endpoint flips this flag).
+  if (!user.emailVerified) {
+    throw new AppError(
+      'EMAIL_NOT_VERIFIED',
+      'Email not verified. Check your inbox for the verification link.',
+      403
+    );
+  }
+
   // Build payload
   const payload: JwtPayload = {
     id: user.id,

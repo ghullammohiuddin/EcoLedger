@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
 import { Header } from '@/components/shared/layout/header';
 import { Sidebar } from '@/components/shared/layout/sidebar';
 import type { DashboardRole } from '@/lib/dashboard-nav';
@@ -10,12 +12,19 @@ type LayoutProps = {
   role?: DashboardRole;
 };
 
-export function Layout({
+export default async function Layout({
   children,
   title = 'EcoLedger',
   description = 'Carbon Footprint & Sustainability Management',
   role,
 }: LayoutProps) {
+  // Dashboard routes require an authenticated session (accessToken cookie).
+  const cookieStore = await cookies();
+  const token = cookieStore.get('accessToken')?.value;
+  if (!token) {
+    redirect('/login');
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased">
       <div className="flex min-h-screen">
@@ -37,4 +46,4 @@ export function Layout({
   );
 }
 
-export default Layout;
+export { Layout };
