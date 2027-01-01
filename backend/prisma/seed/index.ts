@@ -3,8 +3,10 @@
 // Creates: Platform Admin, 1 demo organization, 1 user per role,
 // sample branches/departments, and sample emission factors labelled "Sample (demo data)".
 
+import 'dotenv/config';
 import { EmissionScope, PrismaClient, ResourceType } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { seedEmissions } from './emissions';
 
 const prisma = new PrismaClient();
 
@@ -204,6 +206,9 @@ async function main() {
     });
   }
   console.log('Created sample emission factors:', factors.length);
+
+  // Role B: emissions demo data (idempotent; also runnable standalone).
+  await seedEmissions(prisma);
 
   console.log('Seed complete.');
 }
