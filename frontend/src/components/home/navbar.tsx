@@ -46,6 +46,18 @@ export function Navbar() {
         {/* Right: Actions */}
         <div className="flex shrink-0 items-center gap-gutter-sm">
           <a
+            href="/login"
+            className="hidden h-10 items-center justify-center rounded-full border border-outline-variant bg-white px-4 font-label text-label-lg text-forest-green transition-colors duration-state-change hover:bg-pale-sage sm:inline-flex"
+          >
+            Sign In
+          </a>
+          <a
+            href="/register"
+            className="hidden h-10 items-center justify-center gap-2 rounded-full bg-forest-green px-5 font-label text-label-lg text-white transition-colors duration-state-change ease-state-change hover:bg-secondary sm:inline-flex"
+          >
+            Get Started
+          </a>
+          <a
             href="#analytics"
             className="hidden h-10 items-center justify-center rounded-full px-4 font-label text-label-lg text-forest-green transition-colors duration-state-change hover:bg-pale-sage sm:inline-flex"
           >
@@ -93,6 +105,20 @@ export function Navbar() {
             ))}
           </div>
           <div className="mt-4 flex flex-col gap-2 border-t border-outline-variant pt-4 sm:hidden">
+            <a
+              href="/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center rounded-full border border-outline-variant bg-white px-4 py-2 font-label text-label-lg text-forest-green transition-colors hover:bg-pale-sage"
+            >
+              Sign In
+            </a>
+            <a
+              href="/register"
+              onClick={() => setMobileMenuOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-forest-green px-5 py-2.5 font-label text-label-lg text-white transition-colors hover:bg-secondary"
+            >
+              Get Started
+            </a>
             <a
               href="#analytics"
               onClick={() => setMobileMenuOpen(false)}
