@@ -276,4 +276,85 @@ describe('Verification API (/api/v1/verification)', () => {
 
     expect(res.status).toBe(404);
   });
+
+  it('returns 404 when verifying a consumption record that does not exist', async () => {
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue(null);
+
+    const token = tokenFor(Role.AUDITOR, ORG_A_ID);
+    const res = await request(app)
+      .post(`/api/v1/verification/${RECORD_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ decision: 'APPROVED' });
+
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('NOT_FOUND');
+    expect(prismaMock.verification.create).not.toHaveBeenCalled();
+  });
+
+  it('rejects an invalid record id parameter with 400', async () => {
+    const token = tokenFor(Role.AUDITOR, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/verification/not-a-uuid')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ decision: 'APPROVED' });
+
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
+  it('returns an empty history when a record has no verifications', async () => {
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue({ id: RECORD_ID });
+    prismaMock.verification.findMany.mockResolvedValue([]);
+
+    const token = tokenFor(Role.AUDITOR, ORG_A_ID);
+    const res = await request(app)
+      .get(`/api/v1/verification/${RECORD_ID}/history`)
+      .set('Authorization', `Bearer ${token}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data).toEqual([]);
+  });
+
+  it('includes the rejection comment in the audit log', async () => {
+    prismaMock.consumptionRecord.findFirst.mockResolvedValue({
+      id: RECORD_ID,
+      status: 'SUBMITTED',
+      enteredById: CREATOR_ID,
+      resourceType: 'FUEL',
+    });
+    prismaMock.verification.create.mockResolvedValue({
+      id: VERIFICATION_ID,
+      decision: 'REJECTED',
+      comment: 'Invoice missing date',
+      auditor: { id: AUDITOR_ID, name: 'Auditor', email: 'auditor@ecoledger.test' },
+    });
+    prismaMock.consumptionRecord.update.mockResolvedValue({
+      id: RECORD_ID,
+      status: 'REJECTED',
+      resourceType: 'FUEL',
+      enteredById: CREATOR_ID,
+    });
+
+    const token = tokenFor(Role.AUDITOR, ORG_A_ID, AUDITOR_ID);
+    const res = await request(app)
+      .post(`/api/v1/verification/${RECORD_ID}`)
+      .set('Authorization', `Bearer ${token}`)
+      .send({ decision: 'REJECTED', comment: 'Invoice missing date' });
+
+    expect(res.status).toBe(201);
+    expect(prismaMock.auditLog.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          action: 'REJECT',
+          entity: 'ConsumptionRecord',
+          entityId: RECORD_ID,
+          meta: expect.objectContaining({
+            decision: 'REJECTED',
+            verificationId: VERIFICATION_ID,
+            comment: 'Invoice missing date',
+          }),
+        }),
+      })
+    );
+  });
 });

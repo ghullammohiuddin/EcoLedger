@@ -43,7 +43,7 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 - [x] **Audit log viewer** UI using Role A's `GET /audit-logs` (filters by user, action, date)
 
 ### Phase 3 to 4 (Days 14 to 20)
-- [ ] Bug fixes and tests for the approval workflow and the scoring rule
+- [x] Bug fixes and tests for the approval workflow and the scoring rule
 - [ ] Screenshots and description of your modules for the report
 
 ## API you provide (draft, prefix `/api/v1`)
