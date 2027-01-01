@@ -1,4 +1,5 @@
 import { Layout } from '@/components/shared/layout/layout';
+import { EmissionsSummary } from '@/features/analytics/emissions-summary';
 
 export default function DashboardPage() {
   return (
@@ -10,6 +11,7 @@ export default function DashboardPage() {
         Dashboard shell is live. Module pages (branches, consumption, emissions,
         reports) will plug in from their roles.
       </div>
+      <EmissionsSummary />
     </Layout>
   );
 }
