@@ -36,9 +36,9 @@ approval, (3) verification history, (4) supplier assessment, (5) targets, (6) au
 - [ ] **Supplier management:** Organization Admin adds a supplier and sends an invite (use Role A's invite flow)
 
 ### Phase 2 (Days 9 to 13, Jan 2 to 6)
-- [ ] **Auditor queue:** list of `SUBMITTED` consumption records with their evidence; approve or reject with a required comment on rejection. Status becomes `VERIFIED` or `REJECTED`. Notify the person who entered the record.
-- [ ] **Verification history:** a timeline per record (who, when, decision, comment)
-- [ ] **Supplier assessment flow:** supplier completes and submits; Sustainability Manager reviews and sees the score; supplier rating shown on the supplier page
+- [x] **Auditor queue:** list of `SUBMITTED` consumption records with their evidence; approve or reject with a required comment on rejection. Status becomes `VERIFIED` or `REJECTED`. Notify the person who entered the record.
+- [x] **Verification history:** a timeline per record (who, when, decision, comment)
+- [x] **Supplier assessment flow:** supplier completes and submits; Sustainability Manager reviews and sees the score; supplier rating shown on the supplier page
 - [ ] **Environmental targets:** create a target (for example "reduce total emissions by 10% against the baseline year by a deadline"), progress calculated from Role B's `emissions/summary` using verified data, status shown as on track, at risk or off track. Keep it to one metric (total emissions)
 - [x] **Audit log viewer** UI using Role A's `GET /audit-logs` (filters by user, action, date)
 

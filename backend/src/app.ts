@@ -24,6 +24,8 @@ import { targetsRouter } from './modules/targets/targets.routes';
 import inquiriesRouter from './modules/inquiries/inquiries.routes';
 import publicReportsRouter from './modules/reports/reports.routes';
 import invitesRouter from './modules/invites/invites.routes';
+import assessmentTemplatesRouter from './modules/assessment-templates/assessment-templates.routes';
+import assessmentsRouter from './modules/assessments/assessments.routes';
 
 export const app = express();
 
@@ -63,6 +65,8 @@ apiRouter.use('/targets', targetsRouter);
 apiRouter.use('/inquiries', inquiriesRouter);
 apiRouter.use('/public/reports', publicReportsRouter);
 apiRouter.use('/invites', invitesRouter);
+apiRouter.use('/assessment-templates', assessmentTemplatesRouter);
+apiRouter.use('/assessments', assessmentsRouter);
 
 app.use('/api/v1', apiRouter);
 
