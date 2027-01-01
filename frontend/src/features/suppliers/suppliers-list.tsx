@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Button,
   EmptyState,
@@ -23,48 +23,8 @@ interface Supplier {
   contactUserId?: string | null;
 }
 
-interface Assessment {
-  id: string;
-  organizationId: string;
-  supplierId: string;
-  templateId: string;
-  answers: Record<string, number>;
-  score?: number | null;
-  status: 'DRAFT' | 'SUBMITTED' | 'REVIEWED';
-  submittedAt?: string | null;
-  reviewedById?: string | null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-/**
- * Computes a rating per supplier from their REVIEWED assessments
- * (average score across all reviewed assessments).
- */
-function computeRatings(assessments: Assessment[]): Map<string, number> {
-  const scoresBySupplier = new Map<string, number[]>();
-
-  for (const assessment of assessments) {
-    if (assessment.status === 'REVIEWED' && typeof assessment.score === 'number') {
-      const list = scoresBySupplier.get(assessment.supplierId) ?? [];
-      list.push(assessment.score);
-      scoresBySupplier.set(assessment.supplierId, list);
-    }
-  }
-
-  const ratings = new Map<string, number>();
-  for (const [supplierId, scores] of scoresBySupplier) {
-    ratings.set(
-      supplierId,
-      scores.reduce((sum, score) => sum + score, 0) / scores.length
-    );
-  }
-  return ratings;
-}
-
 export function SuppliersList() {
   const [suppliers, setSuppliers] = useState<Supplier[] | null>(null);
-  const [assessments, setAssessments] = useState<Assessment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [name, setName] = useState('');
@@ -91,26 +51,6 @@ export function SuppliersList() {
       cancelled = true;
     };
   }, [reloadKey]);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function load() {
-      try {
-        const payload = await apiFetch<Assessment[]>('/assessments?page=1&limit=100');
-        if (!cancelled) setAssessments(payload.data);
-      } catch {
-        // Assessments are supplementary; ignore load failures here.
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const ratings = useMemo(() => computeRatings(assessments ?? []), [assessments]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -185,7 +125,6 @@ export function SuppliersList() {
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Contact Email</TableHead>
-              <TableHead>Rating</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -193,7 +132,6 @@ export function SuppliersList() {
               <TableRow key={supplier.id}>
                 <TableCell className="font-medium text-slate-900">{supplier.name}</TableCell>
                 <TableCell>{supplier.contactEmail}</TableCell>
-                <TableCell>{ratings.has(supplier.id) ? ratings.get(supplier.id)!.toFixed(1) : '—'}</TableCell>
               </TableRow>
             ))}
           </TableBody>
