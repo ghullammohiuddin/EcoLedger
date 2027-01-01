@@ -84,8 +84,8 @@ export async function resolveActiveFactor(organizationId: string, resourceType: 
   if (!globalFactor) {
     throw new AppError(
       'FACTOR_NOT_FOUND',
-      `No emission factor configured for resource type ${resourceType}`,
-      404
+      `No active emission factor for ${resourceType}. Ask a Sustainability Manager to add one.`,
+      422
     );
   }
   return globalFactor;

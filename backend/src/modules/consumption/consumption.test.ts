@@ -356,6 +356,29 @@ describe('Consumption Records API (/api/v1/consumption-records)', () => {
     expect(res.status).toBe(200);
   });
 
+  it('returns 422 FACTOR_NOT_FOUND when no emission factor exists for the resource type', async () => {
+    prismaMock.consumptionRecord.findMany.mockResolvedValue([]);
+    prismaMock.emissionFactor.findFirst.mockResolvedValue(null);
+
+    const token = tokenFor(Role.ORG_ADMIN, ORG_A_ID);
+    const res = await request(app)
+      .post('/api/v1/consumption-records')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        resourceType: 'WATER',
+        quantity: 100,
+        unit: 'cubic meters',
+        periodStart: '2026-04-01',
+        periodEnd: '2026-04-30',
+      });
+
+    expect(res.status).toBe(422);
+    expect(res.body.error.code).toBe('FACTOR_NOT_FOUND');
+    expect(res.body.error.message).toBe(
+      'No active emission factor for WATER. Ask a Sustainability Manager to add one.'
+    );
+  });
+
   it('rejects editing a VERIFIED consumption record with 409', async () => {
     prismaMock.consumptionRecord.findFirst.mockResolvedValue({
       id: REC_ID,
